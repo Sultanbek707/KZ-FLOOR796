@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Бір шаңырақ астында</title>
+<title>Bir shanyrak astynda</title>
 <meta name="claude:search" content="BSHA, a living pixel-art cross-section of a giant Kazakh yurt that you pan and zoom. Rooms such as a hall with a hearth, library, workshop, music room, kitchen, star dome, time room, garden and secret cellar are full of animated characters. Click characters and objects to meet them, and look for hidden golden feathers and seven ornaments to finish quests. Similar to a hidden-object picture or an animated living poster, with a Kazakh-language interface.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -93,7 +93,7 @@ button[aria-pressed=true],button.on{background:var(--gold);color:var(--wood)}
 <div id="toast" hidden></div>
 <nav id="rooms" aria-label="Бөлмелер"></nav>
 <div id="intro"><div>
-  <h1>Бір шаңырақ астында</h1>
+  <h1>Bir shanyrak astynda</h1>
   <p class="k">BSHA · бірінші нұсқа</p>
   <p>Алып киіз үйдің ішінде тіршілік қайнап жатыр. Бөлмелерді аралап, кейіпкерлермен танысыңыз. Самұрықтың бес қауырсынын және жасырын жеті оюды табыңыз.</p>
   <button id="start">Зерттеуді бастау</button>
@@ -585,7 +585,7 @@ const PANELS={
     <div class="q ${o>=7?'done':''}"><h3>Жеті оюдың сырын аш${o>=7?'<span class="tag">Орындалды</span>':''}</h3><p>Жеті бөлменің қабырғасында бір-бір ою жасырылған. Бәрін тапсаңыз, жертөледегі құпия есік ашылады.</p>${qBar(o,7)}<p>${OY.filter((q,i)=>ST.oyu[i]).map(q=>q[3]).join(', ')||'Әзірге ою табылған жоқ.'}</p></div>
     <div class="q ${c>=CH.length?'done':''}"><h3>Барлық кейіпкермен танысу${c>=CH.length?'<span class="tag">Орындалды</span>':''}</h3><p>Әр кейіпкерді басып, онымен танысыңыз. Сақи бір орында тұрмайды, ал Құпия қонақ ең биік жерде.</p>${qBar(c,CH.length)}</div>`},
   news:()=>`<h2>Жаңалықтар</h2><div class="news"><time>14 желтоқсан 2026</time><p>Бірінші нұсқа ашылды: шаңырақ залы, тоғыз бөлме мен бақша, 18 кейіпкер, 3 тапсырма және басылатын заттар.</p></div><div class="news"><time>Келесі жаңартуда</time><p>Жаңа бөлмелер, Құпия қонақтың жаңа орны, кейіпкерлердің жаңа оқиғалары және көбірек дыбыс.</p></div>`,
-  about:()=>`<h2>Жоба туралы</h2><p class="lead">BSHA — «Бір шаңырақ астында».</p><p>Бұл — алып киіз үйдің ішіндегі тірі әлем. Ойын режимі жоқ: келуші үйді еркін аралап, кейіпкерлермен танысады және жасырын оқиғаларды ашады.</p><p>Кейіпкерлер — біздің өз туындымыз және халық аңыздарындағы бейнелердің жаңа нұсқасы: Самұрық, Алдар Көсе, Ер Төстік, Қорқыт.</p><p>Барлық сурет пен анимация кодпен салынған. Әлем жаңартулар арқылы біртіндеп кеңейеді.</p>`,
+  about:()=>`<h2>Жоба туралы</h2><p class="lead">BSHA — «Bir shanyrak astynda».</p><p>Бұл — алып киіз үйдің ішіндегі тірі әлем. Ойын режимі жоқ: келуші үйді еркін аралап, кейіпкерлермен танысады және жасырын оқиғаларды ашады.</p><p>Кейіпкерлер — біздің өз туындымыз және халық аңыздарындағы бейнелердің жаңа нұсқасы: Самұрық, Алдар Көсе, Ер Төстік, Қорқыт.</p><p>Барлық сурет пен анимация кодпен салынған. Әлем жаңартулар арқылы біртіндеп кеңейеді.</p>`,
   settings:()=>`<h2>Баптаулар</h2><div class="set">
     <button data-s="snd" aria-pressed="${snd}">Дыбыс: ${snd?'қосулы':'өшірулі'}</button>
     <button data-s="lbl" aria-pressed="${showAll}">Бөлме атаулары: ${showAll?'көрсетілген':'жасырын'}</button>
