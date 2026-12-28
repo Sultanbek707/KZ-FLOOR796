@@ -2,8 +2,8 @@
    Everything is built from boxes and flat decals, seen by one fixed
    isometric camera. x runs to the lower right, y to the lower left.   */
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,floor=Math.floor;
-const FX=900,FY=1280,ISOE=42*PI/180,SE=sin(ISOE),CE=cos(ISOE),Q2=Math.SQRT1_2,OU=1030,OV=190,W=1830,H=1340;
-let T=0,MODE=2;
+const FX=900,FY=1440,ISOE=42*PI/180,SE=sin(ISOE),CE=cos(ISOE),Q2=Math.SQRT1_2,OU=1143,OV=190,W=1943,H=1416;
+let T=0,MODE=0;
 const RED='#b3262b',GOLD='#f2b632',SKIN='#d9a77a';
 const iso=(x,y,z=0)=>[(x-y)*Q2+OU,(x+y)*Q2*SE-z*CE+OV];
 const ground=(u,v)=>{const a=(u-OU)/Q2,b=(v-OV)/(Q2*SE);return[(a+b)/2,(b-a)/2]};
@@ -46,13 +46,16 @@ const dec=(o,U,V,r,em)=>DEC.push(ox+o[0],oy+o[1],o[2],em,...U,0,...V,0,...r);
 const onFloor=(x,y,w,d,r,em=0,z=.12)=>dec([x,y,z],[w,0,0],[0,d,0],r,em);
 const onBack=(x,z,w,h,r,em=0,y=3.15)=>dec([x,y,z+h],[w,0,0],[0,0,-h],r,em);      /* wall at the top right */
 const onSide=(y,z,w,h,r,em=0,x=3.15)=>dec([x,y,z+h],[0,-w,0],[0,0,-h],r,em);     /* wall at the top left; y = left edge */
-const F=(c,wt,sz)=>{c.font=`${wt} ${sz}px Inter,Arial,sans-serif`;c.textBaseline='middle';c.textAlign='center'};
+const F=(c,wt,sz)=>{c.font=`${wt} ${sz}px Tahoma,"Segoe UI",Arial,sans-serif`;c.textBaseline='middle';c.textAlign='center'};
 function horn(c,x,y,s,col){c.strokeStyle=col;c.lineWidth=Math.max(1,s*.2);c.lineCap='round';for(const m of[-1,1]){c.beginPath();c.moveTo(x,y+s);c.bezierCurveTo(x,y-s*.5,x+m*s*.35,y-s,x+m*s*.85,y-s*.75);c.bezierCurveTo(x+m*s*1.25,y-s*.4,x+m*s*.9,y+s*.15,x+m*s*.55,y-s*.12);c.stroke()}c.beginPath();c.moveTo(x-s*.6,y+s*.75);c.lineTo(x+s*.6,y+s*.75);c.stroke()}
 const rugs={};
 function rug(x,y,w,d,a='#8f1d21',b=GOLD,c2='#1f3f6b'){const k=[w,d,a,b,c2].join();const r=rugs[k]||(rugs[k]=pic(w*2,d*2,(c,W,H)=>{c.fillStyle=a;c.fillRect(0,0,W,H);c.fillStyle=c2;c.fillRect(5,5,W-10,H-10);c.fillStyle=a;c.fillRect(10,10,W-20,H-20);c.strokeStyle=b;c.lineWidth=1.5;c.strokeRect(5,5,W-10,H-10);c.strokeRect(10,10,W-20,H-20);
   const s=Math.min(W,H)*.17,n=Math.max(1,Math.round((W-26)/(s*3.1)));for(let i=0;i<n;i++){const X=W/2+(i-(n-1)/2)*s*3.1;c.save();c.translate(X,H/2);horn(c,0,-s*1.1,s,b);c.rotate(PI);horn(c,0,-s*1.1,s,b);c.restore()}
   c.fillStyle=b;for(let i=8;i<W-6;i+=8){c.fillRect(i,6.5,3,2);c.fillRect(i,H-8.5,3,2)}for(let i=8;i<H-6;i+=8){c.fillRect(6.5,i,2,3);c.fillRect(W-8.5,i,2,3)}}));onFloor(x,y,w,d,r,0,.14)}
-function neon(txt,col){A.save();F(A,800,34);const w=Math.ceil(A.measureText(txt).width)+36;A.restore();return pic(w,54,(c,W,H)=>{c.fillStyle='#0d0a18';c.fillRect(0,0,W,H);c.strokeStyle=col;c.lineWidth=4;c.strokeRect(4,4,W-8,H-8);F(c,800,34);c.fillStyle='#fff';c.fillText(txt,W/2,H/2+2);c.globalAlpha=.55;c.fillStyle=col;c.fillText(txt,W/2,H/2+2);c.globalAlpha=1})}
+function neon(txt,col){A.save();F(A,800,34);const w=Math.ceil(A.measureText(txt).width)+36;A.restore();return pic(w,54,(c,W,H)=>{c.fillStyle='#f4f7f8';c.fillRect(0,0,W,H);c.fillStyle=shade(col,.82);c.fillRect(0,0,9,H);F(c,700,31);c.fillStyle='#3a4148';c.fillText(txt,W/2+4,H/2+2)})}
+/* glass in a light frame: along x (facing the viewer's left) and along y */
+let GT=null;const gt=()=>GT||(GT=pic(128,56,(c,W,H)=>{c.fillStyle='rgba(172,222,232,.30)';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.30)';for(const[a,b]of[[.12,.10],[.27,.03],[.66,.07]]){c.beginPath();c.moveTo(W*a+H*.5,0);c.lineTo(W*(a+b)+H*.5,0);c.lineTo(W*(a+b),H);c.lineTo(W*a,H);c.fill()}}));
+const WH='#f5f7f8',glassX=(x,y,z,w,h)=>{const n=Math.max(1,Math.round(w/30)),q=w/n;for(let i=0;i<n;i++)onBack(x+i*q,z,q,h,gt(),0,y+.5);for(let i=0;i<=n;i++)box(x+i*q-.5,y,z,1,1,h,WH);box(x-.5,y-.1,z+h,w+1,1.2,1.1,WH)},glassY=(x,y,z,d,h)=>{const n=Math.max(1,Math.round(d/30)),q=d/n;for(let i=0;i<n;i++)onSide(y+(i+1)*q,z,q,h,gt(),0,x+.5);for(let i=0;i<=n;i++)box(x,y+i*q-.5,z,1,1,h,WH);box(x-.1,y-.5,z+h,1.2,d+1,1.1,WH)};
 const frame=(x,z,w,h,fn,em=0,y=3.15)=>{box(x-1,y-.15,z-1,w+2,.9,h+2,'#6b4128',WOOD);onBack(x,z,w,h,pic(w*4,h*4,fn),em,y+.85)};
 const frameS=(y,z,w,h,fn,em=0)=>{box(3,y-w-1,z-1,.9,w+2,h+2,'#6b4128',WOOD);onSide(y,z,w,h,pic(w*4,h*4,fn),em,4)};
 const land=(a,b,s)=>(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#eef3f8';c.beginPath();c.moveTo(0,H*.7);for(let i=0;i<=8;i++)c.lineTo(W*i/8,H*(.62-(i%2)*.32-sin(i*s)*.08));c.lineTo(W,H);c.lineTo(0,H);c.fill();c.fillStyle='#4f8a4a';c.beginPath();c.moveTo(0,H*.8);c.quadraticCurveTo(W*.4,H*.6,W,H*.82);c.lineTo(W,H);c.lineTo(0,H);c.fill()};

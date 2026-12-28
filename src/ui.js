@@ -17,7 +17,7 @@ function openScene(id,tab=0){
    <div class="pg" data-p="2">${quiz(s.z,0,'quiz')}${ql?quiz(ql,1,'q2'):''}</div>
    <div class="nav"><button data-n="${ORDER[(i+ORDER.length-1)%ORDER.length]}" aria-label="Алдыңғы сахна">←</button><span>${i+1} / ${ORDER.length}</span><button data-n="${ORDER[(i+1)%ORDER.length]}" aria-label="Келесі сахна">→</button></div>`;
   const show=k=>{card.querySelectorAll('.pg').forEach(p=>p.hidden=+p.dataset.p!==k);card.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===k));card.scrollTop=0};
-  closeGfx();closeSnd();card.hidden=false;show(tab);
+  if(vw<=700)pop();$('#hint').style.opacity=0;card.hidden=false;show(tab);spotRoom(id);
   card.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cxx'){closeCard();return}if(b.id==='rd'){readAloud([s.st,...x.m].join(' '),b);return}if(b.dataset.t){show(+b.dataset.t);return}if(b.dataset.n){stopTour();openScene(b.dataset.n);return}
     const q=b.closest('.quiz');if(!q)return;const k=+q.dataset.k,z=k?ql:s.z,key=k?'q2':'quiz',fb=q.querySelector('.fb');
     if(+b.dataset.i===z[2]){b.classList.add('ok');fb.textContent='Дұрыс! Тамаша ★';if(!ST[key][id]){ST[key][id]=1;save()}confetti();chime()}else{b.classList.add('no');fb.textContent='Қате. Тағы бір рет байқап көр!';pluck(150,0,.08)}};
@@ -27,18 +27,20 @@ function openScene(id,tab=0){
 /* the right answer should not always be the first one: turn the second question by its own length */
 const Z2={};const z2=z=>{if(!z)return null;const k=z[0];if(Z2[k])return Z2[k];const n=z[1].length,h=k.length%n,o=z[1].map((_,i)=>z[1][(i+h)%n]);return Z2[k]=[z[0],o,o.indexOf(z[1][z[2]])]};
 const ORDER=ROWS.flat();
-const closeCard=()=>{card.hidden=true;hush()};
+const closeCard=()=>{card.hidden=true;spot=null;hush()};
 /* reading aloud only where the device has a Kazakh voice */
 const kkVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^kk/i.test(v.lang))}catch(e){return null}};
 const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
 function readAloud(tx,b){const v=kkVoice();if(!v)return;if(speechSynthesis.speaking){hush();b.textContent='Дауыстап оқу';return}const u=new SpeechSynthesisUtterance(tx);u.voice=v;u.lang=v.lang;u.rate=.95;u.onend=()=>b.textContent='Дауыстап оқу';b.textContent='Тоқтату';speechSynthesis.speak(u)}
 function openRelic(r){const isNew=!ST.rel[r.id];if(isNew){ST.rel[r.id]=1;save();counters()}
-  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">Киелі жәдігер · ${nRel()}/6</span><h2>${esc(r.n)}</h2><p class="st">${esc(r.d)}</p>`;card.hidden=false;hush();card.onclick=null;$('#cxx').onclick=closeCard;
+  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">Киелі жәдігер · ${nRel()}/6</span><h2>${esc(r.n)}</h2><p class="st">${esc(r.d)}</p>`;card.hidden=false;spot={n:r.n,p:()=>{const[u,v]=iso(...r.p);return[[u-9,v-22],[u+9,v-22],[u+9,v+7],[u-9,v+7]]}};hush();card.onclick=null;$('#cxx').onclick=closeCard;
   for(let i=0;i<30;i++){const a=Math.random()*7,v=12+Math.random()*22;fx.push({x:r.p[0],y:r.p[1],z:r.p[2]+5,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:30+Math.random()*30,l:1.3,c:['#f2c14a','#fff6c8','#55e6ff'][i%3]})}
   chime();if(isNew){toast(nRel()===6?'Барлық 6 жәдігер табылды!':`Жәдігер табылды · ${nRel()}/6`);if(nRel()===6)confetti()}}
+const POPS={abt:'#about',gfxb:'#gfx',mus:'#snd'};
+function pop(k){for(const b in POPS){const p=$(POPS[b]),o=b===k&&p.hidden;p.hidden=!o;$('#'+b).classList.toggle('on',o);$('#'+b).setAttribute('aria-expanded',o)}if(k!=='atl'&&!panel.hidden){panel.hidden=true;$('#atl').classList.remove('on')}if(k&&vw<=700)closeCard()}
 let atView=0;
 function atlas(){
-  if(!panel.hidden){panel.hidden=true;$('#atl').classList.remove('on');return}atDraw()}
+  if(!panel.hidden){panel.hidden=true;$('#atl').classList.remove('on');return}pop('atl');atDraw()}
 function atDraw(){
   const fl=[[0,'Ғарыш'],[4,'Қазақ киносы'],[3,'Ұлы дала мен хандық'],[2,'Алаш және ерлік'],[1,'Әдебиет, күй, мақтан'],[5,'Жібек жолы'],[6,'Салт-дәстүр']];
   const row=(s,tl)=>`<button class="row ${ST.seen[s.id]?'seen':''}" data-id="${s.id}"><i class="dot"></i><span>${tl?`<small>${esc(X[s.id].tl||s.era)}</small>`:''}${esc(s.t)}</span><em>${(ST.quiz[s.id]?'★':'')+(ST.q2[s.id]?'★':'')}</em></button>`;
@@ -53,41 +55,50 @@ function atDraw(){
 }
 /* graphics panel */
 const gfxP=$('#gfx');
-function gfxSync(){gfxP.querySelectorAll('[data-g]').forEach(i=>i.checked=!!GFX[i.dataset.g]);gfxP.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==='a'?!!GFX.auto:!GFX.auto&&+b.dataset.q===GFX.q))}
+function gfxSync(){gfxP.querySelectorAll('[data-g]').forEach(i=>i.checked=!!GFX[i.dataset.g]);$('#mm').hidden=!GFX.map;$('#cine').hidden=!GFX.st;$('#stk').checked=!!talkOn;gfxP.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.st===GFX.st));gfxP.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==='a'?!!GFX.auto:!GFX.auto&&+b.dataset.q===GFX.q))}
 const gfxSave=()=>{try{localStorage.setItem('sh796-iso-gfx',JSON.stringify(GFX))}catch(e){}};
-$('#gfxb').onclick=()=>{closeSnd();gfxP.hidden=!gfxP.hidden;$('#gfxb').setAttribute('aria-expanded',!gfxP.hidden);$('#gfxb').classList.toggle('on',!gfxP.hidden);if(!gfxP.hidden){card.hidden=true;gfxSync()}};
-gfxP.onchange=e=>{const k=e.target.dataset.g;if(k){GFX[k]=e.target.checked?1:0;gfxSave()}};
-gfxP.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'){GFX.auto=1;GFX.q=2;seenN=slowN=slowS=0}else{GFX.auto=0;GFX.q=+b.dataset.q}resize();gfxSync();gfxSave()};
-const closeGfx=()=>{if(!gfxP.hidden)$('#gfxb').onclick()};
+$('#gfxb').onclick=()=>{pop('gfxb');gfxSync()};$('#abt').onclick=()=>pop('abt');$('#gtour').onclick=()=>{ac();pop();startTour(1)};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>pop());
+gfxP.onchange=e=>{const k=e.target.dataset.g;if(k){GFX[k]=e.target.checked?1:0;gfxSave();gfxSync()}};
+gfxP.onclick=e=>{const q=e.target.closest('[data-st]');if(q){GFX.st=+q.dataset.st;thumb=-1;gfxSave();gfxSync();return}const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'){GFX.auto=1;GFX.q=2;seenN=slowN=slowS=0}else{GFX.auto=0;GFX.q=+b.dataset.q}resize();gfxSync();gfxSave()};
 /* sound panel */
 const sndP=$('#snd');
-function sndSync(){sndP.querySelectorAll('[data-s]').forEach(i=>i.value=SND[i.dataset.s]*100);$('#son').checked=!!SND.on;$('#stk').checked=!!talkOn;$('#mus').classList.toggle('off',!SND.on);nowPlaying()}
-$('#mus').onclick=()=>{ac();closeGfx();sndP.hidden=!sndP.hidden;$('#mus').setAttribute('aria-expanded',!sndP.hidden);$('#mus').classList.toggle('on',!sndP.hidden);if(!sndP.hidden){card.hidden=true;sndSync()}};
-const closeSnd=()=>{if(!sndP.hidden)$('#mus').onclick()};
+function sndSync(){sndP.querySelectorAll('[data-s]').forEach(i=>i.value=SND[i.dataset.s]*100);$('#son').checked=!!SND.on;$('#mus').classList.toggle('off',!SND.on);nowPlaying()}
+$('#mus').onclick=()=>{ac();pop('mus');sndSync()};
 sndP.oninput=e=>{const k=e.target.dataset.s;if(k){SND[k]=e.target.value/100;sndSave()}};
 $('#son').onchange=e=>{SND.on=e.target.checked?1:0;sndSave();sndSync()};$('#stk').onchange=e=>{talkOn=e.target.checked?1:0};
 $('#snx').onclick=()=>{ac();if(!SND.on){SND.on=1;sndSave()}const n=((area<0?0:area)+1)%PIECES.length;hold=n;want=n;sndSync()};
+/* spotlight: the whole picture is greyed out except one outline, with a caption above it */
+let spot=null,hovT=0,spK='';const spotEl=$('#spot'),capEl=$('#cap');
+function spotRoom(id){const o=ROOM[id],e=[[o.x,o.y+o.d,0],[o.x,o.y+o.d,24],[o.x,o.y,36],[o.x+o.w,o.y,36],[o.x+o.w,o.y,0],[o.x+o.w,o.y+o.d,0]].map(p=>iso(...p));spot={n:SB[id].t,p:()=>e}}
+function spotDraw(now){
+ let q=spot;if(!q&&hover&&!pts.size&&now-hovT>380){let b=null,bd=1e9;for(const h of HOT)if(h[4]===hover.name&&h[5]===hover.id&&h[6]===hover.ag){const d=Math.hypot(h[0]-hover.b[0],h[1]-hover.b[1]);if(d<bd){bd=d;b=h}}if(b&&bd<30){hover.b=b;q={n:hover.name,p:()=>[[b[0]-1.5,b[1]-3],[b[0]+b[2]+1.5,b[1]-3],[b[0]+b[2]+1.5,b[1]+b[3]+1],[b[0]-1.5,b[1]+b[3]+1]]}}}
+ const on=!!q;if(spotEl.classList.contains('on')!==on){spotEl.classList.toggle('on',on);capEl.classList.toggle('on',on)}
+ if(!q)return;const P=q.p().map(a=>toS(...a)),k=P.map(a=>a.map(v=>v.toFixed(1)+'px').join(' ')).join(',');if(k===spK&&capEl.textContent===q.n)return;spK=k;
+ spotEl.style.clipPath='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+k+','+k.split(',')[0]+')';if(capEl.textContent!==q.n)capEl.textContent=q.n;
+ const xs=P.map(a=>a[0]),top=Math.min(...P.map(a=>a[1])),mx=spot&&P.length===6?P[2][0]:(Math.min(...xs)+Math.max(...xs))/2,w=capEl.offsetWidth;capEl.style.transform=`translate(${Math.max(6,Math.min(vw-w-6,mx-w/2))|0}px,${Math.max(40,top-26)|0}px)`}
 const TOUR=ORDER;
 let tour=null;
-function startTour(){tour={i:-1,left:0};$('#tour').setAttribute('aria-pressed','true');$('#tour').textContent='Турды тоқтату'}
-function stopTour(){if(!tour)return;tour=null;$('#tour').setAttribute('aria-pressed','false');$('#tour').textContent='Авто-тур'}
-function tourTick(dt){if(!tour)return;tour.left-=dt;if(tour.left<=0){tour.i=(tour.i+1)%TOUR.length;tour.left=14;openScene(TOUR[tour.i])}}
-$('#tour').onclick=()=>{ac();tour?stopTour():startTour()};
+function startTour(st){tour={i:-1,left:0,st};$('#tour').setAttribute('aria-pressed','true')}
+function stopTour(){if(!tour)return;tour=null;$('#tour').setAttribute('aria-pressed','false')}
+function tourTick(dt){if(!tour)return;tour.left-=dt;if(tour.left<=0&&!tour.st){tour.left=13;const near=ORDER.filter(id=>id!==tour.at&&(!tour.at||abs(ROOM[id].row-ROOM[tour.at].row)<2));tour.at=near[Math.random()*near.length|0];const[x,y,w,h]=sceneRect(tour.at);flyTo(x+w/2,y+h/2+6,HZ()*(.85+Math.random()*.3),9);return}if(tour.left<=0){tour.i=(tour.i+1)%TOUR.length;tour.left=14;openScene(TOUR[tour.i])}}
+$('#tour').onclick=()=>{ac();if(tour)stopTour();else{closeCard();pop();startTour()}};
 $('#atl').onclick=atlas;
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{MODE=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));mLast=0});
 $('#zi').onclick=()=>{fly=null;zoomAt(vw/2,vh/2,1.5)};$('#zo').onclick=()=>{fly=null;zoomAt(vw/2,vh/2,1/1.5)};$('#zf').onclick=()=>{fly=null;fit()};
-$('#go').onclick=()=>{$('#intro').remove();ac();const[a,b,w,h]=sceneRect(vw>700?'zhibek':'gagarin');flyTo(a+w/2,b+h/2,vw>700?2.1:2.3)};
-addEventListener('keydown',e=>{if(e.key==='Escape'){closeGfx();closeSnd();closeCard();if(!panel.hidden)atlas();stopTour()}if(e.target.closest&&e.target.closest('button'))return;if(e.key==='+'||e.key==='=')zoomAt(vw/2,vh/2,1.25);if(e.key==='-')zoomAt(vw/2,vh/2,.8);
+/* the view a visitor starts with: people about as tall as a finger */
+const HZ=()=>vw>700?Math.max(3.2,Math.min(4.8,vw/364)):3;
+addEventListener('pointerdown',()=>ac(),{once:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){pop();closeCard();stopTour()}if(e.target.closest&&e.target.closest('button'))return;if(e.key==='+'||e.key==='=')zoomAt(vw/2,vh/2,1.25);if(e.key==='-')zoomAt(vw/2,vh/2,.8);
   const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m){fly=null;cam.x+=m[0]/cam.z;cam.y+=m[1]/cam.z;clamp()}});
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;fly=null;vel={x:0,y:0};lastMove=performance.now();cv.classList.add('drag');if(pts.size===2){const[a,c]=[...pts.values()];pinch=Math.hypot(a[0]-c[0],a[1]-c[1])}});
 cv.addEventListener('pointermove',e=>{
-  if(!pts.has(e.pointerId)){const h=hit(...toW(e.clientX,e.clientY));hover=h&&h.k==='fig'?h:null;cv.classList.toggle('hot',!!h);return}
+  if(!pts.has(e.pointerId)){const h=hit(...toW(e.clientX,e.clientY));{const o=hover;hover=h&&h.k==='fig'?h:null;if(!hover||!o||o.name!==hover.name||o.ag!==hover.ag||o.id!==hover.id)hovT=performance.now()}cv.classList.toggle('hot',!!h);return}
   const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
   const now=performance.now(),el=Math.max(1,now-lastMove);lastMove=now;
   if(pts.size===1){cam.x-=dx/cam.z;cam.y-=dy/cam.z;vel={x:dx/el*.9+vel.x*.1,y:dy/el*.9+vel.y*.1};clamp()}else if(pts.size===2){vel={x:0,y:0};const[a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(pinch)zoomAt((a[0]+c[0])/2,(a[1]+c[1])/2,d/pinch);pinch=d}
   if(moved>6)stopTour()});
 function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);pinch=null;cv.classList.remove('drag');if(performance.now()-lastMove>80)vel={x:0,y:0};
-  if(moved<6&&pts.size===0){vel={x:0,y:0};const h=hit(...toW(e.clientX,e.clientY));if(h){ac();stopTour();if(h.k==='rel')openRelic(h.r);else if(h.id)openScene(h.id);else if(h.ag!==undefined){closeCard();pokeAgent(h.ag)}else{closeCard();toast(h.name)}}else closeCard()}}
+  if(moved<6&&pts.size===0){vel={x:0,y:0};const h=hit(...toW(e.clientX,e.clientY));if(h){ac();stopTour();if(h.k==='rel')openRelic(h.r);else if(h.id)openScene(h.id);else if(h.ag!==undefined){closeCard();pokeAgent(h.ag)}else{closeCard();toast(h.name)}}else{closeCard();if(vw<=700)pop()}}}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('pointerleave',()=>{if(!pts.size){hover=null;cv.classList.remove('hot')}});
 cv.addEventListener('wheel',e=>{e.preventDefault();fly=null;vel={x:0,y:0};zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
@@ -95,7 +106,7 @@ setTimeout(()=>{const h=$('#hint');if(h)h.style.opacity=0},9000);
 
 for(const r of RELICS)r.p=RPOS[r.id];CCCP=badge(c=>{c.clearRect(0,0,128,128);F(c,800,40);c.fillStyle='#c8202a';c.save();c.translate(64,66);c.scale(.72,1.25);c.fillText('СССР',0,0);c.restore()});
 try{speechSynthesis.getVoices()}catch(e){}
-buildWorld();resize();fit();counters();GLR.init();
+buildWorld();resize();fit();counters();gfxSync();sndSync();GLR.init();{const[x,y,w,h]=sceneRect('khanate');cam.z=HZ();cam.x=x+w*.42;cam.y=y+h*.62;clamp()}
 addEventListener('resize',()=>{resize();thumb=-1});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{REDRAW.forEach(f=>f());TILES.forEach(f=>f());for(let i=0;i<99;i++)DIRTY.push(0);GLR.atlas();thumb=-1});
 requestAnimationFrame(render);

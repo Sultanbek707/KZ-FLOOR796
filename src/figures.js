@@ -144,7 +144,7 @@ function look(o,name,n){const C=CHAR[name]&&!o.raw?{...o,...CHAR[name]}:o,l={...
   if(l.trim===undefined||l.trim===0)l.trim=0;l.coat=C.coat||(!C.short&&!C.long&&(l.kind==='chapan'));
   l.sl=C.sleeve||(C.bare?l.skin:shade(rb,.93));l.pn=C.pants||'#33281f';l.bt=C.boot||'#1f1510';l.gv=C.glove||l.skin;
   l.hs=C.hr||(C.lh?HAIRF[n%4]:C.braid?'braids':fem?'long':HAIRM[n%4]);if(C.hat==='mop'){l.hs='tsoi';l.hat=0}if(C.hat==='bun'){l.hs='bun';l.hat=0}
-  l.hm=(kid?1.16:1);return l}
+  l.hm=(kid?.84:.62);return l}
 const pick2=(a,n)=>a[n%a.length];
 
 /* ======================= bodies in motion ======================= */
@@ -164,8 +164,8 @@ function setPose(V,pose,o,ph,st,t){const s1=(f,k=1)=>sin(t*f+ph*k),j=sin(t*9+ph)
   V[0]=4.9;V[1]=.8;V[2]=8.7;V[3]=-4.9;V[4]=.8;V[5]=8.7;V[6]=2;V[7]=.3;V[8]=1.1;V[9]=0;V[10]=-2;V[11]=-.2;V[12]=1.1;V[13]=0;V[14]=9.7+.05*s1(2);V[15]=0;V[16]=.4*sin(t*.45+ph);V[17]=.015*s1(1.3);V[18]=.05*s1(.6);V[19]=.42*sin(t*.37+ph)*Math.max(0,sin(t*.21+ph*2)+.4);V[20]=.05*s1(.9);V[21]=.05*s1(.5,2);V[22]=0;V[23]=0;V[24]=0;
   const legsSit=()=>{V[14]=6.5;V[6]=2;V[7]=5.2;V[8]=1.1;V[10]=-2;V[11]=5;V[12]=1.1;V[16]=0;V[9]=V[13]=.1},legsFloor=()=>{V[14]=1.7;V[6]=-1.6;V[7]=4.4;V[8]=1;V[10]=1.8;V[11]=3.4;V[12]=1.1;V[9]=V[13]=1;V[16]=0;V[22]=V[23]=.2};
   switch(pose){
-   case'walk':case'run':{const R=pose==='run',k=o.k===undefined?1:o.k,S=(R?9.4:6.7)*k,f=st.g/(2*PI),a=foot(f,S,R?4:1.9),b=foot(f+.5,S,R?4:1.9),c=cos(st.g),q=sin(st.g);V[7]=a[0];V[8]=a[1];V[22]=a[2];V[11]=b[0];V[12]=b[1];V[23]=b[2];V[6]=1.4;V[10]=-1.4;V[14]=9.55+(R?.9:.32)*abs(c)*k-(1-abs(c))*.18*k;V[16]=.42*q*k;V[17]=(R?.26:.07)*k;V[18]=-.17*c*k;
-     V[0]=4.7-abs(a[0])*.12;V[1]=.7-a[0]*(R?.62:.56);V[2]=R?12.6:8.9+abs(a[0])*.22;V[3]=-V[0];V[4]=.7-b[0]*(R?.62:.56);V[5]=R?12.6:8.9+abs(b[0])*.22;V[19]=.3*sin(t*.31+ph)-V[18];V[20]=.03*sin(st.g*2);V[21]=0;break}
+   case'walk':case'run':{const R=pose==='run',k=o.k===undefined?1:o.k,S=(R?11:7.8)*k,f=st.g/(2*PI),a=foot(f,S,R?4:1.9),b=foot(f+.5,S,R?4:1.9),c=cos(st.g),q=sin(st.g);V[7]=a[0];V[8]=a[1];V[22]=a[2];V[11]=b[0];V[12]=b[1];V[23]=b[2];V[6]=1.4;V[10]=-1.4;V[14]=9.55+(R?.9:.32)*abs(c)*k-(1-abs(c))*.18*k;V[16]=.42*q*k;V[17]=(R?.26:.07)*k;V[18]=-.17*c*k;
+     V[0]=4.7-abs(a[0])*.12;V[1]=.7-a[0]*(R?.52:.46);V[2]=R?12.6:8.9+abs(a[0])*.22;V[3]=-V[0];V[4]=.7-b[0]*(R?.52:.46);V[5]=R?12.6:8.9+abs(b[0])*.22;V[19]=.3*sin(t*.31+ph)-V[18];V[20]=.03*sin(st.g*2);V[21]=0;break}
    case'wave':V[0]=6.4+1.6*sin(t*7+ph);V[1]=1.6;V[2]=22.6-.4*abs(j);V[24]=1;V[21]=.1*s1(3);break;
    case'cheer':{const h=Math.max(0,sin(t*7+ph));V[0]=5.4+.6*j;V[2]=22.6+2*sin(t*7+ph);V[3]=-5.4+.6*j;V[5]=22.6+2*sin(t*7+ph+.7);V[1]=V[4]=1.4;V[14]=9.6+h*1.9;V[8]=V[12]=1.1+h*1.7;V[22]=V[23]=-h*.5;V[20]=-.16;V[24]=1;break}
    case'talk':gest(V,t,ph,1);break;
@@ -198,7 +198,7 @@ function man(x,y,yaw,o,pose='stand',name,z=0){
   if(!st||st.nm!==name||st.rb!==o.robe||st.ht!==o.hat){const n=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);st={nm:name,rb:o.robe,ht:o.hat,n,l:look(o,name,n),v:new Float32Array(NV),f:new Float32Array(NV),k:1,p:pose,g:n%7,x,y,new:1};FST.set(key,st)}
   const l=st.l,t=T,ph=st.n%10,s=fs=(l.s||1),V=st.v;
   /* the gait follows the distance really covered, so feet do not slide */
-  {const d=Math.hypot(x-st.x,y-st.y);st.g+=d>.002&&d<12?d/(12*s)*2*PI*(pose==='run'?.62:1):(pose==='walk'||pose==='run')&&d<=.002?DT*5.5:0;st.x=x;st.y=y}
+  {const d=Math.hypot(x-st.x,y-st.y);st.g+=d>.002&&d<12?d/(13.9*s)*2*PI*(pose==='run'?.62:1):(pose==='walk'||pose==='run')&&d<=.002?DT*5.5:0;st.x=x;st.y=y}
   if(pose!==st.p){st.f.set(V);st.k=0;st.p=pose}
   const spk=SPK[SID||o.pid],me=spk&&spk.on&&name!==undefined&&spk.name===name&&(spk.key===undefined||spk.key===key);if(spk&&spk.on&&spk.name===name&&spk.key===undefined&&(!spk.want||spk.want===key))spk.key=key;
   const it=o.it||l.it;setPose(Vt,pose,{it,k:o.k,tempo:o.tempo},ph,st,t);
@@ -215,42 +215,42 @@ function man(x,y,yaw,o,pose='stand',name,z=0){
   /* the head always turns gradually */
   st.hy=st.hy===undefined?V[19]:st.hy+(V[19]-st.hy)*Math.min(1,DT*6);V[19]=st.hy;
   fX=ox+x;fY=oy+y;fZ=z;fA=yaw;fC=cos(yaw);fS=sin(yaw);
-  const pz=V[14],py=V[15],px=V[16],ln=V[17],tw=V[18],cl=cos(ln),sl=sin(ln),ct=cos(tw),sT=sin(tw),bk=l.bulk?1.24:1,wd=(l.wide||1)*bk*(l.fem?.92:1),fr=l.fem;
+  const pz=V[14]+Math.max(0,V[14]-6.5)*.93,py=V[15],px=V[16],ln=V[17],tw=V[18],cl=cos(ln),sl=sin(ln),ct=cos(tw),sT=sin(tw),bk=l.bulk?1.24:1,wd=(l.wide||1)*bk*(l.fem?.92:1),fr=l.fem;
   /* chest space -> figure space */
-  const cx=(a,b,c)=>a*ct-(b*cl+(c-9.8)*sl)*sT+px,cy=(a,b,c)=>a*sT+(b*cl+(c-9.8)*sl)*ct+py,cz=(a,b,c)=>pz+(c-9.8)*cl-b*sl;
+  const cx=(a,b,c)=>(a*=.87,a*ct-(b*cl+(c-9.8)*1.07*sl)*sT+px),cy=(a,b,c)=>(a*=.87,a*sT+(b*cl+(c-9.8)*1.07*sl)*ct+py),cz=(a,b,c)=>pz+(c-9.8)*1.07*cl-b*sl;
   const Cx=(a,b,c,w,d,h,col,m,e,kh,kv,tp,pt=0,ro=0)=>P(cx(a,b,c),cy(a,b,c),cz(a,b,c),w,d,h,col,m,e,kh,kv,tp,-ln+pt,ro,tw);
   const rb=l.robe,lc=l.bare?l.skin:(l.long?shade(rb,.7):l.pn),tm=l.trim||l.coat&&l.kind==='chapan';
   /* legs */
-  for(let i=0;i<2;i++){const m=i?-1:1,q=i?10:6,hx=px+m*1.75,ax=V[q],ay=V[q+1]+py,az=V[q+2],po=V[q+3];ik(hx,py,pz,ax,ay,az,4.7,4.4,m*po*1.4+m*.12,1,po?.5:.12);
-    LB(hx,py,pz,K[0],K[1],K[2],3.7*bk,lc,l.bare?0:CLOTH,.1,4,.35);LB(K[0],K[1],K[2],E[0],E[1],E[2],3*bk,l.bare?l.skin:l.bootHi===0?lc:(az<3&&!l.bare?lc:lc),l.bare?0:CLOTH,.12,4,.4);
-    LB(K[0]*.45+E[0]*.55,K[1]*.45+E[1]*.55,K[2]*.45+E[2]*.55,E[0],E[1],E[2],3.15*bk,l.bt,0,.04,5,.35);
-    const fp=V[i?23:22],fy=E[1]+1.05*cos(fp),fz=E[2]-.25+1.05*sin(fp);P(E[0]+m*.12,fy,Math.max(fz,.75),2.7*bk,4.9*bk,1.9*bk,l.bt,0,0,2.6,3,0,fp)}
+  for(let i=0;i<2;i++){const m=i?-1:1,q=i?10:6,hx=px+m*1.4,ax=V[q]*.86,ay=V[q+1]+py,az=V[q+2],po=V[q+3];ik(hx,py,pz,ax,ay,az,6.1,5.7,m*po*1.4+m*.12,1,po?.5:.12);
+    LB(hx,py,pz,K[0],K[1],K[2],2.95*bk,lc,l.bare?0:CLOTH,.1,4,.35);LB(K[0],K[1],K[2],E[0],E[1],E[2],2.3*bk,l.bare?l.skin:l.bootHi===0?lc:(az<3&&!l.bare?lc:lc),l.bare?0:CLOTH,.12,4,.4);
+    LB(K[0]*.45+E[0]*.55,K[1]*.45+E[1]*.55,K[2]*.45+E[2]*.55,E[0],E[1],E[2],2.45*bk,l.bt,0,.04,5,.35);
+    const fp=V[i?23:22],fy=E[1]+.95*cos(fp),fz=E[2]-.3+.95*sin(fp);P(E[0]+m*.1,fy,Math.max(fz,.65),2.05*bk,4.3*bk,1.6*bk,l.bt,0,0,2.6,3,0,fp)}
   /* skirt or coat tail follows the legs */
-  if(l.long){if(seated){P(px,py+2.2,pz-.3,8.6*wd,8.4,5.2,rb,CLOTH,0,2.4,3);if(pz<4)P(px,py+3,1.6,11.4,8.6,3.2,rb,TRIM,.05,2.2,3)}else{const mid=(V[7]+V[11])/2;P(px*.6,py+mid*.25,5.6,9.2*wd,7.8,10.4,rb,tm?TRIM:CLOTH,.05,2.2,9,-.17,0,0)}}
-  else if(l.coat&&!l.bare){if(seated)P(px,py+1.6,pz,8.6*wd,7.4,4.6,rb,CLOTH,0,2.4,3);else P(px*.8,py+(V[7]+V[11])*.12,8,8.3*wd,6.3,5.8,rb,tm?TRIM:CLOTH,.05,2.3,9,-.13,-ln*.5)}
-  else if(l.bare){P(px,py,pz-.4,8,6,5.4,l.shorts||'#24407a',CLOTH,0,2.4,6,-.08);P(px,py,pz+2,7.7,5.7,1.5,GOLD,CLOTH,0,2.3,6);for(const m of[-1,1])LB(px+m*1.75,py,pz-1,K[0]*0+px+m*2,py+(m>0?V[7]:V[11])*.32,pz-4.2,4.4,l.shorts||'#24407a',CLOTH,.06,6,.2)}
-  else P(px,py,pz+.2,7.3*wd,5,4,l.short?lc:shade(rb,.9),CLOTH,0,2.4,4);
-  if(l.skirtc&&!seated)P(px,py,8,8.4,6.4,4.4,l.skirtc,METAL,0,2.3,9,-.12);
+  if(l.long){if(seated){P(px,py+2.2,pz-.3,7*wd,8,4.4,rb,CLOTH,0,2.4,3);if(pz<4)P(px,py+3,1.6,11.4,8.6,3.2,rb,TRIM,.05,2.2,3)}else{const mid=(V[7]+V[11])/2;P(px*.6,py+mid*.25,pz*.56,7.5*wd,7,pz*1.07,rb,tm?TRIM:CLOTH,.05,2.2,9,-.17,0,0)}}
+  else if(l.coat&&!l.bare){if(seated)P(px,py+1.6,pz,7*wd,6.6,3.9,rb,CLOTH,0,2.4,3);else P(px*.8,py+(V[7]+V[11])*.12,pz*.8,6.8*wd,6.2,pz*.62,rb,tm?TRIM:CLOTH,.05,2.3,9,-.13,-ln*.5)}
+  else if(l.bare){P(px,py,pz-.4,6.5,4.9,4.8,l.shorts||'#24407a',CLOTH,0,2.4,6,-.08);P(px,py,pz+1.8,6.3,4.7,1.3,GOLD,CLOTH,0,2.3,6);for(const m of[-1,1])LB(px+m*1.4,py,pz-1,px+m*1.7,py+(m>0?V[7]:V[11])*.32,pz-5,3.7,l.shorts||'#24407a',CLOTH,.06,6,.2)}
+  else P(px,py,pz+.1,5.9*wd,4.1,4,l.short?lc:shade(rb,.9),CLOTH,0,2.4,4);
+  if(l.skirtc&&!seated)P(px,py,pz*.82,6.9,5.3,5,l.skirtc,METAL,0,2.3,9,-.12);
   /* torso with its painted clothes */
-  Cx(0,0,13.7,8*wd,(l.wide?5.8:5.2)*bk,9.4,rb,l.bi?TEX:CLOTH,l.bi?l.bi/1024:0,2.5,3.6,fr?.07:.1);
-  if(l.cape)Cx(0,-2.6,10.4,10.6,2.4,15.4,l.cape,CLOTH,0,3,7,-.16,.10+.05*sin(t*1.6));
-  if(it==='bag')Cx(0,-3.7,14,6.6,3.8,7.6,o.ic||'#2f6fb8',CLOTH,0,3.4,4);
-  if(l.bulk){Cx(0,-4,14.2,8.4,4.4,11,'#d8dee4',METAL,0,4,5);Cx(0,-6.2,16,5,.8,3.4,'#8a929a',METAL,0,4,5)}
+  Cx(0,0,13.6,6.5*wd,(l.wide?4.9:4.2)*bk,10,rb,l.bi?TEX:CLOTH,l.bi?l.bi/1024:0,2.5,3.6,fr?.07:.1);
+  if(l.cape)Cx(0,-2.2,9.4,8.8,2,18,l.cape,CLOTH,0,3,7,-.16,.10+.05*sin(t*1.6));
+  if(it==='bag')Cx(0,-3.1,14,5.2,3.1,6.8,o.ic||'#2f6fb8',CLOTH,0,3.4,4);
+  if(l.bulk){Cx(0,-3.7,14.2,7.2,4,11,'#d8dee4',METAL,0,4,5);Cx(0,-6.2,16,5,.8,3.4,'#8a929a',METAL,0,4,5)}
   /* arms */
   const HR=[0,0,0],HL=[0,0,0];
-  for(let i=0;i<2;i++){const m=i?-1:1,q=i?3:0,sx=cx(m*4.05*wd,0,16.3),sy=cy(m*4.05*wd,0,16.3),sz=cz(m*4.05*wd,0,16.3),tx=cx(V[q],V[q+1],V[q+2]),ty=cy(V[q],V[q+1],V[q+2]),tz=cz(V[q],V[q+1],V[q+2]),ep=V[24];
-    ik(sx,sy,sz,tx,ty,tz,4.25,4.1,m*(.75+ep*1.1),-.75+ep*.5,-.8+ep*.75);const c1=l.sl,mm=l.bare?0:CLOTH;LB(sx,sy,sz,K[0],K[1],K[2],3.1*bk,c1,mm,.1,3.4,.5);LB(K[0],K[1],K[2],E[0],E[1],E[2],2.6*bk,c1,mm,.16,3.6,.36);
-    const ux=E[0]-K[0],uy=E[1]-K[1],uz=E[2]-K[2],ul=Math.hypot(ux,uy,uz)||1;if(tm&&!l.bare)LB(E[0]-ux/ul*1.1,E[1]-uy/ul*1.1,E[2]-uz/ul*1.1,E[0]-ux/ul*.2,E[1]-uy/ul*.2,E[2]-uz/ul*.2,2.75,typeof l.trim==='string'?l.trim:GOLD,0,0,8,.1);
-    const gb=l.bare&&l.glove?1.75:1,Hx=E[0]+ux/ul*.8*gb,Hy=E[1]+uy/ul*.8*gb,Hz=E[2]+uz/ul*.8*gb;P(Hx,Hy,Hz,2.1*gb*bk,2.3*gb*bk,2.5*gb*bk,l.gv,0,0,2.4,2.4);const h=i?HL:HR;h[0]=Hx;h[1]=Hy;h[2]=Hz}
+  for(let i=0;i<2;i++){const m=i?-1:1,q=i?3:0,sx=cx(m*3.75*wd,0,16.5),sy=cy(m*3.75*wd,0,16.5),sz=cz(m*3.75*wd,0,16.5),tx=cx(V[q],V[q+1],V[q+2]),ty=cy(V[q],V[q+1],V[q+2]),tz=cz(V[q],V[q+1],V[q+2]),ep=V[24];
+    ik(sx,sy,sz,tx,ty,tz,4.7,4.4,m*(.75+ep*1.1),-.75+ep*.5,-.8+ep*.75);const c1=l.sl,mm=l.bare?0:CLOTH;LB(sx,sy,sz,K[0],K[1],K[2],2.3*bk,c1,mm,.1,3.4,.5);LB(K[0],K[1],K[2],E[0],E[1],E[2],1.9*bk,c1,mm,.16,3.6,.36);
+    const ux=E[0]-K[0],uy=E[1]-K[1],uz=E[2]-K[2],ul=Math.hypot(ux,uy,uz)||1;if(tm&&!l.bare)LB(E[0]-ux/ul*1.1,E[1]-uy/ul*1.1,E[2]-uz/ul*1.1,E[0]-ux/ul*.2,E[1]-uy/ul*.2,E[2]-uz/ul*.2,2.1,typeof l.trim==='string'?l.trim:GOLD,0,0,8,.1);
+    const gb=l.bare&&l.glove?1.75:1,Hx=E[0]+ux/ul*.8*gb,Hy=E[1]+uy/ul*.8*gb,Hz=E[2]+uz/ul*.8*gb;P(Hx,Hy,Hz,1.55*gb*bk,1.7*gb*bk,2.1*gb*bk,l.gv,0,0,2.4,2.4);const h=i?HL:HR;h[0]=Hx;h[1]=Hy;h[2]=Hz}
   /* neck and head */
-  const hm=l.hm,X=cx(0,.35,18.2),Y=cy(0,.35,18.2),Z=cz(0,.35,18.2);P(X,Y,Z,2.9,2.9,3,shade(l.skin,.84),0,0,2,4);
-  const hyw=V[19]+tw,hp=V[20]+ln*.4,hr=V[21],a1=cos(hyw),a2=sin(hyw),b1=cos(hp),b2=sin(hp),c1=cos(hr),c2=sin(hr),bx=X,by=Y+.35,bz=Z+3.4*hm;
+  const hm=l.hm,X=cx(0,.25,18.5),Y=cy(0,.25,18.5),Z=cz(0,.25,18.5);P(X,Y,Z,2,2,3,shade(l.skin,.84),0,0,2,4);
+  const hyw=V[19]+tw,hp=V[20]+ln*.4,hr=V[21],a1=cos(hyw),a2=sin(hyw),b1=cos(hp),b2=sin(hp),c1=cos(hr),c2=sin(hr),bx=X,by=Y+.25,bz=Z+3.6*hm;
   const Hd=(lx,ly,lz,w,d,h,col,m,e,kh,kv,tp,pt=0)=>{lx*=hm;ly*=hm;lz*=hm;const x1=lx*c1+lz*c2,z1=lz*c1-lx*c2,y1=ly*b1+z1*b2,z2=z1*b1-ly*b2;P(bx+x1*a1-y1*a2,by+x1*a2+y1*a1,bz+z2,w*hm,d*hm,h*hm,col,m,e,kh,kv,tp,-hp+pt,hr,hyw)};
   const talk=me&&spk.tl||o.sing||l.sing||(pose==='talk'&&!(spk&&spk.on)),tk=talk?[2,0,3,2,3,0,2,3][floor(t*8.5+ph*3)%8]:(t*.9+ph)%3.7<.13?1:0;
   if(l.hat!=='eva')Hd(0,0,0,6.3,6.3,7.1,l.skin,TEX,(l.fi+tk)/1024,2.35,2.5,.09);
   headgear(Hd,l,t,ph);
   item(it,o,l,HR,HL,P,Cx,t,ph,V,cx,cy,cz);
-  if(name!==undefined){const[u,v]=iso(ox+x,oy+y,z);HOT.push([u-7*s,v-25*s,14*s,27*s,name,SID,o.ag]);if(me){spk.x=ox+x;spk.y=oy+y;spk.u=u;spk.v=iso(ox+x,oy+y,z+(seated?pz+22:32)*s)[1]-(l.hat==='sauk'||l.hat==='gold'?9:l.hat&&l.hat!=='cap'?2:0);spk.z=z+(seated?21:31)*s;spk.hz=(l.kid?300:l.fem?205:112)+st.n%6*7;spk.fr=T}}
+  if(name!==undefined){const[u,v]=iso(ox+x,oy+y,z);HOT.push([u-6*s,v-(seated?18:24)*s,12*s,(seated?21:26)*s,name,SID,o.ag]);if(me){spk.x=ox+x;spk.y=oy+y;spk.u=u;spk.v=iso(ox+x,oy+y,z+(seated?pz+21:32)*s)[1]-(l.hat==='sauk'||l.hat==='gold'?9:l.hat&&l.hat!=='cap'?2:0);spk.z=z+(seated?21:31)*s;spk.hz=(l.kid?300:l.fem?205:112)+st.n%6*7;spk.fr=T}}
 }
 function headgear(H,l,t,ph){const c=l.hair,h=l.hat,hc=l.hc||RED,full=h==='kim'||h==='eva'||h==='comm'||h==='cosm';
   /* ears, nose */
