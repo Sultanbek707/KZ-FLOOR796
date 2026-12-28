@@ -1,0 +1,101 @@
+/* ======================= UI ======================= */
+const $=s=>document.querySelector(s);
+const card=$('#card'),panel=$('#panel'),toastEl=$('#toast');
+let tT=0;function toast(m){toastEl.textContent=m;toastEl.hidden=false;clearTimeout(tT);tT=setTimeout(()=>toastEl.hidden=true,3000)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function confetti(){if(reduce)return;for(let i=0;i<46;i++){const d=document.createElement('i');d.className='conf';d.style.left=(30+Math.random()*40)+'vw';d.style.top=(10+Math.random()*20)+'vh';d.style.background=['#f2c14a','#55e6ff','#ff4fb8','#7dff6a','#ffffff'][i%5];d.style.setProperty('--dx',(Math.random()*40-20)+'vw');d.style.animationDelay=(Math.random()*.2)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}}
+/* one card, three pages: the story, facts, questions */
+let curS=null;
+function openScene(id,tab=0){
+  const s=SB[id],x=X[id]||{m:[],k:[]},isNew=!ST.seen[id];if(isNew){ST.seen[id]=1;save();counters()}curS=id;
+  const quiz=(z,k,key)=>`<div class="quiz" data-k="${k}"><p><b>${k+1}.</b> ${esc(z[0])}</p><div class="opts">${z[1].map((o,i)=>`<button data-i="${i}" class="${ST[key][id]&&i===z[2]?'ok':''}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite">${ST[key][id]?'Бұл сұраққа дұрыс жауап бергенсің ★':''}</div></div>`;
+  const ql=z2(x.z);const i=ORDER.indexOf(id);
+  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">${esc(s.era)}</span><h2>${esc(s.t)}</h2><p class="who">${esc(s.who)}</p>
+   <div class="tabs" role="tablist">${['Оқиға','Деректер','Сұрақтар'].map((n,k)=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>
+   <div class="pg" data-p="0"><p class="st">${esc(s.st)}</p>${x.m.map(p=>`<p class="st">${esc(p)}</p>`).join('')}<blockquote>${esc(s.q[0])}<small>— ${esc(s.q[1])}</small></blockquote>${kkVoice()?'<button class="say" id="rd">Дауыстап оқу</button>':''}</div>
+   <div class="pg" data-p="1"><h3>Білесің бе?</h3><ul>${x.k.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${D[id]?`<h3>Бөлмедегі әңгіме</h3><div class="dlg">${D[id].map(l=>`<p><b>${esc(l[0])}</b>${esc(l[1])}</p>`).join('')}</div><p class="note">Диалогтар — көркем қиял.</p>`:''}</div>
+   <div class="pg" data-p="2">${quiz(s.z,0,'quiz')}${ql?quiz(ql,1,'q2'):''}</div>
+   <div class="nav"><button data-n="${ORDER[(i+ORDER.length-1)%ORDER.length]}" aria-label="Алдыңғы сахна">←</button><span>${i+1} / ${ORDER.length}</span><button data-n="${ORDER[(i+1)%ORDER.length]}" aria-label="Келесі сахна">→</button></div>`;
+  const show=k=>{card.querySelectorAll('.pg').forEach(p=>p.hidden=+p.dataset.p!==k);card.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===k));card.scrollTop=0};
+  closeGfx();closeSnd();card.hidden=false;show(tab);
+  card.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cxx'){closeCard();return}if(b.id==='rd'){readAloud([s.st,...x.m].join(' '),b);return}if(b.dataset.t){show(+b.dataset.t);return}if(b.dataset.n){stopTour();openScene(b.dataset.n);return}
+    const q=b.closest('.quiz');if(!q)return;const k=+q.dataset.k,z=k?ql:s.z,key=k?'q2':'quiz',fb=q.querySelector('.fb');
+    if(+b.dataset.i===z[2]){b.classList.add('ok');fb.textContent='Дұрыс! Тамаша ★';if(!ST[key][id]){ST[key][id]=1;save()}confetti();chime()}else{b.classList.add('no');fb.textContent='Қате. Тағы бір рет байқап көр!';pluck(150,0,.08)}};
+  if(isNew){toast(`Жаңа сахна ашылды · ${nSeen()}/${NS()}`);if(nSeen()===NS())setTimeout(()=>{toast(`Құттықтаймыз! Барлық ${NS()} сахна ашылды`);confetti()},1400)}
+  motif();flyScene(id);
+}
+/* the right answer should not always be the first one: turn the second question by its own length */
+const Z2={};const z2=z=>{if(!z)return null;const k=z[0];if(Z2[k])return Z2[k];const n=z[1].length,h=k.length%n,o=z[1].map((_,i)=>z[1][(i+h)%n]);return Z2[k]=[z[0],o,o.indexOf(z[1][z[2]])]};
+const ORDER=ROWS.flat();
+const closeCard=()=>{card.hidden=true;hush()};
+/* reading aloud only where the device has a Kazakh voice */
+const kkVoice=()=>{try{return speechSynthesis.getVoices().find(v=>/^kk/i.test(v.lang))}catch(e){return null}};
+const hush=()=>{try{speechSynthesis.cancel()}catch(e){}};
+function readAloud(tx,b){const v=kkVoice();if(!v)return;if(speechSynthesis.speaking){hush();b.textContent='Дауыстап оқу';return}const u=new SpeechSynthesisUtterance(tx);u.voice=v;u.lang=v.lang;u.rate=.95;u.onend=()=>b.textContent='Дауыстап оқу';b.textContent='Тоқтату';speechSynthesis.speak(u)}
+function openRelic(r){const isNew=!ST.rel[r.id];if(isNew){ST.rel[r.id]=1;save();counters()}
+  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">Киелі жәдігер · ${nRel()}/6</span><h2>${esc(r.n)}</h2><p class="st">${esc(r.d)}</p>`;card.hidden=false;hush();card.onclick=null;$('#cxx').onclick=closeCard;
+  for(let i=0;i<30;i++){const a=Math.random()*7,v=12+Math.random()*22;fx.push({x:r.p[0],y:r.p[1],z:r.p[2]+5,vx:Math.cos(a)*v,vy:Math.sin(a)*v,vz:30+Math.random()*30,l:1.3,c:['#f2c14a','#fff6c8','#55e6ff'][i%3]})}
+  chime();if(isNew){toast(nRel()===6?'Барлық 6 жәдігер табылды!':`Жәдігер табылды · ${nRel()}/6`);if(nRel()===6)confetti()}}
+let atView=0;
+function atlas(){
+  if(!panel.hidden){panel.hidden=true;$('#atl').classList.remove('on');return}atDraw()}
+function atDraw(){
+  const fl=[[0,'Ғарыш'],[4,'Қазақ киносы'],[3,'Ұлы дала мен хандық'],[2,'Алаш және ерлік'],[1,'Әдебиет, күй, мақтан'],[5,'Жібек жолы'],[6,'Салт-дәстүр']];
+  const row=(s,tl)=>`<button class="row ${ST.seen[s.id]?'seen':''}" data-id="${s.id}"><i class="dot"></i><span>${tl?`<small>${esc(X[s.id].tl||s.era)}</small>`:''}${esc(s.t)}</span><em>${(ST.quiz[s.id]?'★':'')+(ST.q2[s.id]?'★':'')}</em></button>`;
+  panel.innerHTML=`<button class="x" id="pxx" aria-label="Жабу">×</button><h2>Атлас</h2><p>Сахна: ${nSeen()}/${NS()} · Дұрыс жауап: ${nQ()}/${NS()*2} · Жәдігер: ${nRel()}/6</p><div class="tabs"><button data-v="0" aria-selected="${!atView}">Бөлмелер</button><button data-v="1" aria-selected="${!!atView}">Уақыт сызығы</button></div>`+
+   (atView?'<div class="line">'+S.slice().sort((a,b)=>X[a.id].y-X[b.id].y).map(s=>row(s,1)).join('')+'</div>':fl.map(([f,n])=>`<h3>${n}</h3>`+S.filter(s=>s.f===f).map(s=>row(s)).join('')).join(''))+
+   `<h3>Киелі жәдігерлер</h3>`+RELICS.map(r=>`<div class="row ${ST.rel[r.id]?'seen':''}"><i class="dot"></i><span>${ST.rel[r.id]?esc(r.n):'Әлі табылған жоқ'}</span></div>`).join('')+
+   `<h3>Прогресс</h3><button class="row" id="rst"><span>Прогресті тазалау</span></button>`;
+  panel.hidden=false;$('#atl').classList.add('on');
+  panel.onclick=e=>{if(e.target.closest('#pxx')){atlas();return}const v=e.target.closest('[data-v]');if(v){atView=+v.dataset.v;atDraw();panel.scrollTop=0;return}
+    const b=e.target.closest('[data-id]');if(b){panel.hidden=true;$('#atl').classList.remove('on');stopTour();openScene(b.dataset.id);return}
+    const r=e.target.closest('#rst');if(r){if(r.dataset.sure){ST={seen:{},quiz:{},rel:{},q2:{}};save();counters();panel.hidden=true;$('#atl').classList.remove('on');toast('Прогресс тазартылды')}else{r.dataset.sure=1;r.querySelector('span').textContent='Расымен бе? Тағы бір рет басыңыз'}}};
+}
+/* graphics panel */
+const gfxP=$('#gfx');
+function gfxSync(){gfxP.querySelectorAll('[data-g]').forEach(i=>i.checked=!!GFX[i.dataset.g]);gfxP.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==='a'?!!GFX.auto:!GFX.auto&&+b.dataset.q===GFX.q))}
+const gfxSave=()=>{try{localStorage.setItem('sh796-iso-gfx',JSON.stringify(GFX))}catch(e){}};
+$('#gfxb').onclick=()=>{closeSnd();gfxP.hidden=!gfxP.hidden;$('#gfxb').setAttribute('aria-expanded',!gfxP.hidden);$('#gfxb').classList.toggle('on',!gfxP.hidden);if(!gfxP.hidden){card.hidden=true;gfxSync()}};
+gfxP.onchange=e=>{const k=e.target.dataset.g;if(k){GFX[k]=e.target.checked?1:0;gfxSave()}};
+gfxP.onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'){GFX.auto=1;GFX.q=2;seenN=slowN=slowS=0}else{GFX.auto=0;GFX.q=+b.dataset.q}resize();gfxSync();gfxSave()};
+const closeGfx=()=>{if(!gfxP.hidden)$('#gfxb').onclick()};
+/* sound panel */
+const sndP=$('#snd');
+function sndSync(){sndP.querySelectorAll('[data-s]').forEach(i=>i.value=SND[i.dataset.s]*100);$('#son').checked=!!SND.on;$('#stk').checked=!!talkOn;$('#mus').classList.toggle('off',!SND.on);nowPlaying()}
+$('#mus').onclick=()=>{ac();closeGfx();sndP.hidden=!sndP.hidden;$('#mus').setAttribute('aria-expanded',!sndP.hidden);$('#mus').classList.toggle('on',!sndP.hidden);if(!sndP.hidden){card.hidden=true;sndSync()}};
+const closeSnd=()=>{if(!sndP.hidden)$('#mus').onclick()};
+sndP.oninput=e=>{const k=e.target.dataset.s;if(k){SND[k]=e.target.value/100;sndSave()}};
+$('#son').onchange=e=>{SND.on=e.target.checked?1:0;sndSave();sndSync()};$('#stk').onchange=e=>{talkOn=e.target.checked?1:0};
+$('#snx').onclick=()=>{ac();if(!SND.on){SND.on=1;sndSave()}const n=((area<0?0:area)+1)%PIECES.length;hold=n;want=n;sndSync()};
+const TOUR=ORDER;
+let tour=null;
+function startTour(){tour={i:-1,left:0};$('#tour').setAttribute('aria-pressed','true');$('#tour').textContent='Турды тоқтату'}
+function stopTour(){if(!tour)return;tour=null;$('#tour').setAttribute('aria-pressed','false');$('#tour').textContent='Авто-тур'}
+function tourTick(dt){if(!tour)return;tour.left-=dt;if(tour.left<=0){tour.i=(tour.i+1)%TOUR.length;tour.left=14;openScene(TOUR[tour.i])}}
+$('#tour').onclick=()=>{ac();tour?stopTour():startTour()};
+$('#atl').onclick=atlas;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{MODE=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));mLast=0});
+$('#zi').onclick=()=>{fly=null;zoomAt(vw/2,vh/2,1.5)};$('#zo').onclick=()=>{fly=null;zoomAt(vw/2,vh/2,1/1.5)};$('#zf').onclick=()=>{fly=null;fit()};
+$('#go').onclick=()=>{$('#intro').remove();ac();const[a,b,w,h]=sceneRect(vw>700?'zhibek':'gagarin');flyTo(a+w/2,b+h/2,vw>700?2.1:2.3)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeGfx();closeSnd();closeCard();if(!panel.hidden)atlas();stopTour()}if(e.target.closest&&e.target.closest('button'))return;if(e.key==='+'||e.key==='=')zoomAt(vw/2,vh/2,1.25);if(e.key==='-')zoomAt(vw/2,vh/2,.8);
+  const m={ArrowLeft:[-60,0],ArrowRight:[60,0],ArrowUp:[0,-60],ArrowDown:[0,60]}[e.key];if(m){fly=null;cam.x+=m[0]/cam.z;cam.y+=m[1]/cam.z;clamp()}});
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;fly=null;vel={x:0,y:0};lastMove=performance.now();cv.classList.add('drag');if(pts.size===2){const[a,c]=[...pts.values()];pinch=Math.hypot(a[0]-c[0],a[1]-c[1])}});
+cv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)){const h=hit(...toW(e.clientX,e.clientY));hover=h&&h.k==='fig'?h:null;cv.classList.toggle('hot',!!h);return}
+  const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  const now=performance.now(),el=Math.max(1,now-lastMove);lastMove=now;
+  if(pts.size===1){cam.x-=dx/cam.z;cam.y-=dy/cam.z;vel={x:dx/el*.9+vel.x*.1,y:dy/el*.9+vel.y*.1};clamp()}else if(pts.size===2){vel={x:0,y:0};const[a,c]=[...pts.values()],d=Math.hypot(a[0]-c[0],a[1]-c[1]);if(pinch)zoomAt((a[0]+c[0])/2,(a[1]+c[1])/2,d/pinch);pinch=d}
+  if(moved>6)stopTour()});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);pinch=null;cv.classList.remove('drag');if(performance.now()-lastMove>80)vel={x:0,y:0};
+  if(moved<6&&pts.size===0){vel={x:0,y:0};const h=hit(...toW(e.clientX,e.clientY));if(h){ac();stopTour();if(h.k==='rel')openRelic(h.r);else if(h.id)openScene(h.id);else if(h.ag!==undefined){closeCard();pokeAgent(h.ag)}else{closeCard();toast(h.name)}}else closeCard()}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{if(!pts.size){hover=null;cv.classList.remove('hot')}});
+cv.addEventListener('wheel',e=>{e.preventDefault();fly=null;vel={x:0,y:0};zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
+setTimeout(()=>{const h=$('#hint');if(h)h.style.opacity=0},9000);
+
+for(const r of RELICS)r.p=RPOS[r.id];CCCP=badge(c=>{c.clearRect(0,0,128,128);F(c,800,40);c.fillStyle='#c8202a';c.save();c.translate(64,66);c.scale(.72,1.25);c.fillText('СССР',0,0);c.restore()});
+try{speechSynthesis.getVoices()}catch(e){}
+buildWorld();resize();fit();counters();GLR.init();
+addEventListener('resize',()=>{resize();thumb=-1});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{REDRAW.forEach(f=>f());TILES.forEach(f=>f());for(let i=0;i<99;i++)DIRTY.push(0);GLR.atlas();thumb=-1});
+requestAnimationFrame(render);

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHANYRAQ 796: QAZAQSTAN</title>
+<meta name="claude:search" content="SHANYRAQ 796: QAZAQSTAN is a living isometric world: one huge floor seen from above at an angle, where hundreds of animated characters walk, talk in speech bubbles and play music. Thirty five open rooms show Baikonur and Kazakh cosmonauts, Kazakh cinema, the Great Steppe and the Khanate, Alash and wartime courage, literature and music, the Silk Road, and living customs such as Nauryz, eagle hunting and aitys. Every scene has a longer story, facts and two quiz questions, and an atlas puts them on a timeline. Hunt for six hidden relics, take the guided tour, switch between day, sunset and night, and listen to seven original dombra and qobyz pieces that change with the part of the floor in view. All in Kazakh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Montserrat:wght@800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--gold:#f2c14a;--cyan:#55e6ff;--ink:#f4f1ea;--glass:rgba(14,16,38,.42);--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#05061a;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#cv.drag{cursor:grabbing}#cv.hot{cursor:pointer}
+.glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:999px}
+button{font:600 14px Inter,sans-serif;color:var(--ink);background:transparent;border:0;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.12)}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.on,button[aria-pressed=true]{background:var(--gold);color:#1a1206}
+#tl{position:fixed;left:10px;top:10px;display:flex;align-items:center;gap:12px;padding:6px 16px 6px 8px;z-index:5;max-width:calc(100% - 20px)}
+.logo{font:800 15px/1 Unbounded,sans-serif;letter-spacing:.02em;white-space:nowrap;padding-left:8px}
+.logo i{font-style:normal;color:var(--gold)}
+.cnt{font-size:13px;white-space:nowrap;color:#d8dcf0}.cnt b{color:#fff;font-size:15px}
+#tr{position:fixed;right:10px;top:10px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;z-index:5;max-width:calc(100% - 20px)}
+#tr>.glass{display:flex;padding:3px}
+#mm{position:fixed;right:10px;bottom:10px;z-index:5;padding:6px;border-radius:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+#mini{display:block;width:216px;height:158px;border-radius:9px;cursor:crosshair}
+#mm .zb{display:flex;gap:4px}#mm .zb button{min-width:40px;background:rgba(255,255,255,.08)}
+#hint{position:fixed;left:12px;bottom:12px;z-index:4;padding:8px 14px;font-size:13px;color:#d8dcf0;transition:opacity .6s}
+#card{position:fixed;right:10px;top:64px;width:min(400px,calc(100% - 20px));max-height:calc(100% - 240px);overflow-y:auto;z-index:7;background:rgba(18,16,40,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:18px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#card .x{position:absolute;right:8px;top:8px;font-size:22px;min-width:40px;padding:0}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#1a1206;background:var(--gold);border-radius:999px;padding:3px 10px}
+#card h2{margin:10px 36px 2px 0;font:800 22px/1.15 Montserrat,Inter,sans-serif;color:#fff}
+#card .who{margin:0 0 10px;color:var(--cyan);font-weight:600;font-size:14px}
+#card .st{margin:0 0 12px;font-size:15px;color:#ecebf5}
+#card blockquote{margin:0 0 14px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);border-radius:0 10px 10px 0;font-style:italic}
+#card blockquote small{display:block;font-style:normal;color:#b9bbd6;margin-top:2px}
+.quiz{padding:2px 0 10px}.quiz+.quiz{border-top:1px solid var(--line);padding-top:12px}
+.quiz h3{margin:0 0 6px;font:700 15px Inter,sans-serif;color:var(--gold)}
+.quiz p{margin:0 0 8px}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opts button{background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:12px;text-align:left;min-height:44px}
+.opts button.ok{background:#2f9a5a;border-color:#2f9a5a;color:#fff}.opts button.no{background:#9a2f3f;border-color:#9a2f3f;color:#fff}
+.fb{margin-top:8px;font-weight:700;min-height:22px}
+#panel{position:fixed;left:10px;top:64px;bottom:10px;width:min(400px,calc(100% - 20px));overflow-y:auto;z-index:6;background:rgba(18,16,40,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:18px}
+#panel h2{margin:0 40px 4px 0;font:800 22px/1.1 Montserrat,Inter,sans-serif}
+#panel h3{margin:16px 0 6px;font:700 14px Inter,sans-serif;color:var(--gold)}
+#panel .x{position:absolute;right:8px;top:8px;font-size:22px;min-width:40px;padding:0}
+.row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border-radius:12px;padding:6px 10px;min-height:44px}
+.row .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#555a80}.row.seen .dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.row span{flex:1}.row em{font-style:normal;color:var(--gold);font-size:12px}
+#tip{position:fixed;left:0;top:0;z-index:4;padding:3px 10px;border-radius:999px;background:rgba(18,16,40,.88);border:1px solid var(--line);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none}
+#gfx{position:fixed;right:10px;top:64px;width:min(330px,calc(100% - 20px));max-height:calc(100% - 270px);overflow-y:auto;z-index:7;background:rgba(18,16,40,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+#gfx h2{margin:0 0 10px;font:800 18px/1.1 Montserrat,Inter,sans-serif}
+#gfx .seg{display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.08);border-radius:999px;margin-bottom:6px}
+#gfx .seg button{padding:0 4px;font-size:13px}
+#gfx label{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}
+#gfx input{width:18px;height:18px;accent-color:var(--gold);flex:none}
+[hidden]{display:none!important}
+#snd{position:fixed;right:10px;top:64px;width:min(330px,calc(100% - 20px));max-height:calc(100% - 270px);overflow-y:auto;z-index:7;background:rgba(18,16,40,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+#snd h2{margin:0 0 6px;font:800 18px/1.1 Montserrat,Inter,sans-serif}
+#snd label{display:flex;align-items:center;gap:10px;min-height:38px;cursor:pointer}
+#snd input{accent-color:var(--gold)}#snd input[type=checkbox]{width:18px;height:18px;flex:none}
+#snd .rg span{flex:0 0 108px}#snd .rg input{flex:1}
+.np{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:#d8dcf0}.np b{color:var(--cyan);flex:1}.np button{background:rgba(255,255,255,.1);font-size:13px;white-space:nowrap}
+#mus.off{text-decoration:line-through;opacity:.7}
+.tabs{display:flex;gap:4px;margin:0 0 12px;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
+.tabs button{flex:1;padding:0 8px;min-height:38px;font-size:14px}.tabs button[aria-selected=true]{background:var(--gold);color:#1a1206}
+.pg h3{margin:2px 0 6px;font:700 15px Inter,sans-serif;color:var(--gold)}
+.pg ul{margin:0 0 14px;padding-left:20px}.pg li{margin-bottom:8px}
+.dlg p{margin:0 0 8px;padding:8px 12px;border-radius:4px 14px 14px 14px;background:rgba(255,255,255,.08)}.dlg p:nth-child(even){border-radius:14px 4px 14px 14px;background:rgba(85,230,255,.1)}
+.dlg b{display:block;font-size:12px;color:var(--gold)}
+.note{margin:0;font-size:12px;color:#b9bbd6}
+.say{background:rgba(255,255,255,.1);border:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;color:#b9bbd6;font-size:13px}.nav button{min-width:52px;background:rgba(255,255,255,.08);font-size:18px}
+.line{position:relative}.line .row{align-items:flex-start}.line .row .dot{margin-top:7px}.line:before{content:"";position:absolute;left:14px;top:12px;bottom:20px;width:2px;background:var(--line)}.line .dot{position:relative}
+.row small{display:block;color:var(--gold);font-size:12px}
+.bub{position:fixed;left:0;top:0;z-index:3;max-width:236px;padding:7px 12px 8px;border-radius:14px;background:#fffdf6;color:#1b1a2a;font:600 14px/1.32 Inter,sans-serif;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.bub:after{content:"";position:absolute;left:var(--t,50%);bottom:-7px;width:14px;height:8px;margin-left:-7px;background:#fffdf6;clip-path:polygon(0 0,100% 0,45% 100%)}
+.bub b{display:block;font-size:11px;font-weight:700;color:#a3262b;line-height:1.3}.bub i{font-style:normal;color:transparent}
+#intro .fic{margin:14px 0 0;font-size:12px;color:#aeb2d0}
+#toast{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:9;padding:10px 18px;border-radius:999px;background:var(--gold);color:#1a1206;font-weight:700;box-shadow:0 0 24px rgba(242,193,74,.6);max-width:calc(100% - 20px);text-align:center}
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(5,6,26,.5);padding:16px}
+#intro>div{max-width:540px;text-align:center;background:rgba(18,16,40,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:28px 26px 24px}
+#intro h1{margin:0 0 10px;font:800 clamp(26px,6vw,42px)/1.05 Unbounded,sans-serif}
+#intro h1 i{font-style:normal;color:var(--gold)}
+#intro p{margin:0 0 18px;color:#d8dcf0}
+#intro button{background:var(--gold);color:#1a1206;font-size:16px;padding:0 26px;min-height:48px}
+.conf{position:fixed;width:8px;height:12px;z-index:11;pointer-events:none;border-radius:2px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),70vh) rotate(720deg);opacity:0}}
+@media(max-width:700px){#tl{gap:8px;padding:4px 12px 4px 6px}.logo{font-size:13px}#tr{top:58px}#card{top:auto;bottom:10px;max-height:58%;right:10px}#tr button{padding:0 9px;font-size:13px}#mini{width:150px;height:110px}#panel{top:112px}#gfx,#snd{top:112px;max-height:calc(100% - 124px)}.bub{max-width:200px;font-size:13px}#hint{display:none}}
+@media(prefers-reduced-motion:reduce){.conf{animation:none;display:none}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="SHANYRAQ 796: қазақ тарихы мен мәдениетінің тірі әлемі"></canvas>
+<div id="tl" class="glass"><span class="logo">SHANYRAQ <i>796</i></span><span class="cnt">Сахна <b id="cs">0</b>/35</span><span class="cnt">Жәдігер <b id="cr">0</b>/6</span></div>
+<div id="tr">
+  <div class="glass" role="group" aria-label="Тәулік уақыты"><button data-m="0">Күн</button><button data-m="1">Алтын батыс</button><button data-m="2" class="on">Түн</button></div>
+  <div class="glass"><button id="mus" aria-expanded="false" aria-controls="snd">Дыбыс</button><button id="atl">Атлас</button><button id="tour" aria-pressed="false">Авто-тур</button><button id="gfxb" aria-expanded="false" aria-controls="gfx">Графика</button></div>
+</div>
+<div id="mm" class="glass"><canvas id="mini" width="432" height="316" aria-label="Шағын карта"></canvas><div class="zb"><button id="zo" aria-label="Алыстату">−</button><button id="zf">Бәрі</button><button id="zi" aria-label="Жақындату">+</button></div></div>
+<div id="hint" class="glass">Сүйреңіз, жақындатыңыз: кейіпкерлер сөйлейді</div>
+<aside id="card" hidden></aside>
+<aside id="panel" hidden></aside>
+<div id="toast" hidden></div>
+<div id="tip" hidden></div>
+<section id="gfx" aria-label="Графика" hidden>
+  <h2>Графика</h2>
+  <div class="seg" role="group" aria-label="Сапа"><button data-q="a">Авто</button><button data-q="0">Төмен</button><button data-q="1">Орта</button><button data-q="2">Жоғары</button></div>
+  <label><input type="checkbox" data-g="refl"><span>Еден шағылысы</span></label>
+  <label><input type="checkbox" data-g="pbr"><span>Материал өрнегі, тот пен сызат</span></label>
+  <label><input type="checkbox" data-g="ink"><span>Сурет контуры</span></label>
+  <label><input type="checkbox" data-g="bloom"><span>Bloom жарқылы</span></label>
+  <label><input type="checkbox" data-g="rays"><span>Шам сәулелері</span></label>
+  <label><input type="checkbox" data-g="grade"><span>Кино түсі</span></label>
+</section>
+<section id="snd" aria-label="Дыбыс" hidden>
+  <h2>Дыбыс</h2>
+  <p class="np">Қазір: <b id="np">—</b><button id="snx">Келесі әуен</button></p>
+  <label><input type="checkbox" id="son"><span>Дыбысты қосу</span></label>
+  <label class="rg"><span>Музыка</span><input type="range" min="0" max="100" data-s="mus"></label>
+  <label class="rg"><span>Орта дыбысы</span><input type="range" min="0" max="100" data-s="amb"></label>
+  <label class="rg"><span>Дауыстар</span><input type="range" min="0" max="100" data-s="voice"></label>
+  <label><input type="checkbox" id="stk"><span>Сөйлесу көпіршіктері</span></label>
+</section>
+<div id="intro"><div>
+  <h1>SHANYRAQ <i>796</i><br>QAZAQSTAN</h1>
+  <p>Бір шаңырақ астындағы тірі қалашық: 35 бөлме, жүздеген кейіпкер. Жақындатсаңыз, олардың әңгімесін естисіз. Сахнаны басып, тарихын оқыңыз, сұрақтарға жауап беріңіз және жасырылған 6 жәдігерді табыңыз.</p>
+  <button id="go">Саяхатты бастау</button>
+  <p class="fic">Көпіршіктегі диалогтар — көркем қиял. Музыка осы сайт үшін жазылған.</p>
+</div></div>
+<script>
