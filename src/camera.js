@@ -6,7 +6,7 @@ const pts=new Map();let moved=0,pinch=null,lastMove=0;
 const minZ=()=>Math.min(vw/W,vh/H)*.95,maxZ=()=>8;
 function clamp(){cam.z=Math.min(maxZ(),Math.max(minZ(),cam.z));const hw=vw/2/cam.z,hh=vh/2/cam.z;cam.x=hw*2>=W?W/2:Math.min(W-hw,Math.max(hw,cam.x));cam.y=hh*2>=H?H/2:Math.min(H-hh,Math.max(hh,cam.y));
  /* stay over the floor, so that little of the outside is seen */
- const g=ground(cam.x,cam.y),m=Math.min(FX/2-20,hw*.34),n=Math.min(FY/2-20,hw*.34),x=Math.max(m,Math.min(FX-m,g[0])),y=Math.max(n,Math.min(FY-n*.6,g[1]));if(hw*2<W*.8&&(x!==g[0]||y!==g[1])){const c=iso(x,y);cam.x=c[0];cam.y=c[1]}}
+ const g=ground(cam.x,cam.y),m=Math.min(FX/2-20,hw*.34)-130,n=Math.min(FY/2-20,hw*.34)-130,x=Math.max(m,Math.min(FX-m,g[0])),y=Math.max(n,Math.min(FY-n*.6,g[1]));if(hw*2<W*.8&&(x!==g[0]||y!==g[1])){const c=iso(x,y);cam.x=c[0];cam.y=c[1]}}
 function fit(){cam.x=W/2;cam.y=H/2;cam.z=Math.max(vw/W,vh/H);clamp()}
 function resize(){dpr=Math.min(2,window.devicePixelRatio||1);vw=innerWidth;vh=innerHeight;let k=dpr;k*=[.62,.85,1][GFX.q];k=Math.min(k,Math.sqrt(2.7e6/(vw*vh)));const a=Math.max(1,vw*k|0),b=Math.max(1,vh*k|0);if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}clamp()}
 const toW=(sx,sy)=>[(sx-vw/2)/cam.z+cam.x,(sy-vh/2)/cam.z+cam.y];
@@ -24,17 +24,19 @@ function hit(wx,wy){
   for(let i=HOT.length-1;i>=0;i--)if(inb(HOT[i]))return{k:'fig',name:HOT[i][4],id:HOT[i][5],ag:HOT[i][6],b:HOT[i]};
   const id=roomAt(wx,wy);return id?{k:'scene',id}:null;
 }
-let thumb=-1,thumbT=0,simA=1,slowN=0,seenN=0,slowS=0;
+let fresh2=0,thumb=-1,thumbT=0,simA=1,tA=0,seenC=[0,0,1],slowN=0,seenN=0,slowS=0;
 /* automatic quality: step down when frames stay slow */
-function tuneQuality(dt){if(!GFX.auto||document.hidden||dt>=.1)return;seenN++;if(seenN<60)return;slowS+=dt;slowN++;if(slowN>=90){const m=slowS/slowN;slowN=slowS=0;if(m>(GFX.q>1?.025:.030)&&GFX.q>0){GFX.q--;seenN=0;resize()}}}
+let tqx=0,tqy=0;
+function tuneQuality(dt){const mv=cam.x!==tqx||cam.y!==tqy;tqx=cam.x;tqy=cam.y;if(!mv||!GFX.auto||document.hidden||dt>=.1)return;seenN++;if(seenN<60)return;slowS+=dt;slowN++;if(slowN>=90){const m=slowS/slowN;slowN=slowS=0;if(m>(GFX.q>1?.025:.030)&&GFX.q>0){GFX.q--;seenN=0;resize()}}}
 function render(now){
   const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;t+=dt;T=t;
   if(fly){fly.k=Math.min(1,fly.k+dt/fly.d);const e=fly.d>2?fly.k*fly.k*fly.k*(fly.k*(6*fly.k-15)+10):1-(1-fly.k)**3;cam.x=fly.a.x+(fly.b.x-fly.a.x)*e;cam.y=fly.a.y+(fly.b.y-fly.a.y)*e;cam.z=fly.a.z+(fly.b.z-fly.a.z)*e;clamp();if(fly.k>=1)fly=null}
   else if(!pts.size&&(Math.abs(vel.x)>.01||Math.abs(vel.y)>.01)){cam.x-=vel.x*dt*1000/cam.z;cam.y-=vel.y*dt*1000/cam.z;vel.x*=Math.pow(.004,dt);vel.y*=Math.pow(.004,dt);clamp()}
   tourTick(dt);soundTick(now);speech(dt);{const m=60,a=toW(0,0),b=toW(vw,vh);VIEW=[a[0]-m,a[1]-m,b[0]+m,b[1]+m];PXS=cam.z*cv.width/vw}
-  const st=GFX.q>0?0:1/45;simA+=dt;if(simA>=st){for(const q of fx){q.l-=simA;q.x+=q.vx*simA;q.y+=q.vy*simA;q.z+=q.vz*simA;q.vz-=60*simA}while(fx.length&&fx[0].l<=0)fx.shift();live(t,simA);simA=0}
-  if(GFX.map&&(thumb!==MODE||now-thumbT>30000)){thumb=MODE;thumbT=now;const z=Math.min(vw/W,vh/H),kv=VIEW,kp=PXS;VIEW=[-1e9,-1e9,1e9,1e9];PXS=z*cv.width/vw;live(t,0);VIEW=kv;PXS=kp;GLR.frame({x:W/2,y:H/2,z},t);const w=W*z/vw*cv.width,h=H*z/vh*cv.height;mt.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,432,316);live(t,0)}
-  GLR.frame(cam,t);tuneQuality(dt);spotDraw(now);bubbles(now);miniDraw(now);requestAnimationFrame(render);
+  /* like a drawn cartoon, the world moves twelve times a second; the camera stays smooth */
+  simA+=dt;const st=GFX.sm?0:PXS<1.25?1/8:1/12;if(simA>=st){const d=st?floor(simA/st)*st:simA;simA-=d;tA+=d;for(const q of fx){q.l-=d;q.x+=q.vx*d;q.y+=q.vy*d;q.z+=q.vz*d;q.vz-=60*d}while(fx.length&&fx[0].l<=0)fx.shift();live(tA,d);fresh2=1;seenC=[cam.x,cam.y,cam.z]}else if(abs(cam.x-seenC[0])>30||abs(cam.y-seenC[1])>30||abs(Math.log(cam.z/seenC[2]))>.06){live(tA,0);fresh2=1;seenC=[cam.x,cam.y,cam.z]}
+  if(GFX.map&&(thumb!==MODE||now-thumbT>30000)){thumb=MODE;thumbT=now;const z=Math.min(vw/W,vh/H),kv=VIEW,kp=PXS;VIEW=[-1e9,-1e9,1e9,1e9];PXS=z*cv.width/vw;live(tA,0);VIEW=kv;PXS=kp;GLR.frame({x:W/2,y:H/2,z},tA);const w=W*z/vw*cv.width,h=H*z/vh*cv.height;mt.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,432,316);live(tA,0)}
+  GLR.frame(cam,tA,fresh2);fresh2=0;tuneQuality(dt);spotDraw(now);bubbles(now);miniDraw(now);requestAnimationFrame(render);
 }
 
 /* ======================= minimap ======================= */

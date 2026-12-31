@@ -42,7 +42,7 @@ let atView=0;
 function atlas(){
   if(!panel.hidden){panel.hidden=true;$('#atl').classList.remove('on');return}pop('atl');atDraw()}
 function atDraw(){
-  const fl=[[0,'Ғарыш'],[4,'Қазақ киносы'],[3,'Ұлы дала мен хандық'],[2,'Алаш және ерлік'],[1,'Әдебиет, күй, мақтан'],[5,'Жібек жолы'],[6,'Салт-дәстүр']];
+  const fl=[[0,'Ғарыш және тәуелсіздік'],[4,'Қазақ киносы'],[3,'Ұлы дала мен хандық'],[2,'Алаш және ерлік'],[1,'Әдебиет, күй, мақтан'],[5,'Жібек жолы'],[6,'Салт-дәстүр']];
   const row=(s,tl)=>`<button class="row ${ST.seen[s.id]?'seen':''}" data-id="${s.id}"><i class="dot"></i><span>${tl?`<small>${esc(X[s.id].tl||s.era)}</small>`:''}${esc(s.t)}</span><em>${(ST.quiz[s.id]?'★':'')+(ST.q2[s.id]?'★':'')}</em></button>`;
   panel.innerHTML=`<button class="x" id="pxx" aria-label="Жабу">×</button><h2>Атлас</h2><p>Сахна: ${nSeen()}/${NS()} · Дұрыс жауап: ${nQ()}/${NS()*2} · Жәдігер: ${nRel()}/6</p><div class="tabs"><button data-v="0" aria-selected="${!atView}">Бөлмелер</button><button data-v="1" aria-selected="${!!atView}">Уақыт сызығы</button></div>`+
    (atView?'<div class="line">'+S.slice().sort((a,b)=>X[a.id].y-X[b.id].y).map(s=>row(s,1)).join('')+'</div>':fl.map(([f,n])=>`<h3>${n}</h3>`+S.filter(s=>s.f===f).map(s=>row(s)).join('')).join(''))+
@@ -106,7 +106,8 @@ setTimeout(()=>{const h=$('#hint');if(h)h.style.opacity=0},9000);
 
 for(const r of RELICS)r.p=RPOS[r.id];CCCP=badge(c=>{c.clearRect(0,0,128,128);F(c,800,40);c.fillStyle='#c8202a';c.save();c.translate(64,66);c.scale(.72,1.25);c.fillText('СССР',0,0);c.restore()});
 try{speechSynthesis.getVoices()}catch(e){}
-buildWorld();resize();fit();counters();gfxSync();sndSync();GLR.init();{const[x,y,w,h]=sceneRect('khanate');cam.z=HZ();cam.x=x+w*.42;cam.y=y+h*.62;clamp()}
+buildWorld();resize();fit();counters();gfxSync();sndSync();GLR.init();/* first the whole yurt, then into the crowd */
+let INTRO=1;{cam.x=W/2;cam.y=H/2;cam.z=minZ();clamp();const go=()=>{if(!INTRO)return;INTRO=0;const[x,y,w,h]=sceneRect('khanate');flyTo(x+w*.42,y+h*.62,HZ(),3.2)},off=()=>{INTRO=0};for(const e of['pointerdown','wheel','keydown'])addEventListener(e,off,{capture:true,once:true});reduce?go():setTimeout(go,2200)}
 addEventListener('resize',()=>{resize();thumb=-1});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{REDRAW.forEach(f=>f());TILES.forEach(f=>f());for(let i=0;i<99;i++)DIRTY.push(0);GLR.atlas();thumb=-1});
 requestAnimationFrame(render);

@@ -2,7 +2,7 @@
    Everything is built from boxes and flat decals, seen by one fixed
    isometric camera. x runs to the lower right, y to the lower left.   */
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,floor=Math.floor;
-const FX=900,FY=1440,ISOE=42*PI/180,SE=sin(ISOE),CE=cos(ISOE),Q2=Math.SQRT1_2,OU=1143,OV=190,W=1943,H=1416;
+const FX=1256,FY=1568,ISOE=42*PI/180,SE=sin(ISOE),CE=cos(ISOE),Q2=Math.SQRT1_2,OU=1400,OV=400,W=2580,H=1880;
 let T=0,MODE=0;
 const RED='#b3262b',GOLD='#f2b632',SKIN='#d9a77a';
 const iso=(x,y,z=0)=>[(x-y)*Q2+OU,(x+y)*Q2*SE-z*CE+OV];
@@ -14,17 +14,17 @@ let seed=796;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[r
 /* materials */
 const PLAIN=0,WOOD=1,TILE=2,METAL=3,BRICK=4,GRASS=5,WATER=6,CLOTH=7,CONC=8,SNOW=9,SAND=10,FELT=13,TEX=20,TRIM=21,FUR=22,STARS=16,LEAF=17,ROCK=18,MARBLE=19;
 /* instance writers: static boxes once, moving boxes every frame */
-const SA=[],DA=new Float32Array(12*30000);let dn=0,DYN=false;
+const SA=[],DA=new Float32Array(12*60000);let dn=0,DYN=false;
 function put(cx,cy,cz,yaw,w,d,h,pt,col,mat=0,em=0){if(DYN&&gone(cx,cy,cz,w>d?w>h?w:h:d>h?d:h))return;const c=lin(col),m=mat+Math.min(.99,em);
   if(!DYN){SA.push(cx,cy,cz,yaw,w,d,h,pt,c[0],c[1],c[2],m);return}
-  if(dn>=29990)return;const i=dn++*12;DA[i]=cx;DA[i+1]=cy;DA[i+2]=cz;DA[i+3]=yaw;DA[i+4]=w;DA[i+5]=d;DA[i+6]=h;DA[i+7]=pt;DA[i+8]=c[0];DA[i+9]=c[1];DA[i+10]=c[2];DA[i+11]=m}
+  if(dn>=59990)return;const i=dn++*12;DA[i]=cx;DA[i+1]=cy;DA[i+2]=cz;DA[i+3]=yaw;DA[i+4]=w;DA[i+5]=d;DA[i+6]=h;DA[i+7]=pt;DA[i+8]=c[0];DA[i+9]=c[1];DA[i+10]=c[2];DA[i+11]=m}
 /* smooth shapes: superellipsoids given by two roundness exponents, a taper and a roll */
-const SM=[],DM=new Float32Array(16*30000);let dm=0;
+const SM=[],DM=new Float32Array(16*60000);let dm=0;
 /* moving shapes that are off the screen or thinner than a pixel are dropped; PXS = pixels per unit, VIEW is set by the camera */
-let PXS=1e9,LN=0;const gone=(x,y,z,m)=>{if(m*PXS<1.1)return true;const u=(x-y)*Q2+OU,v=(x+y)*Q2*SE-z*CE+OV;return u+m<VIEW[0]||u-m>VIEW[2]||v+m<VIEW[1]||v-m>VIEW[3]};
+const GMIN=[1.9,1.6,1.25];let PXS=1e9,LN=0;const gone=(x,y,z,m)=>{if(m*PXS<GMIN[GFX.q])return true;const u=(x-y)*Q2+OU,v=(x+y)*Q2*SE-z*CE+OV;return u+m<VIEW[0]||u-m>VIEW[2]||v+m<VIEW[1]||v-m>VIEW[3]};
 function smo(x,y,z,yaw,w,d,h,pt,col,mat=0,em=0,kh=2,kv=2,tp=0,ro=0){if(DYN&&gone(x,y,z,w>d?w>h?w:h:d>h?d:h))return;const c=lin(col),m=mat+Math.min(.999,em);
   if(!DYN){SM.push(x,y,z,yaw,w,d,h,pt,c[0],c[1],c[2],m,kh,kv,tp,ro);return}
-  if(dm>=29990)return;const i=dm++*16;DM[i]=x;DM[i+1]=y;DM[i+2]=z;DM[i+3]=yaw;DM[i+4]=w;DM[i+5]=d;DM[i+6]=h;DM[i+7]=pt;DM[i+8]=c[0];DM[i+9]=c[1];DM[i+10]=c[2];DM[i+11]=m;DM[i+12]=kh;DM[i+13]=kv;DM[i+14]=tp;DM[i+15]=ro}
+  if(dm>=59990)return;const i=dm++*16;DM[i]=x;DM[i+1]=y;DM[i+2]=z;DM[i+3]=yaw;DM[i+4]=w;DM[i+5]=d;DM[i+6]=h;DM[i+7]=pt;DM[i+8]=c[0];DM[i+9]=c[1];DM[i+10]=c[2];DM[i+11]=m;DM[i+12]=kh;DM[i+13]=kv;DM[i+14]=tp;DM[i+15]=ro}
 /* current room origin */
 let ox=0,oy=0,RC=null,SID=null;
 const box=(x,y,z,w,d,h,col,mat,em)=>put(ox+x+w/2,oy+y+d/2,z+h/2,0,w,d,h,0,col,mat,em);
@@ -38,9 +38,9 @@ const lite=(x,y,r,c,k=1,fl=0)=>{const e=[ox+x,oy+y,r,typeof c==='string'?lin(c):
 const halo=(x,y,z,r,c,k=1)=>(DYN?DHA:HALO).push([ox+x,oy+y,z,r,typeof c==='string'?lin(c):c,k]);
 
 /* ---- decals: pictures drawn on a 2D canvas, placed on floors and walls ---- */
-const ATL=2048,atl=document.createElement('canvas');atl.width=atl.height=ATL;const A=atl.getContext('2d');
+const ATL=2048,atl=document.createElement('canvas');atl.width=ATL*2;atl.height=ATL;const A=atl.getContext('2d');
 let ax=2,ay=2,ah=0;const DEC=[],REDRAW=[];
-function pic(w,h,fn){w=Math.ceil(w);h=Math.ceil(h);if(ax+w+2>ATL){ax=2;ay+=ah+2;ah=0}if(ay+h>ATL){console.warn('atlas full');return[0,0,1,1]}const r=[ax,ay,w,h];ax+=w+2;ah=Math.max(ah,h);
+function pic(w,h,fn){w=Math.ceil(w);h=Math.ceil(h);if(ax+w+2>ATL*2){ax=2;ay+=ah+2;ah=0}if(ay+h>ATL){console.warn('atlas full');return[0,0,1,1]}const r=[ax,ay,w,h];ax+=w+2;ah=Math.max(ah,h);
   const go=()=>{A.save();A.beginPath();A.rect(r[0],r[1],w,h);A.clip();A.clearRect(r[0],r[1],w,h);A.translate(r[0],r[1]);fn(A,w,h);A.restore()};go();REDRAW.push(go);return r}
 const dec=(o,U,V,r,em)=>DEC.push(ox+o[0],oy+o[1],o[2],em,...U,0,...V,0,...r);
 const onFloor=(x,y,w,d,r,em=0,z=.12)=>dec([x,y,z],[w,0,0],[0,d,0],r,em);
@@ -52,10 +52,10 @@ const rugs={};
 function rug(x,y,w,d,a='#8f1d21',b=GOLD,c2='#1f3f6b'){const k=[w,d,a,b,c2].join();const r=rugs[k]||(rugs[k]=pic(w*2,d*2,(c,W,H)=>{c.fillStyle=a;c.fillRect(0,0,W,H);c.fillStyle=c2;c.fillRect(5,5,W-10,H-10);c.fillStyle=a;c.fillRect(10,10,W-20,H-20);c.strokeStyle=b;c.lineWidth=1.5;c.strokeRect(5,5,W-10,H-10);c.strokeRect(10,10,W-20,H-20);
   const s=Math.min(W,H)*.17,n=Math.max(1,Math.round((W-26)/(s*3.1)));for(let i=0;i<n;i++){const X=W/2+(i-(n-1)/2)*s*3.1;c.save();c.translate(X,H/2);horn(c,0,-s*1.1,s,b);c.rotate(PI);horn(c,0,-s*1.1,s,b);c.restore()}
   c.fillStyle=b;for(let i=8;i<W-6;i+=8){c.fillRect(i,6.5,3,2);c.fillRect(i,H-8.5,3,2)}for(let i=8;i<H-6;i+=8){c.fillRect(6.5,i,2,3);c.fillRect(W-8.5,i,2,3)}}));onFloor(x,y,w,d,r,0,.14)}
-function neon(txt,col){A.save();F(A,800,34);const w=Math.ceil(A.measureText(txt).width)+36;A.restore();return pic(w,54,(c,W,H)=>{c.fillStyle='#f4f7f8';c.fillRect(0,0,W,H);c.fillStyle=shade(col,.82);c.fillRect(0,0,9,H);F(c,700,31);c.fillStyle='#3a4148';c.fillText(txt,W/2+4,H/2+2)})}
-/* glass in a light frame: along x (facing the viewer's left) and along y */
-let GT=null;const gt=()=>GT||(GT=pic(128,56,(c,W,H)=>{c.fillStyle='rgba(172,222,232,.30)';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.30)';for(const[a,b]of[[.12,.10],[.27,.03],[.66,.07]]){c.beginPath();c.moveTo(W*a+H*.5,0);c.lineTo(W*(a+b)+H*.5,0);c.lineTo(W*(a+b),H);c.lineTo(W*a,H);c.fill()}}));
-const WH='#f5f7f8',glassX=(x,y,z,w,h)=>{const n=Math.max(1,Math.round(w/30)),q=w/n;for(let i=0;i<n;i++)onBack(x+i*q,z,q,h,gt(),0,y+.5);for(let i=0;i<=n;i++)box(x+i*q-.5,y,z,1,1,h,WH);box(x-.5,y-.1,z+h,w+1,1.2,1.1,WH)},glassY=(x,y,z,d,h)=>{const n=Math.max(1,Math.round(d/30)),q=d/n;for(let i=0;i<n;i++)onSide(y+(i+1)*q,z,q,h,gt(),0,x+.5);for(let i=0;i<=n;i++)box(x,y+i*q-.5,z,1,1,h,WH);box(x-.1,y-.5,z+h,1.2,d+1,1.1,WH)};
+function neon(txt,col){A.save();F(A,800,34);const w=Math.ceil(A.measureText(txt).width)+36;A.restore();return pic(w,54,(c,W,H)=>{c.fillStyle='#fbf3e0';c.fillRect(0,0,W,H);c.fillStyle=shade(col,.82);c.fillRect(0,0,9,H);F(c,700,31);c.fillStyle='#4a2c1c';c.fillText(txt,W/2+4,H/2+2)})}
+/* railings are pieces of kerege, the crossed lattice of a yurt: along x and along y */
+let GT=null;const gt=()=>GT||(GT=pic(128,60,(c,W,H)=>{c.lineCap='butt';for(const[k,w,m]of[['#7c3a20',7,0],['#c4683e',4.6,0],['#7c3a20',7,1],['#d47c4c',4.6,1]]){c.strokeStyle=k;c.lineWidth=w;for(let i=-3;i<8;i++){c.beginPath();if(m){c.moveTo(i*25.6+H,0);c.lineTo(i*25.6,H)}else{c.moveTo(i*25.6,0);c.lineTo(i*25.6+H,H)}c.stroke()}}}));
+const WH='#f6eedc',WD='#b0573a',glassX=(x,y,z,w,h)=>{const n=Math.max(1,Math.round(w/30)),q=w/n;for(let i=0;i<n;i++)onBack(x+i*q,z,q,h,gt(),0,y+.5);for(let i=0;i<=n;i++)box(x+i*q-.6,y,z,1.2,1.2,h,WD);box(x-.5,y-.1,z+h,w+1,1.4,1.3,WD)},glassY=(x,y,z,d,h)=>{const n=Math.max(1,Math.round(d/30)),q=d/n;for(let i=0;i<n;i++)onSide(y+(i+1)*q,z,q,h,gt(),0,x+.5);for(let i=0;i<=n;i++)box(x,y+i*q-.6,z,1.2,1.2,h,WD);box(x-.1,y-.5,z+h,1.4,d+1,1.3,WD)}
 const frame=(x,z,w,h,fn,em=0,y=3.15)=>{box(x-1,y-.15,z-1,w+2,.9,h+2,'#6b4128',WOOD);onBack(x,z,w,h,pic(w*4,h*4,fn),em,y+.85)};
 const frameS=(y,z,w,h,fn,em=0)=>{box(3,y-w-1,z-1,.9,w+2,h+2,'#6b4128',WOOD);onSide(y,z,w,h,pic(w*4,h*4,fn),em,4)};
 const land=(a,b,s)=>(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='#eef3f8';c.beginPath();c.moveTo(0,H*.7);for(let i=0;i<=8;i++)c.lineTo(W*i/8,H*(.62-(i%2)*.32-sin(i*s)*.08));c.lineTo(W,H);c.lineTo(0,H);c.fill();c.fillStyle='#4f8a4a';c.beginPath();c.moveTo(0,H*.8);c.quadraticCurveTo(W*.4,H*.6,W,H*.82);c.lineTo(W,H);c.lineTo(0,H);c.fill()};
@@ -85,3 +85,4 @@ const rope=(x0,y0,x1,y1,n)=>{for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(
 const fire=(x,y,z,s=1)=>{for(let i=0;i<3;i++)smo(ox+x,oy+y,z+.8*s,i*PI/3+.3,8*s,1.6*s,1.6*s,0,'#5a3420',WOOD,0,2,5);for(let i=0;i<9;i++){const a=i*2.4+sin(T*3+i)*.3,k=(T*1.5+i*.37)%1,h=(4.4+2.2*sin(T*8+i*1.7))*s*(1-k*.25),r=(i?1.7:0)*s*(1-k*.5);smo(ox+x+cos(a)*r,oy+y+sin(a)*r,z+(1.4+k*3.4)*s+h/2,a,(2.9-k*1.6)*s,(2.9-k*1.6)*s,h,0,i%3?i%3>1?'#ff7a1a':'#ffb43a':'#ffd86a',0,.95,2,1.7,-.5)}for(let i=0;i<4;i++){const k=(T*.6+i*.27)%1;smo(ox+x+sin(i*5+T*2)*2.4*s,oy+y+cos(i*4)*2*s,z+(6+k*16)*s,0,.7,.7,.7,0,'#ffb43a',0,.95)}lite(x,y,78*s,'#ff8a34',1.1+.25*sin(T*11),0);halo(x,y,z+5*s,13*s,'#ff8a34',.5)};
 const snowf=(w,d,n,h=40)=>{for(let i=0;i<n;i++){const k=(i*.6180339+T*.11*(1+i%3*.3))%1;smo(ox+((i*37.7+sin(T+i)*3)%w+w)%w,oy+(i*53.3)%d,h*(1-k),0,.8,.8,.8,0,'#ffffff',0,.25)}};
 const notes=(x,y,z,n,cs)=>{for(let i=0;i<n;i++){const p=(T*.35+i/n)%1,X=x+sin(p*7+i*2)*5+p*8,Y=y+cos(p*5+i)*4,Z=z+p*30,c=cs[i%cs.length],k=(1-p*.6)*Math.min(1,p*6);const g=sgrp(X,Y,Z,-PI/4);g(0,0,0,2.8*k,1.6,2.1*k,c,0,.9);g(1.1*k,0,2.6*k,.6,.6,5.4*k,c,0,.9,2,8);g(1.9*k,0,4.8*k,2.2*k,.6,1.2*k,c,0,.9,4,4)}};
+const YC=[FX/2,FY/2],YA=835,YB=1036;
