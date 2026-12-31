@@ -6,22 +6,22 @@ Object.assign(STY,{taue:['#bcd3e6',PLAIN,'#eef3f8',SNOW],semey:['#c4d0cc',PLAIN,
 Object.assign(SOLID,{ataman:1,zhoshy:1,betashar:1,karlygash:1});
 for(const k of['semey','biler','isatai','tamgaly','gauhar','koshpendi','tulpan','kiizui'])KIND[k]='out';for(const k of['taue','aldar','zhelt'])KIND[k]='snow';for(const k of['ataman','amangeldi'])KIND[k]='tech';for(const k of['medeu','transsib','takiya'])KIND[k]='none';
 Object.assign(CHAR,{
- 'Алдар Көсе':{coat:1,b:['sheep',{}],hat:'tym',hc:'#8a5a32',f:{sm:1,teeth:1,ey:1.16,bt:4,ba:-.6,bl:.3}},
- 'Бай':{coat:1,wide:1.2,b:['chapan',{c:'#6a3a5a',fur:'#c98a4a'}],hat:'bork',hc:'#6a3a5a',lbeard:'#2a1c16',f:{be:'full',mu:'long',bt:5.6,sm:-.1,bl:.3}},
- 'Барлаушы (актер)':{robe:'#2a2320',pants:'#3a3a34',boot:'#15100e',b:['leather',{}],hat:'cap',hc:'#3a3228',f:{mu:'thin',bt:4.8,sm:.1}},
- 'Тәуке хан':{robe:'#8f1d21',coat:1,trim:1,b:['chapan',{c:'#8f1d21',fur:'#f0e8d8',a:'#ffd86a'}],hat:'crownm',lbeard:'#d8d4cc',f:{be:'full',mu:'long',hc:'#d0ccc4',wr:2,bt:5.4,sm:.2}},
- 'Төле би':{robe:'#2f5d4a',coat:1,b:['chapan',{c:'#2f5d4a',fur:'#5a3a22'}],hat:'tym',hc:'#2f5d4a',lbeard:'#f0eee8',f:{be:'full',mu:'long',hc:'#eceae4',wr:3,bt:5.2,sm:.3}},
- 'Қазыбек би':{robe:'#24487a',coat:1,b:['chapan',{c:'#24487a',fur:'#3a2a20'}],hat:'bork',hc:'#24487a',lbeard:'#4a3a30',f:{be:'full',mu:'long',hc:'#4a3a30',wr:1,bt:5.6,ba:.6,sm:.1}},
- 'Әйтеке би':{robe:'#8a5a24',coat:1,b:['chapan',{c:'#8a5a24',fur:'#4a3020'}],hat:'bork',hc:'#8a5a24',lbeard:'#2a1e18',f:{be:'goat',mu:'long',bt:5,sm:.2}},
- 'Жошы хан':{robe:'#7a1f2a',coat:1,trim:1,b:['chapan',{c:'#7a1f2a',a:'#ffd86a',fur:'#2a1a14'}],hat:'crownm',f:{be:'goat',mu:'long',bt:5.8,ba:.4,sm:-.35,wr:1}},
- 'Кетбұға жырау':{robe:'#3d5a7a',coat:1,b:['chapan',{c:'#3d5a7a'}],hat:'tq',hc:'#7a1f28',lbeard:'#e8e4dc',f:{be:'full',mu:'long',hc:'#e4e0d8',wr:3,bt:5,sm:0}},
- 'Исатай батыр':{robe:'#6a2a24',b:['armor',{c:'#8f98a4'}],hat:'bor',lbeard:'#241814',f:{be:'full',mu:'thick',bt:6.2,ba:1.1,sm:0}},
- 'Махамбет':{robe:'#8a2430',coat:1,b:['armor',{c:'#a8783a'}],hr:'long',band:'#f0c24e',f:{mu:'curl',bt:6,ba:1.3,sm:.05,ey:1.06}},
- 'Ыбырай Алтынсарин':{robe:'#22304a',pants:'#22262e',boot:'#0e0e10',b:['suit',{c:'#22304a',bow:1}],hat:'tqb',hc:'#1a1a22',lbeard:'#2a1e18',sb:1,f:{be:'full',mu:'thick',hc:'#2a1e18',bt:4.6,sm:.4,wr:1}},
- 'Қалыңдық':{robe:'#fbf4ec',long:1,fem:1,skin:'#ecc09a',b:['vest',{c:'#c0242f'}],sleeve:'#fbf4ec',hat:'sauk',braid:1,f:{ls:1,ey:1.14,eh:6.8,bt:3.2,lip:'#c8303a',sm:.4,bl:.44,nw:4.2}},
- 'Ұялшақ жігіт':{robe:'#e8e2d0',pants:'#4a5a6a',s:1.12,wide:1.1,b:['suit',{c:'#9ab0c0',tie:'#c0392b'}],hat:'tqb',hc:'#1d1d28',f:{sm:.5,bt:4,ba:-.8,bl:.5,ey:1.12}},
- 'Келін':{robe:'#c8344a',long:1,fem:1,b:['dress',{}],hat:'tq',hc:'#7a1f3a',braid:1,f:{ls:1,ey:1.18,eh:7,bt:3.2,lip:'#c03a40',sm:.8,bl:.45,nw:4.4}},
- 'Теңізші жігіт':{robe:'#f4f6f8',pants:'#1f3458',b:['tee',{v:1}],hat:'cap',hc:'#f4f6f8',f:{sm:.6,bt:4.2,ey:1.1,bl:.2}}});
+ 'Алдар Көсе':{jw:.14,hd:[1.06,1,1.02],coat:1,b:['sheep',{}],hat:'tym',hc:'#8a5a32',f:{ck:.5,dm:1,sm:1,teeth:1,ey:1.16,bt:4,ba:-.6,bl:.3}},
+ 'Бай':{jw:-.04,hd:[1.16,1.05,.98],coat:1,wide:1.2,b:['chapan',{c:'#6a3a5a',fur:'#c98a4a'}],hat:'bork',hc:'#6a3a5a',lbeard:'#2a1c16',f:{fu:1,be:'full',mu:'long',bt:5.6,sm:-.1,bl:.3}},
+ 'Барлаушы (актер)':{jw:.05,hd:[.98,1,1.07],robe:'#2a2320',pants:'#3a3a34',boot:'#15100e',b:['leather',{}],hat:'cap',hc:'#3a3228',f:{sq:1,ck:.8,mu:'thin',bt:4.8,sm:.1}},
+ 'Тәуке хан':{jw:.08,hd:[1,1,1.08],robe:'#8f1d21',coat:1,trim:1,b:['chapan',{c:'#8f1d21',fur:'#f0e8d8',a:'#ffd86a'}],hat:'crownm',lbeard:'#d8d4cc',f:{hl:1,ck:.9,be:'full',mu:'long',hc:'#d0ccc4',wr:2,bt:5.4,sm:.2}},
+ 'Төле би':{jw:.08,hd:[1.02,1,1.06],robe:'#2f5d4a',coat:1,b:['chapan',{c:'#2f5d4a',fur:'#5a3a22'}],hat:'tym',hc:'#2f5d4a',lbeard:'#f0eee8',f:{hl:1,ck:.8,be:'full',mu:'long',hc:'#eceae4',wr:3,bt:5.2,sm:.3}},
+ 'Қазыбек би':{jw:.03,hd:[1.05,1,1.06],robe:'#24487a',coat:1,b:['chapan',{c:'#24487a',fur:'#3a2a20'}],hat:'bork',hc:'#24487a',lbeard:'#4a3a30',f:{ck:1,be:'full',mu:'long',hc:'#4a3a30',wr:1,bt:5.6,ba:.6,sm:.1}},
+ 'Әйтеке би':{jw:.12,hd:[.97,1,1.05],robe:'#8a5a24',coat:1,b:['chapan',{c:'#8a5a24',fur:'#4a3020'}],hat:'bork',hc:'#8a5a24',lbeard:'#2a1e18',f:{ck:.7,be:'goat',mu:'long',bt:5,sm:.2}},
+ 'Жошы хан':{jw:.05,hd:[1.03,1,1.06],robe:'#7a1f2a',coat:1,trim:1,b:['chapan',{c:'#7a1f2a',a:'#ffd86a',fur:'#2a1a14'}],hat:'crownm',f:{hl:1,ck:1,be:'goat',mu:'long',bt:5.8,ba:.4,sm:-.35,wr:1}},
+ 'Кетбұға жырау':{jw:.12,hd:[.95,1,1.1],robe:'#3d5a7a',coat:1,b:['chapan',{c:'#3d5a7a'}],hat:'tq',hc:'#7a1f28',lbeard:'#e8e4dc',f:{hl:1,ck:1.1,be:'full',mu:'long',hc:'#e4e0d8',wr:3,bt:5,sm:0}},
+ 'Исатай батыр':{jw:.01,hd:[1.07,1,1.05],robe:'#6a2a24',b:['armor',{c:'#8f98a4'}],hat:'bor',lbeard:'#241814',f:{ck:.9,be:'full',mu:'thick',bt:6.2,ba:1.1,sm:0}},
+ 'Махамбет':{jw:.07,hd:[.98,1,1.08],robe:'#8a2430',coat:1,b:['armor',{c:'#a8783a'}],hr:'long',band:'#f0c24e',f:{sq:1,hk:1,ck:1.1,mu:'curl',bt:6,ba:1.3,sm:.05,ey:1.06}},
+ 'Ыбырай Алтынсарин':{jw:.05,hd:[1.06,1,1.03],robe:'#22304a',pants:'#22262e',boot:'#0e0e10',b:['suit',{c:'#22304a',bow:1}],hat:'tqb',hc:'#1a1a22',lbeard:'#2a1e18',sb:1,f:{fu:1,be:'full',mu:'thick',hc:'#2a1e18',bt:4.6,sm:.4,wr:1}},
+ 'Қалыңдық':{jw:.2,hd:[.95,1,1.02],robe:'#fbf4ec',long:1,fem:1,skin:'#ecc09a',b:['vest',{c:'#c0242f'}],sleeve:'#fbf4ec',hat:'sauk',braid:1,f:{ls:1,ey:1.14,eh:6.8,bt:3.2,lip:'#c8303a',sm:.4,bl:.44,nw:4.2}},
+ 'Ұялшақ жігіт':{jw:.05,hd:[1.08,1,1.02],robe:'#e8e2d0',pants:'#4a5a6a',s:1.12,wide:1.1,b:['suit',{c:'#9ab0c0',tie:'#c0392b'}],hat:'tqb',hc:'#1d1d28',f:{dm:1,fu:1,sm:.5,bt:4,ba:-.8,bl:.5,ey:1.12}},
+ 'Келін':{jw:.17,hd:[.98,1,1],robe:'#c8344a',long:1,fem:1,b:['dress',{}],hat:'tq',hc:'#7a1f3a',braid:1,f:{dm:1,ls:1,ey:1.18,eh:7,bt:3.2,lip:'#c03a40',sm:.8,bl:.45,nw:4.4}},
+ 'Теңізші жігіт':{jw:.1,hd:[1,1,1.04],robe:'#f4f6f8',pants:'#1f3458',b:['tee',{v:1}],hat:'cap',hc:'#f4f6f8',f:{ck:.4,sm:.6,bt:4.2,ey:1.1,bl:.2}}});
 for(const n in CHAR){const c=CHAR[n];if(c.f)face(c.f);if(c.b)body(c.b[0],c.b[1])}FP=faceN;
 /* pieces shared by the film sets */
 const cineCam=(x,y,yaw,h=17,c='#2a2c34')=>{for(const a of[0,2.1,4.2])smo(ox+x+cos(a+yaw)*3.4,oy+y+sin(a+yaw)*3.4,h/2-1,Math.atan2(cos(a+yaw),-sin(a+yaw)),1,1,h,-.4,'#6a4a30',WOOD,0,2,8);const g=sgrp(x,y,h,yaw);g(0,0,3,5,9,6,c,METAL,0,6,6);g(0,6.4,3,3.4,5,3.4,'#3a3d48',METAL,0,2,8,0,0);g(0,9,3,3.2,.8,3.2,'#8fc6e8',0,.2);for(const m of[-3,2.6])g(0,m,8.6,1.8,6,6,c,METAL)};

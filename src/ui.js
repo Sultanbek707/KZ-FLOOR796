@@ -9,14 +9,15 @@ let curS=null;
 function openScene(id,tab=0){
   const s=SB[id],x=X[id]||{m:[],k:[]},isNew=!ST.seen[id];if(isNew){ST.seen[id]=1;save();counters()}curS=id;
   const quiz=(z,k,key)=>`<div class="quiz" data-k="${k}"><p><b>${k+1}.</b> ${esc(z[0])}</p><div class="opts">${z[1].map((o,i)=>`<button data-i="${i}" class="${ST[key][id]&&i===z[2]?'ok':''}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite">${ST[key][id]?'Бұл сұраққа дұрыс жауап бергенсің ★':''}</div></div>`;
-  const ql=z2(x.z);const i=ORDER.indexOf(id);
-  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">${esc(s.era)}</span><h2>${esc(s.t)}</h2><p class="who">${esc(s.who)}</p>
+  const ql=z2(x.z);const i=ORDER.indexOf(id),ppl=castOf(id);
+  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">${esc(s.era)}</span><h2>${esc(s.t)}</h2><p class="who">${esc(s.who)}</p>${ppl.length?`<div class="ppl">${ppl.map(([n],i)=>`<figure><canvas width="192" height="221" data-c="${i}"></canvas><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>`:''}
    <div class="tabs" role="tablist">${['Оқиға','Деректер','Сұрақтар'].map((n,k)=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>
    <div class="pg" data-p="0"><p class="st">${esc(s.st)}</p>${x.m.map(p=>`<p class="st">${esc(p)}</p>`).join('')}<blockquote>${esc(s.q[0])}<small>— ${esc(s.q[1])}</small></blockquote>${kkVoice()?'<button class="say" id="rd">Дауыстап оқу</button>':''}</div>
    <div class="pg" data-p="1"><h3>Білесің бе?</h3><ul>${x.k.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${D[id]?`<h3>Бөлмедегі әңгіме</h3><div class="dlg">${D[id].map(l=>`<p><b>${esc(l[0])}</b>${esc(l[1])}</p>`).join('')}</div><p class="note">Диалогтар — көркем қиял.</p>`:''}</div>
    <div class="pg" data-p="2">${quiz(s.z,0,'quiz')}${ql?quiz(ql,1,'q2'):''}</div>
    <div class="nav"><button data-n="${ORDER[(i+ORDER.length-1)%ORDER.length]}" aria-label="Алдыңғы сахна">←</button><span>${i+1} / ${ORDER.length}</span><button data-n="${ORDER[(i+1)%ORDER.length]}" aria-label="Келесі сахна">→</button></div>`;
   const show=k=>{card.querySelectorAll('.pg').forEach(p=>p.hidden=+p.dataset.p!==k);card.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===k));card.scrollTop=0};
+  card.querySelectorAll('canvas[data-c]').forEach(v=>bust(v,...ppl[+v.dataset.c]));
   if(vw<=700)pop();$('#hint').style.opacity=0;card.hidden=false;show(tab);spotRoom(id);
   card.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='cxx'){closeCard();return}if(b.id==='rd'){readAloud([s.st,...x.m].join(' '),b);return}if(b.dataset.t){show(+b.dataset.t);return}if(b.dataset.n){stopTour();openScene(b.dataset.n);return}
     const q=b.closest('.quiz');if(!q)return;const k=+q.dataset.k,z=k?ql:s.z,key=k?'q2':'quiz',fb=q.querySelector('.fb');
@@ -25,7 +26,7 @@ function openScene(id,tab=0){
   motif();flyScene(id);
 }
 /* the right answer should not always be the first one: turn the second question by its own length */
-const Z2={};const z2=z=>{if(!z)return null;const k=z[0];if(Z2[k])return Z2[k];const n=z[1].length,h=k.length%n,o=z[1].map((_,i)=>z[1][(i+h)%n]);return Z2[k]=[z[0],o,o.indexOf(z[1][z[2]])]};
+const Z2={};const z2=z=>{if(!z)return null;const k=z[0]+z[1].join();if(Z2[k])return Z2[k];const n=z[1].length,h=z[0].length%n,o=z[1].map((_,i)=>z[1][(i+h)%n]);return Z2[k]=[z[0],o,o.indexOf(z[1][z[2]])]};
 const ORDER=ROWS.flat();
 const closeCard=()=>{card.hidden=true;spot=null;hush()};
 /* reading aloud only where the device has a Kazakh voice */
@@ -68,14 +69,15 @@ sndP.oninput=e=>{const k=e.target.dataset.s;if(k){SND[k]=e.target.value/100;sndS
 $('#son').onchange=e=>{SND.on=e.target.checked?1:0;sndSave();sndSync()};$('#stk').onchange=e=>{talkOn=e.target.checked?1:0};
 $('#snx').onclick=()=>{ac();if(!SND.on){SND.on=1;sndSave()}const n=((area<0?0:area)+1)%PIECES.length;hold=n;want=n;sndSync()};
 /* spotlight: the whole picture is greyed out except one outline, with a caption above it */
-let spot=null,hovT=0,spK='';const spotEl=$('#spot'),capEl=$('#cap');
+let spot=null,hovT=0,spK='',whoN='';const spotEl=$('#spot'),capEl=$('#cap'),whoEl=$('#whoc');
 function spotRoom(id){const o=ROOM[id],e=[[o.x,o.y+o.d,0],[o.x,o.y+o.d,24],[o.x,o.y,36],[o.x+o.w,o.y,36],[o.x+o.w,o.y,0],[o.x+o.w,o.y+o.d,0]].map(p=>iso(...p));spot={n:SB[id].t,p:()=>e}}
 function spotDraw(now){
  let q=spot;if(!q&&hover&&!pts.size&&now-hovT>380){let b=null,bd=1e9;for(const h of HOT)if(h[4]===hover.name&&h[5]===hover.id&&h[6]===hover.ag){const d=Math.hypot(h[0]-hover.b[0],h[1]-hover.b[1]);if(d<bd){bd=d;b=h}}if(b&&bd<30){hover.b=b;q={n:hover.name,p:()=>[[b[0]-1.5,b[1]-3],[b[0]+b[2]+1.5,b[1]-3],[b[0]+b[2]+1.5,b[1]+b[3]+1],[b[0]-1.5,b[1]+b[3]+1]]}}}
+ const wn=q&&!spot&&CHAR[q.n]?q.n:'';if(whoN!==wn){whoN=wn;if(wn){let o={};for(const k in CAST)if(CAST[k][wn]){o=CAST[k][wn];break}bust(whoEl,wn,o)}whoEl.classList.toggle('on',!!wn);spK=''}
  const on=!!q;if(spotEl.classList.contains('on')!==on){spotEl.classList.toggle('on',on);capEl.classList.toggle('on',on)}
  if(!q)return;const P=q.p().map(a=>toS(...a)),k=P.map(a=>a.map(v=>v.toFixed(1)+'px').join(' ')).join(',');if(k===spK&&capEl.textContent===q.n)return;spK=k;
  spotEl.style.clipPath='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+k+','+k.split(',')[0]+')';if(capEl.textContent!==q.n)capEl.textContent=q.n;
- const xs=P.map(a=>a[0]),top=Math.min(...P.map(a=>a[1])),mx=spot&&P.length===6?P[2][0]:(Math.min(...xs)+Math.max(...xs))/2,w=capEl.offsetWidth;capEl.style.transform=`translate(${Math.max(6,Math.min(vw-w-6,mx-w/2))|0}px,${Math.max(40,top-26)|0}px)`}
+ const xs=P.map(a=>a[0]),top=Math.min(...P.map(a=>a[1])),mx=spot&&P.length===6?P[2][0]:(Math.min(...xs)+Math.max(...xs))/2,w=capEl.offsetWidth;capEl.style.transform=`translate(${Math.max(6,Math.min(vw-w-6,mx-w/2))|0}px,${Math.max(40,top-26)|0}px)`;if(whoN)whoEl.style.transform=`translate(${Math.max(6,Math.min(vw-102,mx-48))|0}px,${(top-26-116>40?top-26-114:Math.max(...P.map(a=>a[1]))+8)|0}px)`}
 const TOUR=ORDER;
 let tour=null;
 function startTour(st){tour={i:-1,left:0,st};$('#tour').setAttribute('aria-pressed','true')}

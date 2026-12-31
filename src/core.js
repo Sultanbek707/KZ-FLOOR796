@@ -2,7 +2,7 @@
    Everything is built from boxes and flat decals, seen by one fixed
    isometric camera. x runs to the lower right, y to the lower left.   */
 const PI=Math.PI,sin=Math.sin,cos=Math.cos,abs=Math.abs,floor=Math.floor;
-const FX=1256,FY=1568,ISOE=42*PI/180,SE=sin(ISOE),CE=cos(ISOE),Q2=Math.SQRT1_2,OU=1400,OV=400,W=2580,H=1880;
+const FX=1256,FY=1756,ISOE=42*PI/180,SE=sin(ISOE),CE=cos(ISOE),Q2=Math.SQRT1_2,OU=1530,OV=408,W=2706,H=1976;
 let T=0,MODE=0;
 const RED='#b3262b',GOLD='#f2b632',SKIN='#d9a77a';
 const iso=(x,y,z=0)=>[(x-y)*Q2+OU,(x+y)*Q2*SE-z*CE+OV];
@@ -14,17 +14,17 @@ let seed=796;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,pick=a=>a[r
 /* materials */
 const PLAIN=0,WOOD=1,TILE=2,METAL=3,BRICK=4,GRASS=5,WATER=6,CLOTH=7,CONC=8,SNOW=9,SAND=10,FELT=13,TEX=20,TRIM=21,FUR=22,STARS=16,LEAF=17,ROCK=18,MARBLE=19;
 /* instance writers: static boxes once, moving boxes every frame */
-const SA=[],DA=new Float32Array(12*60000);let dn=0,DYN=false;
+const SA=[],DA=new Float32Array(12*76000);let dn=0,DYN=false;
 function put(cx,cy,cz,yaw,w,d,h,pt,col,mat=0,em=0){if(DYN&&gone(cx,cy,cz,w>d?w>h?w:h:d>h?d:h))return;const c=lin(col),m=mat+Math.min(.99,em);
   if(!DYN){SA.push(cx,cy,cz,yaw,w,d,h,pt,c[0],c[1],c[2],m);return}
-  if(dn>=59990)return;const i=dn++*12;DA[i]=cx;DA[i+1]=cy;DA[i+2]=cz;DA[i+3]=yaw;DA[i+4]=w;DA[i+5]=d;DA[i+6]=h;DA[i+7]=pt;DA[i+8]=c[0];DA[i+9]=c[1];DA[i+10]=c[2];DA[i+11]=m}
+  if(dn>=75990)return;const i=dn++*12;DA[i]=cx;DA[i+1]=cy;DA[i+2]=cz;DA[i+3]=yaw;DA[i+4]=w;DA[i+5]=d;DA[i+6]=h;DA[i+7]=pt;DA[i+8]=c[0];DA[i+9]=c[1];DA[i+10]=c[2];DA[i+11]=m}
 /* smooth shapes: superellipsoids given by two roundness exponents, a taper and a roll */
-const SM=[],DM=new Float32Array(16*60000);let dm=0;
+const SM=[],DM=new Float32Array(16*76000);let dm=0;
 /* moving shapes that are off the screen or thinner than a pixel are dropped; PXS = pixels per unit, VIEW is set by the camera */
 const GMIN=[1.9,1.6,1.25];let PXS=1e9,LN=0;const gone=(x,y,z,m)=>{if(m*PXS<GMIN[GFX.q])return true;const u=(x-y)*Q2+OU,v=(x+y)*Q2*SE-z*CE+OV;return u+m<VIEW[0]||u-m>VIEW[2]||v+m<VIEW[1]||v-m>VIEW[3]};
 function smo(x,y,z,yaw,w,d,h,pt,col,mat=0,em=0,kh=2,kv=2,tp=0,ro=0){if(DYN&&gone(x,y,z,w>d?w>h?w:h:d>h?d:h))return;const c=lin(col),m=mat+Math.min(.999,em);
   if(!DYN){SM.push(x,y,z,yaw,w,d,h,pt,c[0],c[1],c[2],m,kh,kv,tp,ro);return}
-  if(dm>=59990)return;const i=dm++*16;DM[i]=x;DM[i+1]=y;DM[i+2]=z;DM[i+3]=yaw;DM[i+4]=w;DM[i+5]=d;DM[i+6]=h;DM[i+7]=pt;DM[i+8]=c[0];DM[i+9]=c[1];DM[i+10]=c[2];DM[i+11]=m;DM[i+12]=kh;DM[i+13]=kv;DM[i+14]=tp;DM[i+15]=ro}
+  if(dm>=75990)return;const i=dm++*16;DM[i]=x;DM[i+1]=y;DM[i+2]=z;DM[i+3]=yaw;DM[i+4]=w;DM[i+5]=d;DM[i+6]=h;DM[i+7]=pt;DM[i+8]=c[0];DM[i+9]=c[1];DM[i+10]=c[2];DM[i+11]=m;DM[i+12]=kh;DM[i+13]=kv;DM[i+14]=tp;DM[i+15]=ro}
 /* current room origin */
 let ox=0,oy=0,RC=null,SID=null;
 const box=(x,y,z,w,d,h,col,mat,em)=>put(ox+x+w/2,oy+y+d/2,z+h/2,0,w,d,h,0,col,mat,em);
@@ -38,9 +38,9 @@ const lite=(x,y,r,c,k=1,fl=0)=>{const e=[ox+x,oy+y,r,typeof c==='string'?lin(c):
 const halo=(x,y,z,r,c,k=1)=>(DYN?DHA:HALO).push([ox+x,oy+y,z,r,typeof c==='string'?lin(c):c,k]);
 
 /* ---- decals: pictures drawn on a 2D canvas, placed on floors and walls ---- */
-const ATL=2048,atl=document.createElement('canvas');atl.width=ATL*2;atl.height=ATL;const A=atl.getContext('2d');
+const ATL=2048,ATH=2304,atl=document.createElement('canvas');atl.width=ATL*2;atl.height=ATH;const A=atl.getContext('2d');
 let ax=2,ay=2,ah=0;const DEC=[],REDRAW=[];
-function pic(w,h,fn){w=Math.ceil(w);h=Math.ceil(h);if(ax+w+2>ATL*2){ax=2;ay+=ah+2;ah=0}if(ay+h>ATL){console.warn('atlas full');return[0,0,1,1]}const r=[ax,ay,w,h];ax+=w+2;ah=Math.max(ah,h);
+function pic(w,h,fn){w=Math.ceil(w);h=Math.ceil(h);if(ax+w+2>ATL*2){ax=2;ay+=ah+2;ah=0}if(ay+h>ATH){console.warn('atlas full');return[0,0,1,1]}const r=[ax,ay,w,h];ax+=w+2;ah=Math.max(ah,h);
   const go=()=>{A.save();A.beginPath();A.rect(r[0],r[1],w,h);A.clip();A.clearRect(r[0],r[1],w,h);A.translate(r[0],r[1]);fn(A,w,h);A.restore()};go();REDRAW.push(go);return r}
 const dec=(o,U,V,r,em)=>DEC.push(ox+o[0],oy+o[1],o[2],em,...U,0,...V,0,...r);
 const onFloor=(x,y,w,d,r,em=0,z=.12)=>dec([x,y,z],[w,0,0],[0,d,0],r,em);
@@ -85,4 +85,4 @@ const rope=(x0,y0,x1,y1,n)=>{for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=y0+(
 const fire=(x,y,z,s=1)=>{for(let i=0;i<3;i++)smo(ox+x,oy+y,z+.8*s,i*PI/3+.3,8*s,1.6*s,1.6*s,0,'#5a3420',WOOD,0,2,5);for(let i=0;i<9;i++){const a=i*2.4+sin(T*3+i)*.3,k=(T*1.5+i*.37)%1,h=(4.4+2.2*sin(T*8+i*1.7))*s*(1-k*.25),r=(i?1.7:0)*s*(1-k*.5);smo(ox+x+cos(a)*r,oy+y+sin(a)*r,z+(1.4+k*3.4)*s+h/2,a,(2.9-k*1.6)*s,(2.9-k*1.6)*s,h,0,i%3?i%3>1?'#ff7a1a':'#ffb43a':'#ffd86a',0,.95,2,1.7,-.5)}for(let i=0;i<4;i++){const k=(T*.6+i*.27)%1;smo(ox+x+sin(i*5+T*2)*2.4*s,oy+y+cos(i*4)*2*s,z+(6+k*16)*s,0,.7,.7,.7,0,'#ffb43a',0,.95)}lite(x,y,78*s,'#ff8a34',1.1+.25*sin(T*11),0);halo(x,y,z+5*s,13*s,'#ff8a34',.5)};
 const snowf=(w,d,n,h=40)=>{for(let i=0;i<n;i++){const k=(i*.6180339+T*.11*(1+i%3*.3))%1;smo(ox+((i*37.7+sin(T+i)*3)%w+w)%w,oy+(i*53.3)%d,h*(1-k),0,.8,.8,.8,0,'#ffffff',0,.25)}};
 const notes=(x,y,z,n,cs)=>{for(let i=0;i<n;i++){const p=(T*.35+i/n)%1,X=x+sin(p*7+i*2)*5+p*8,Y=y+cos(p*5+i)*4,Z=z+p*30,c=cs[i%cs.length],k=(1-p*.6)*Math.min(1,p*6);const g=sgrp(X,Y,Z,-PI/4);g(0,0,0,2.8*k,1.6,2.1*k,c,0,.9);g(1.1*k,0,2.6*k,.6,.6,5.4*k,c,0,.9,2,8);g(1.9*k,0,4.8*k,2.2*k,.6,1.2*k,c,0,.9,4,4)}};
-const YC=[FX/2,FY/2],YA=835,YB=1036;
+const YC=[FX/2,FY/2],YA=850,YB=1130;

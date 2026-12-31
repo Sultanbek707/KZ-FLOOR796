@@ -1,15 +1,27 @@
 /* ======================= painted faces and clothes =======================
-   a second texture of 96 px tiles, 21 in a row: 0-415 faces (neutral, blink,
-   "a", "o"), 416-881 clothes (front, back)                                */
-const FT=document.createElement('canvas');FT.width=2048;FT.height=4096;const FA=FT.getContext('2d');
-const TILES=[],DIRTY=[],FB=416;let faceN=0,bodyN=FB,FP=0;
-function tile(i,fn){const x=(i%21)*96,y=floor(i/21)*96,go=()=>{FA.save();FA.beginPath();FA.rect(x,y,96,96);FA.clip();FA.clearRect(x,y,96,96);FA.translate(x,y);FA.scale(.75,.75);fn(FA);FA.restore()};go();TILES.push(go);DIRTY.push(i)}
+   a second texture of 96 px tiles, 25 in a row: 0-455 faces (neutral, blink,
+   "a", "o"), 500-1022 clothes (front, back)                                */
+const FT=document.createElement('canvas');FT.width=2400;FT.height=4096;const FA=FT.getContext('2d');
+const TILES=[],DIRTY=[],FB=500,TC=25;let faceN=0,bodyN=FB,FP=0;
+function tile(i,fn){const x=(i%TC)*96,y=floor(i/TC)*96,go=()=>{FA.save();FA.beginPath();FA.rect(x,y,96,96);FA.clip();FA.clearRect(x,y,96,96);FA.translate(x,y);FA.scale(.75,.75);fn(FA);FA.restore()};go();TILES.push(go);DIRTY.push(i)}
 const EL=(c,x,y,a,b,f)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()};
 const PT=(c,pts,f,s,w)=>{c.beginPath();c.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=4)c.quadraticCurveTo(pts[i],pts[i+1],pts[i+2],pts[i+3]);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w||2;c.lineCap='round';c.stroke()}};
-/* f: ey eye size, sl slant, ic iris, bt brow thickness, ba brow angle, bc brow colour, nw nose width, sm smile, lip, mu moustache, be beard, hc hair colour, wr wrinkles, gl glasses, fr freckles, ls lashes, bl blush */
-function paintFace(c,f,ex){const hc=f.hc||'#1a120e',bc=f.bc||hc,es=(f.ey||1)*1.2,X=64,ye=66,dx=19,sl=f.sl===undefined?1.6:f.sl;
+function paintMu(c,f){const X=64,nl=f.nl||0,hc=f.hc||'#1a120e';{const k=f.mu,y=97+nl*.8;c.fillStyle=f.muc||hc;c.beginPath();if(k==='thin'){c.moveTo(X,y-1);c.quadraticCurveTo(X-10,y-3,X-17,y+5);c.quadraticCurveTo(X-9,y+2,X,y+2.4);c.quadraticCurveTo(X+9,y+2,X+17,y+5);c.quadraticCurveTo(X+10,y-3,X,y-1)}
+    else if(k==='thick'){c.moveTo(X,y-4);c.quadraticCurveTo(X-16,y-6,X-22,y+8);c.quadraticCurveTo(X-10,y+7,X,y+3);c.quadraticCurveTo(X+10,y+7,X+22,y+8);c.quadraticCurveTo(X+16,y-6,X,y-4)}
+    else if(k==='curl'){c.moveTo(X,y-3);c.quadraticCurveTo(X-14,y-7,X-22,y+2);c.quadraticCurveTo(X-29,y+3,X-31,y-7);c.quadraticCurveTo(X-33,y+9,X-20,y+8);c.quadraticCurveTo(X-9,y+7,X,y+3);c.quadraticCurveTo(X+9,y+7,X+20,y+8);c.quadraticCurveTo(X+33,y+9,X+31,y-7);c.quadraticCurveTo(X+29,y+3,X+22,y+2);c.quadraticCurveTo(X+14,y-7,X,y-3)}
+    else if(k==='brush'){c.moveTo(X-13,y+5);c.quadraticCurveTo(X-12,y-6,X,y-5);c.quadraticCurveTo(X+12,y-6,X+13,y+5);c.quadraticCurveTo(X,y+1,X-13,y+5)}
+    else{c.moveTo(X,y-4);c.quadraticCurveTo(X-18,y-6,X-27,y+20);c.quadraticCurveTo(X-14,y+9,X,y+3);c.quadraticCurveTo(X+14,y+9,X+27,y+20);c.quadraticCurveTo(X+18,y-6,X,y-4)}c.fill()}}
+/* ck cheekbones, hl heavy eyelids, dm dimples, hk hooked nose, nl nose length, cd chin dimple, mh painted hairline (m, w, r), sd sideburns, sq jaw corners, fu full cheeks
+   f: ey eye size, sl slant, ic iris, bt brow thickness, ba brow angle, bc brow colour, nw nose width, sm smile, lip, mu moustache, be beard, hc hair colour, wr wrinkles, gl glasses, fr freckles, ls lashes, bl blush */
+function paintFace(c,f,ex){const hc=f.hc||'#1a120e',bc=f.bc||hc,es=(f.ey||1)*1.27,X=64,ye=66,dx=f.dx||19,nl=f.nl||0,sl=f.sl===undefined?1.6:f.sl;
   const g=c.createLinearGradient(0,0,0,128);g.addColorStop(0,'rgba(60,20,10,.16)');g.addColorStop(.35,'rgba(60,20,10,0)');g.addColorStop(.8,'rgba(60,20,10,0)');g.addColorStop(1,'rgba(60,20,10,.30)');c.fillStyle=g;c.fillRect(0,0,128,128);
   for(const m of[-1,1]){const r=c.createRadialGradient(X+m*28,86,1,X+m*28,86,15);r.addColorStop(0,`rgba(214,70,60,${f.bl||.26})`);r.addColorStop(1,'rgba(214,70,60,0)');c.fillStyle=r;c.fillRect(X+m*28-16,70,32,32)}
+  if(f.ck)for(const m of[-1,1]){const k=f.ck;PT(c,[X+m*41,80,X+m*33,86,X+m*20,96],0,`rgba(96,40,22,${.20*k})`,5);PT(c,[X+m*38,74,X+m*30,77,X+m*21,78],0,`rgba(255,226,196,${.26*k})`,5)}
+  if(f.fu)for(const m of[-1,1])PT(c,[X+m*15,96,X+m*26,104,X+m*36,92],0,'rgba(96,40,22,.26)',2.6);
+  if(f.sq)for(const m of[-1,1])PT(c,[X+m*50,90,X+m*44,112,X+m*20,122],0,'rgba(80,34,20,.22)',6);
+  if(f.cd)PT(c,[X,113,X-1,116,X,119],0,'rgba(80,34,20,.5)',2.4);
+  if(f.mh){c.fillStyle=f.hhc||hc;c.beginPath();c.moveTo(-2,-2);if(f.mh==='m'){c.lineTo(-2,52);c.quadraticCurveTo(15,40,17,20);c.quadraticCurveTo(30,6,44,12);c.quadraticCurveTo(64,24,84,12);c.quadraticCurveTo(98,6,111,20);c.quadraticCurveTo(113,40,130,52)}else if(f.mh==='w'){c.lineTo(-2,56);c.quadraticCurveTo(16,44,20,28);c.quadraticCurveTo(44,14,64,30);c.quadraticCurveTo(84,14,108,28);c.quadraticCurveTo(112,44,130,56)}else{c.lineTo(-2,58);c.quadraticCurveTo(16,48,22,34);c.quadraticCurveTo(64,16,106,34);c.quadraticCurveTo(112,48,130,58)}c.lineTo(130,-2);c.fill()}
+  if(f.sd){c.fillStyle=hc;for(const m of[-1,1]){c.beginPath();c.moveTo(X+m*66,40);c.lineTo(X+m*49,44);c.lineTo(X+m*50,f.sd>1?98:84);c.lineTo(X+m*66,f.sd>1?104:88);c.fill()}}
   if(f.shave){c.fillStyle='rgba(40,40,60,.16)';c.beginPath();c.ellipse(X,108,40,22,0,0,7);c.fill()}
   /* beard under the features */
   if(f.be){const k=f.be;c.fillStyle=f.bec||hc;c.beginPath();if(k==='goat'){c.ellipse(X,118,15,15,0,0,7)}else{c.moveTo(6,k==='full'?70:84);c.quadraticCurveTo(22,98,X-22,k==='full'?92:100);c.quadraticCurveTo(X,82,X+22,k==='full'?92:100);c.quadraticCurveTo(106,98,122,k==='full'?70:84);c.lineTo(126,130);c.lineTo(2,130)}c.fill();
@@ -20,24 +32,21 @@ function paintFace(c,f,ex){const hc=f.hc||'#1a120e',bc=f.bc||hc,es=(f.ey||1)*1.2
   for(const m of[-1,1]){const x=X+m*dx,w=10.5*es,h=(f.eh||6.2)*es*1.12;c.save();c.translate(x,ye);c.rotate(-m*sl*.06);
     if(ex===1){PT(c,[-w,0,0,h*.8,w,0],0,'#1a0f0c',2.6)}else{
       c.beginPath();c.moveTo(-w,1);c.quadraticCurveTo(0,-h*1.5,w,0);c.quadraticCurveTo(0,h*1.35,-w,1);c.fillStyle='#fbf7f0';c.fill();c.save();c.clip();EL(c,0,-.4,h*.86,h*.95,f.ic||'#2a1710');EL(c,0,-.4,h*.46,h*.52,'#070404');EL(c,2.2,-2.6,1.7,1.7,'#fff');c.fillStyle='rgba(0,0,0,.20)';c.fillRect(-w,-h*1.6,w*2,h*.75);c.restore();
-      PT(c,[-w-1,1.4,0,-h*1.62,w+1,.2],0,'#160c09',f.ls?3.6:2.8);PT(c,[-w*.7,h*.62,0,h*1.05,w*.8,h*.4],0,'rgba(80,35,20,.4)',1.2);
+      PT(c,[-w-1,1.4,0,-h*1.62,w+1,.2],0,'#160c09',f.ls?3.6:2.8);PT(c,[-w*.7,h*.62,0,h*1.05,w*.8,h*.4],0,'rgba(80,35,20,.4)',1.2);if(f.hl){c.fillStyle='rgba(150,92,60,.55)';c.beginPath();c.moveTo(-w,-.4);c.quadraticCurveTo(0,-h*1.75,w,-.8);c.quadraticCurveTo(0,-h*(.5-.12*f.hl),-w,-.4);c.fill();PT(c,[-w,-.2,0,-h*(.55-.1*f.hl),w,-.6],0,'#160c09',2.6);PT(c,[-w*.9,-h*1.05,0,-h*1.95,w*.95,-h*.9],0,'rgba(90,42,24,.5)',1.7)}
       if(f.ls)PT(c,m<0?[-w-1,1,-w-4,-1,-w-6,-5]:[w+1,.2,w+4,-2,w+6,-5],0,'#160c09',2.6)}
     c.restore();
     /* brows */
     const by=ye-18-(f.bh||0),a=(f.ba||0)*m;c.save();c.translate(x,by);c.rotate(a*.1);PT(c,m<0?[-13,3,-4,-5,11,1]:[-11,1,4,-5,13,3],0,bc,f.bt||4);c.restore()}
   /* nose */
-  const nw=f.nw||6;PT(c,[X-3,72,X-nw-2,84,X-nw,88],0,'rgba(110,45,25,.35)',1.8);PT(c,[X-nw,89,X,94,X+nw,89],0,'rgba(100,38,22,.6)',2);EL(c,X-nw*.5,89,1.5,1.1,'rgba(60,20,12,.7)');EL(c,X+nw*.5,89,1.5,1.1,'rgba(60,20,12,.7)');
+  const nw=f.nw||6,ny=89+nl;if(f.hk){PT(c,[X-3.4,64,X-6.4,74,X-nw-1,ny-3],0,'rgba(100,38,22,.55)',2.4);PT(c,[X+1.4,66,X+2.8,76,X+1,ny-4],0,'rgba(255,232,206,.5)',3)}else PT(c,[X-3,72,X-nw-2,84,X-nw,ny-1],0,'rgba(110,45,25,.42)',2);PT(c,[X-nw,ny,X,ny+5,X+nw,ny],0,'rgba(100,38,22,.7)',2.3);PT(c,[X-nw-1,ny-3,X-nw-3.4,ny,X-nw,ny+1],0,'rgba(100,38,22,.45)',1.7);PT(c,[X+nw+1,ny-3,X+nw+3.4,ny,X+nw,ny+1],0,'rgba(100,38,22,.45)',1.7);EL(c,X-nw*.5,ny,1.7,1.2,'rgba(60,20,12,.75)');EL(c,X+nw*.5,ny,1.7,1.2,'rgba(60,20,12,.75)');
   /* mouth */
-  const sm=f.sm===undefined?.35:f.sm,ym=103,mw=f.mw||12,lp=f.lip||'#9a4338';
+  const sm=f.sm===undefined?.35:f.sm,ym=103+nl*.6,mw=f.mw||12,lp=f.lip||'#9a4338';
   if(ex<2){if(f.teeth&&ex===0){c.beginPath();c.moveTo(X-mw-2,ym-4);c.quadraticCurveTo(X,ym+14,X+mw+2,ym-4);c.quadraticCurveTo(X,ym+1,X-mw-2,ym-4);c.fillStyle='#fffaf2';c.fill();c.strokeStyle=lp;c.lineWidth=2.2;c.stroke()}
     else{PT(c,[X-mw,ym-sm*5,X,ym+sm*8,X+mw,ym-sm*5],0,'#6a241c',2.4);PT(c,[X-mw*.62,ym+3.4,X,ym+6+sm*4,X+mw*.62,ym+3.4],0,lp,f.ls?4:2.4);if(f.ls)PT(c,[X-mw*.8,ym-2,X-3,ym-6,X,ym-3.4,X+3,ym-6,X+mw*.8,ym-2],0,lp,2.6)}}
   else{const a=ex===2?mw*.86:mw*.55,b=ex===2?7.6:6.6;EL(c,X,ym+2,a+1.6,b+1.6,lp);EL(c,X,ym+2,a,b,'#3a0f10');c.save();c.beginPath();c.ellipse(X,ym+2,a,b,0,0,7);c.clip();c.fillStyle='#fff8ee';c.fillRect(X-a,ym-b,a*2,ex===2?4.6:2.6);EL(c,X,ym+b+2,a*.7,b*.6,'#c0504a');c.restore()}
+  if(f.dm)for(const m of[-1,1])PT(c,[X+m*(mw+6),ym-7,X+m*(mw+9.5),ym-1,X+m*(mw+6),ym+4],0,'rgba(96,40,22,.6)',2);
   /* moustache on top of the lip */
-  if(f.mu){const k=f.mu,y=97;c.fillStyle=f.muc||hc;c.beginPath();if(k==='thin'){c.moveTo(X,y-1);c.quadraticCurveTo(X-10,y-3,X-17,y+5);c.quadraticCurveTo(X-9,y+2,X,y+2.4);c.quadraticCurveTo(X+9,y+2,X+17,y+5);c.quadraticCurveTo(X+10,y-3,X,y-1)}
-    else if(k==='thick'){c.moveTo(X,y-4);c.quadraticCurveTo(X-16,y-6,X-22,y+8);c.quadraticCurveTo(X-10,y+7,X,y+3);c.quadraticCurveTo(X+10,y+7,X+22,y+8);c.quadraticCurveTo(X+16,y-6,X,y-4)}
-    else if(k==='curl'){c.moveTo(X,y-3);c.quadraticCurveTo(X-14,y-7,X-22,y+2);c.quadraticCurveTo(X-29,y+3,X-31,y-7);c.quadraticCurveTo(X-33,y+9,X-20,y+8);c.quadraticCurveTo(X-9,y+7,X,y+3);c.quadraticCurveTo(X+9,y+7,X+20,y+8);c.quadraticCurveTo(X+33,y+9,X+31,y-7);c.quadraticCurveTo(X+29,y+3,X+22,y+2);c.quadraticCurveTo(X+14,y-7,X,y-3)}
-    else if(k==='brush'){c.moveTo(X-13,y+5);c.quadraticCurveTo(X-12,y-6,X,y-5);c.quadraticCurveTo(X+12,y-6,X+13,y+5);c.quadraticCurveTo(X,y+1,X-13,y+5)}
-    else{c.moveTo(X,y-4);c.quadraticCurveTo(X-18,y-6,X-27,y+20);c.quadraticCurveTo(X-14,y+9,X,y+3);c.quadraticCurveTo(X+14,y+9,X+27,y+20);c.quadraticCurveTo(X+18,y-6,X,y-4)}c.fill()}
+  if(f.mu)paintMu(c,f);
   if(f.fr){c.fillStyle='rgba(150,70,30,.6)';for(const m of[-1,1])for(let i=0;i<5;i++)c.fillRect(X+m*(14+i*4.4),80+(i*7%9),2.2,2.2)}
   if(f.gl){c.strokeStyle=f.gc||'#1c1a1e';c.lineWidth=f.gl==='rim'?2.2:3.2;for(const m of[-1,1]){c.fillStyle='rgba(220,240,255,.22)';c.beginPath();if(f.gl==='sq')c.rect(X+m*dx-14,ye-9,28,20);else c.arc(X+m*dx,ye+1,14,0,7);c.fill();c.stroke();c.beginPath();c.moveTo(X+m*33,ye-2);c.lineTo(X+m*60,ye-6);c.stroke()}c.beginPath();c.moveTo(X-5,ye-1);c.quadraticCurveTo(X,ye-5,X+5,ye-1);c.stroke()}
 }
@@ -75,57 +84,57 @@ const BODY={
 };
 const BACK={mil:o=>c=>{c.fillStyle='#4a2c18';c.fillRect(0,104,128,13);c.strokeStyle='#4a2c18';c.lineWidth=6;c.beginPath();c.moveTo(34,0);c.lineTo(94,106);c.stroke()},chapan:o=>c=>{const a=o.a||G1;horn(c,64,52,20,a);c.save();c.translate(64,84);c.rotate(PI);horn(c,0,-4,12,a);c.restore();c.fillStyle=o.belt||'#5a2c18';c.fillRect(0,100,128,13);for(let i=0;i<9;i++)EL(c,8+i*14,106.5,3.4,3.4,a)},vest:o=>c=>{c.fillStyle=o.c;c.fillRect(0,0,128,128);horn(c,64,56,18,o.a||G1)},armor:o=>BODY.armor(o),scales:o=>BODY.scales(o),miner:()=>BODY.miner(),dress:o=>c=>{horn(c,64,60,16,o.a||G1);c.fillStyle=o.a||G1;c.fillRect(0,104,128,7)},robe:o=>c=>{c.fillStyle=o.b||'#8a2f2a';c.fillRect(0,92,128,16)},tee:o=>c=>{if(o.v===2){F(c,800,46);c.fillStyle='rgba(255,255,255,.85)';c.fillText('KZ',64,56)}},glitter:o=>c=>{for(let i=0;i<120;i++){c.fillStyle=['#9fd8ff','#ffffff','#c9b8ff'][i%3];c.fillRect((i*47)%128,(i*83)%128,2.4,2.4)}},boxer:()=>c=>{c.strokeStyle='rgba(90,40,20,.4)';c.lineWidth=3;c.beginPath();c.moveTo(64,10);c.lineTo(64,120);c.stroke()}};
 const BODIES={};
-function body(kind,o){const k=kind+JSON.stringify(o);if(BODIES[k]===undefined){if(bodyN>=876){const q=Object.keys(BODIES).find(b=>b.startsWith(kind));return BODIES[k]=q?BODIES[q]:0}const i=bodyN;bodyN+=2;BODIES[k]=i;tile(i,BODY[kind](o));const b=BACK[kind];tile(i+1,b?b(o):()=>{})}return BODIES[k]}
+function body(kind,o){const k=kind+JSON.stringify(o);if(BODIES[k]===undefined){if(bodyN>=1018){const q=Object.keys(BODIES).find(b=>b.startsWith(kind));return BODIES[k]=q?BODIES[q]:0}const i=bodyN;bodyN+=2;BODIES[k]=i;tile(i,BODY[kind](o));const b=BACK[kind];tile(i+1,b?b(o):()=>{})}return BODIES[k]}
 /* writing on helmets, banners */
 let CCCP=0;const badge=(fn)=>{const i=bodyN;bodyN+=2;tile(i,fn);tile(i+1,()=>{});return i};
 
 /* ======================= who is who ======================= */
 /* b: clothes kind + options, f: face, hr: hair shape, hat, and any man() option */
 const CHAR={
-'Юрий Гагарин':{robe:'#ef6c1a',pants:'#ef6c1a',boot:'#26262a',glove:'#7a4a2a',skin:'#efc6a2',b:['sk1',{}],hat:'cosm',txt:1,hr:'short',hair:'#6a4a30',f:{sl:-.4,ey:1.12,eh:7,ic:'#3f6a8a',hc:'#6a4a30',teeth:1,sm:1,bt:3.6,bl:.34,mw:13}},
-'Тоқтар Әубәкіров':{robe:'#eef1f4',pants:'#e6eaee',boot:'#9aa2ac',glove:'#c8d0d8',b:['sokol',{}],hat:'comm',hr:'short',short:1,f:{bt:5.4,sm:.7,wr:1,teeth:1}},
+'Юрий Гагарин':{jw:.10,hd:[1.02,1,1],robe:'#ef6c1a',pants:'#ef6c1a',boot:'#26262a',glove:'#7a4a2a',skin:'#efc6a2',b:['sk1',{}],hat:'cosm',txt:1,hr:'short',hair:'#6a4a30',f:{dx:18,dm:1,sl:-.4,ey:1.12,eh:7,ic:'#3f6a8a',hc:'#6a4a30',teeth:1,sm:1,bt:3.6,bl:.34,mw:13}},
+'Тоқтар Әубәкіров':{jw:.05,hd:[1,1,1.04],robe:'#eef1f4',pants:'#e6eaee',boot:'#9aa2ac',glove:'#c8d0d8',b:['sokol',{}],hat:'comm',hr:'short',short:1,f:{ck:.6,sq:1,bt:5.4,sm:.7,wr:1,teeth:1}},
 'Талғат Мұсабаев':{robe:'#eef1f4',pants:'#e8ecf0',boot:'#8a929a',glove:'#d8dee4',b:['eva',{}],hat:'eva',bulk:1,short:1,f:{}},
-'Айдын Айымбетов':{robe:'#2458a8',pants:'#2458a8',boot:'#17171c',b:['flight',{}],hr:'crew',short:1,f:{bt:4.6,sm:.6,wr:1}},
-'Моро (Виктор Цой)':{long:0,robe:'#101014',pants:'#15151a',boot:'#0a0a0c',coat:1,skin:'#e6bd94',b:['leather',{}],hr:'tsoi',hair:'#0c0a0c',f:{ey:.98,eh:4.8,sl:2.8,bt:4.2,ba:1.1,sm:-.12,lip:'#8a4a42',bl:.08,mw:11,nw:5}},
-'Төлеген':{robe:'#1f58a0',trim:1,coat:1,b:['chapan',{c:'#1f58a0',belt:'#7a1f1f'}],hat:'bork',hc:'#1f58a0',hr:'short',f:{mu:'thin',bt:4.8,sm:.45,ey:1.05}},
-'Жібек':{robe:'#fbf6ee',long:1,fem:1,skin:'#ecc09a',b:['vest',{c:'#b3202a'}],sleeve:'#fbf6ee',hat:'sauk',braid:1,hair:'#0f0a0a',f:{ls:1,ey:1.18,eh:7,bt:3.2,lip:'#c8303a',sm:.5,bl:.4,nw:4,mw:9}},
-'Қожа':{robe:'#fbfaf4',pants:'#26324a',b:['school',{}],hat:'tqb',hc:'#22325a',ear:1.35,f:{ey:1.22,eh:7.4,bt:4,teeth:1,sm:1,fr:1,bl:.42,ba:-1,mw:14}},
-'Қасым ата':{robe:'#7a5230',coat:1,b:['sheep',{}],hat:'tym',hc:'#7a5230',lbeard:'#f4f4f2',f:{hc:'#f0f0ee',wr:3,be:'full',mu:'long',bt:5.4,sm:.05,eh:4.8}},
-'Сартай':{robe:'#7a2420',b:['armor',{c:'#8a6a4a'}],hr:'long',hair:'#120c0a',band:'#c0242a',f:{bt:5.2,ba:1.2,sm:.1,ey:1.06}},
+'Айдын Айымбетов':{jw:.05,hd:[1.05,1,1],robe:'#2458a8',pants:'#2458a8',boot:'#17171c',b:['flight',{}],hr:'crew',short:1,f:{sd:1,fu:1,bt:4.6,sm:.6,wr:1}},
+'Моро (Виктор Цой)':{hk:2.7,jw:.03,hd:[.95,1,1.10],long:0,robe:'#101014',pants:'#15151a',boot:'#0a0a0c',coat:1,skin:'#e6bd94',b:['leather',{}],hr:'tsoi',hair:'#0c0a0c',f:{hl:1,sq:1,ck:1,ey:.98,eh:4.8,sl:2.8,bt:4.2,ba:1.1,sm:-.12,lip:'#8a4a42',bl:.08,mw:11,nw:5}},
+'Төлеген':{jw:.10,hd:[.98,1,1.04],robe:'#1f58a0',trim:1,coat:1,b:['chapan',{c:'#1f58a0',belt:'#7a1f1f'}],hat:'bork',hc:'#1f58a0',hr:'short',f:{ck:.5,mu:'thin',bt:4.8,sm:.45,ey:1.05}},
+'Жібек':{jw:.20,hd:[.94,1,1.02],robe:'#fbf6ee',long:1,fem:1,skin:'#ecc09a',b:['vest',{c:'#b3202a'}],sleeve:'#fbf6ee',hat:'sauk',braid:1,hair:'#0f0a0a',f:{ck:.4,ls:1,ey:1.18,eh:7,bt:3.2,lip:'#c8303a',sm:.5,bl:.4,nw:4,mw:9}},
+'Қожа':{jw:.08,hd:[1.06,1,.98],robe:'#fbfaf4',pants:'#26324a',b:['school',{}],hat:'tqb',hc:'#22325a',ear:1.35,f:{ey:1.22,eh:7.4,bt:4,teeth:1,sm:1,fr:1,bl:.42,ba:-1,mw:14}},
+'Қасым ата':{jw:.08,hd:[.98,1,1.06],robe:'#7a5230',coat:1,b:['sheep',{}],hat:'tym',hc:'#7a5230',lbeard:'#f4f4f2',f:{hl:1,ck:1,hc:'#f0f0ee',wr:3,be:'full',mu:'long',bt:5.4,sm:.05,eh:4.8}},
+'Сартай':{jw:.05,hd:[1,1,1.05],robe:'#7a2420',b:['armor',{c:'#8a6a4a'}],hr:'long',hair:'#120c0a',band:'#c0242a',f:{sq:1,ck:.8,bt:5.2,ba:1.2,sm:.1,ey:1.06}},
 'Алтын адам':{robe:'#a8201f',pants:'#a8201f',boot:'#c98a1a',glove:'#d9a77a',b:['scales',{c:'#a8201f'}],sleeve:'#e2ab2c',hat:'gold',short:1,skirtc:'#e2ab2c',hr:'short',f:{sm:.1,bt:4.2,ey:1.02}},
-'Томирис':{robe:'#8a1f26',long:1,fem:1,cape:'#c0242a',skin:'#dba67c',b:['scales',{c:'#6a1a1e'}],hat:'crown',hr:'long',hair:'#100a0a',braid:1,f:{ls:1,ey:1.12,eh:6,bt:4.4,ba:1.2,lip:'#a82a32',sm:.05,nw:5,mw:10}},
-'Әл-Фараби':{robe:'#7a4a24',long:1,b:['robe',{a:'#e8c878',b:'#2f5fa0'}],hat:'tur',lbeard:'#3a2c26',f:{be:'full',mu:'thick',hc:'#3a2c26',wr:2,bt:4.4,sm:.25}},
-'Керей хан':{robe:'#8f1d21',coat:1,trim:1,b:['chapan',{c:'#8f1d21',fur:'#5a3a22'}],hat:'bork',hc:'#8f1d21',lbeard:'#1a1210',f:{be:'full',mu:'long',bt:5.6,ba:.6,sm:.1,wr:1}},
-'Жәнібек хан':{robe:'#1f5a94',coat:1,trim:1,b:['chapan',{c:'#1f5a94',fur:'#3a2a20'}],hat:'bork',hc:'#1f5a94',f:{be:'goat',mu:'long',bt:5,sm:.2}},
-'Абылай хан':{robe:'#b0202a',coat:1,trim:1,b:['chapan',{c:'#b0202a',fur:'#f0e8d8',belt:'#e0a92a',a:'#ffd86a'}],hat:'bork',hc:'#e6c66a',jewel:1,f:{be:'goat',mu:'curl',bt:6,ba:1.3,sm:-.05,wr:1}},
-'Қабанбай батыр':{robe:'#5a6270',b:['armor',{c:'#8a94a2'}],hat:'bor',f:{mu:'curl',bt:6,ba:1.4,sm:-.1}},
-'Бөгенбай батыр':{robe:'#6a5038',b:['armor',{c:'#a07a4a'}],hat:'bor',lbeard:'#241814',f:{be:'full',mu:'thick',bt:6,ba:1,sm:0,wr:1}},
-'Ахмет Байтұрсынұлы':{robe:'#23252e',pants:'#23252e',boot:'#0e0e10',b:['suit',{c:'#23252e',bow:1}],hr:'swept',f:{gl:'round',mu:'thick',bt:4.6,sm:.1,wr:1}},
-'Әлихан Бөкейхан':{robe:'#4a4f58',pants:'#33363e',boot:'#0e0e10',b:['suit',{c:'#4a4f58',tie:'#1c2430'}],hr:'side',lbeard:'#1c1512',sb:1,f:{be:'full',mu:'curl',bt:4.8,sm:.05,wr:1}},
-'Міржақып Дулатұлы':{robe:'#5a4030',pants:'#2f2a28',boot:'#0e0e10',b:['suit',{c:'#5a4030',tie:'#8a2028'}],hr:'side',f:{mu:'brush',bt:4.4,sm:.3,ey:1.06}},
-'Бауыржан Момышұлы':{robe:'#5c6438',pants:'#3a4252',boot:'#0e0e10',b:['mil',{c:'#5c6438',med:4}],hat:'pap',hc:'#6a6a6e',hr:'short',f:{mu:'curl',bt:6.6,ba:1.8,sm:-.25,wr:1,eh:5.4}},
-'Әлия Молдағұлова':{robe:'#6a7044',pants:'#4a5232',boot:'#17130f',fem:1,braid:0,b:['mil',{c:'#6a7044',med:1}],hat:'pil',hc:'#6a7044',hr:'bob',f:{ls:1,ey:1.16,eh:7,bt:3.4,sm:.4,bl:.4,lip:'#b8504a',nw:4.6,mw:10}},
-'Мәншүк Мәметова':{robe:'#5e6640',long:0,pants:'#434a2e',boot:'#17130f',fem:1,b:['mil',{c:'#5e6640',med:2}],hat:'beret',hc:'#33405a',hr:'curl',f:{ls:1,ey:1.1,eh:6.4,bt:4,ba:.6,sm:.2,bl:.34,lip:'#a8443e',nw:5,mw:10}},
-'Қаныш Сәтбаев':{robe:'#4a525e',pants:'#3a404a',boot:'#101012',b:['suit',{c:'#4a525e',tie:'#23406a',star:1}],hr:'wavy',hair:'#5a5a60',f:{hc:'#3a3a40',bc:'#2a2a2e',gl:'round',gc:'#3a2a1a',bt:4.6,sm:.35,wr:2}},
-'Абай Құнанбайұлы':{robe:'#3a2a22',coat:1,wide:1.1,b:['chapan',{c:'#3a2a22',fur:'#15100e',a:'#c9a24a'}],hat:'tqb',hc:'#17120f',hr:'short',lbeard:'#17110f',sb:1,f:{be:'full',mu:'long',bt:4.8,sm:.05,wr:1,nw:7,eh:5.6}},
-'Мұхтар Әуезов':{robe:'#54483e',pants:'#3a322c',boot:'#101012',b:['suit',{c:'#54483e',tie:'#5a1f28'}],hr:'highswept',hair:'#1c1614',f:{bt:4.2,sm:.45,wr:2,nw:7,mw:13}},
-'Құрманғазы':{robe:'#8a4a22',coat:1,trim:1,b:['chapan',{c:'#8a4a22'}],hat:'tym',hc:'#6a3a1e',lbeard:'#e4e0da',f:{be:'full',mu:'long',hc:'#dcd8d2',wr:2,bt:5.4,sm:.3}},
-'Дина Нұрпейісова':{robe:'#2a5a9a',long:1,fem:1,trim:1,b:['vest',{c:'#2a5a9a'}],hat:'kim',f:{wr:3,bt:3.4,hc:'#8a8480',sm:.55,bl:.34,eh:5}},
-'Қорқыт ата':{robe:'#f0ead9',long:1,b:['robe',{a:'#b08a4a',b:'#7a5a34'}],hat:'tur',lbeard:'#ffffff',xl:1,f:{hc:'#ffffff',be:'full',mu:'long',wr:3,bt:5.6,sm:0,eh:4.4}},
-'Шоқан Уәлиханов':{robe:'#1d3050',pants:'#2a2f3a',boot:'#0e0e10',b:['epaul',{}],hr:'side',hair:'#17100e',f:{mu:'thin',bt:4.2,sm:.1,ey:1.06,sl:2.4,nw:5}},
-'Әбілхан Қастеев':{robe:'#4a5a78',b:['apron',{}],hat:'tqb',hc:'#2a2430',hr:'short',hair:'#8a8a8c',f:{hc:'#6a6a6c',wr:2,bt:4.4,sm:.5}},
-'Димаш Құдайберген':{trim:0,robe:'#dfe3f0',pants:'#17171f',boot:'#0c0c10',s:1.07,skin:'#efc9a6',coat:1,b:['glitter',{}],hr:'pop',hair:'#1a1214',f:{ey:1.14,eh:6.6,bt:4.8,sm:.3,lip:'#b85a52',bl:.16,nw:5}},
-'Геннадий Головкин':{bare:1,skin:'#dfae84',shorts:'#1c4aa0',glove:'#c8202a',b:['boxer',{}],hr:'crew',hair:'#5a4030',f:{hc:'#4a3224',bt:4.4,ba:.5,sm:.15,shave:1,sl:.8,nw:7}},
-'Қарсылас':{bare:1,skin:'#a86e4a',shorts:'#2a2a30',glove:'#22252c',b:['boxer',{}],hr:'crew',f:{bt:5,ba:1.4,sm:-.3,shave:1,nw:8}},
-'Мұғалім':{f:{gl:'round',wr:1,bt:3.4,sm:.2,ls:1,lip:'#a8443e'},hr:'bun',fem:1,b:['dress',{a:'#e8d8f0'}]},
-'Режиссер':{b:['leather',{}],hr:'curl',hat:'cap',f:{gl:'sq',be:'goat',bt:4.6,sm:.5}},
-'Білге қаған':{robe:'#7a2a24',coat:1,trim:1,b:['armor',{c:'#c0923a'}],hat:'crownm',hr:'long',f:{mu:'long',be:'goat',bt:5.4,ba:.8,sm:.05}},
-'Йоллығ тегін':{robe:'#3a5a7a',coat:1,trim:1,b:['chapan',{c:'#3a5a7a'}],hr:'long',band:'#d9b25a',f:{mu:'thin',bt:4.4,sm:.25}},
-'Сұлтан Бейбарыс':{robe:'#1f5a4a',long:1,cape:'#c08a2a',b:['chapan',{c:'#1f5a4a',a:'#ffd86a',belt:'#8a1f1f'}],hat:'turb',skin:'#e0b48a',f:{hc:'#4a3020',ic:'#4a7a9a',be:'goat',mu:'thick',bt:5.8,ba:1.4,sm:-.1}},
-'Біржан сал':{robe:'#a82430',coat:1,trim:1,b:['chapan',{c:'#a82430',a:'#ffd86a'}],hat:'bork',hc:'#a82430',f:{mu:'curl',bt:4.8,sm:.6,ey:1.05}},
-'Ақын Сара':{robe:'#f6f1e8',long:1,fem:1,b:['vest',{c:'#1f7a78'}],sleeve:'#f6f1e8',hat:'uki',hc:'#1f7a78',braid:1,f:{ls:1,ey:1.14,eh:6.8,bt:3.2,lip:'#c03a40',sm:.6,bl:.4,nw:4.4,mw:10}},
-'Бүркітші':{robe:'#6a4a2c',coat:1,b:['sheep',{}],hat:'tym',hc:'#8a3a22',f:{mu:'long',be:'goat',wr:2,bt:5,sm:.3}},
-'Бүркітші қыз':{robe:'#8a2430',coat:1,fem:1,b:['sheep',{}],hat:'tym',hc:'#c98a4a',braid:1,f:{ls:1,ey:1.16,eh:7,bt:3.4,sm:.8,bl:.5,lip:'#b8443e',nw:4.6}}
+'Томирис':{jw:.14,hd:[.95,1,1.05],robe:'#8a1f26',long:1,fem:1,cape:'#c0242a',skin:'#dba67c',b:['scales',{c:'#6a1a1e'}],hat:'crown',hr:'long',hair:'#100a0a',braid:1,f:{ck:.9,ls:1,ey:1.12,eh:6,bt:4.4,ba:1.2,lip:'#a82a32',sm:.05,nw:5,mw:10}},
+'Әл-Фараби':{jw:.12,hd:[.96,1,1.08],robe:'#7a4a24',long:1,b:['robe',{a:'#e8c878',b:'#2f5fa0'}],hat:'tur',lbeard:'#3a2c26',f:{nl:2,hk:1,be:'full',mu:'thick',hc:'#3a2c26',wr:2,bt:4.4,sm:.25}},
+'Керей хан':{jw:.02,hd:[1.05,1,1.04],robe:'#8f1d21',coat:1,trim:1,b:['chapan',{c:'#8f1d21',fur:'#5a3a22'}],hat:'bork',hc:'#8f1d21',lbeard:'#1a1210',f:{hl:1,ck:.8,be:'full',mu:'long',bt:5.6,ba:.6,sm:.1,wr:1}},
+'Жәнібек хан':{jw:.10,hd:[1,1,1.05],robe:'#1f5a94',coat:1,trim:1,b:['chapan',{c:'#1f5a94',fur:'#3a2a20'}],hat:'bork',hc:'#1f5a94',f:{ck:.8,be:'goat',mu:'long',bt:5,sm:.2}},
+'Абылай хан':{jw:.10,hd:[.97,1,1.08],robe:'#b0202a',coat:1,trim:1,b:['chapan',{c:'#b0202a',fur:'#f0e8d8',belt:'#e0a92a',a:'#ffd86a'}],hat:'bork',hc:'#e6c66a',jewel:1,f:{hk:1,ck:1,be:'goat',mu:'curl',bt:6,ba:1.3,sm:-.05,wr:1}},
+'Қабанбай батыр':{jw:.02,hd:[1.05,1,1.06],robe:'#5a6270',b:['armor',{c:'#8a94a2'}],hat:'bor',f:{sq:1,ck:1,mu:'curl',bt:6,ba:1.4,sm:-.1}},
+'Бөгенбай батыр':{jw:.02,hd:[1.07,1,1.04],robe:'#6a5038',b:['armor',{c:'#a07a4a'}],hat:'bor',lbeard:'#241814',f:{ck:.8,be:'full',mu:'thick',bt:6,ba:1,sm:0,wr:1}},
+'Ахмет Байтұрсынұлы':{ns:[1,1.15,1.05],jw:.13,hd:[.97,1,1.12],robe:'#23252e',pants:'#23252e',boot:'#0e0e10',b:['suit',{c:'#23252e',bow:1}],hr:'swept',f:{mh:'m',nl:2,ck:.7,gl:'round',mu:'thick',bt:4.6,sm:.1,wr:1}},
+'Әлихан Бөкейхан':{ns:[1.05,1.1,1.1],jw:.10,hd:[1,1,1.12],robe:'#4a4f58',pants:'#33363e',boot:'#0e0e10',b:['suit',{c:'#4a4f58',tie:'#1c2430'}],hr:'side',lbeard:'#1c1512',sb:1,f:{nl:2,mh:'m',ck:.6,be:'full',mu:'curl',bt:4.8,sm:.05,wr:1}},
+'Міржақып Дулатұлы':{jw:.09,hd:[1.03,1,1.05],robe:'#5a4030',pants:'#2f2a28',boot:'#0e0e10',b:['suit',{c:'#5a4030',tie:'#8a2028'}],hr:'side',f:{mh:'r',fu:1,mu:'brush',bt:4.4,sm:.3,ey:1.06}},
+'Бауыржан Момышұлы':{ns:[1.1,1.35,1.4],hk:2.7,jw:.08,hd:[.97,1.02,1.14],robe:'#5c6438',pants:'#3a4252',boot:'#0e0e10',b:['mil',{c:'#5c6438',med:4}],hat:'pap',hc:'#6a6a6e',hr:'short',f:{sq:1,nw:7.4,nl:3,hk:1,ck:1.4,mu:'curl',bt:6.6,ba:1.8,sm:-.25,wr:1,eh:5.4}},
+'Әлия Молдағұлова':{jw:.14,hd:[1.03,1,.97],robe:'#6a7044',pants:'#4a5232',boot:'#17130f',fem:1,braid:0,b:['mil',{c:'#6a7044',med:1}],hat:'pil',hc:'#6a7044',hr:'bob',f:{mh:'r',fu:1,ls:1,ey:1.16,eh:7,bt:3.4,sm:.4,bl:.4,lip:'#b8504a',nw:4.6,mw:10}},
+'Мәншүк Мәметова':{jw:.12,hd:[1.05,1,1],robe:'#5e6640',long:0,pants:'#434a2e',boot:'#17130f',fem:1,b:['mil',{c:'#5e6640',med:2}],hat:'beret',hc:'#33405a',hr:'curl',f:{ck:.5,mh:'r',ls:1,ey:1.1,eh:6.4,bt:4,ba:.6,sm:.2,bl:.34,lip:'#a8443e',nw:5,mw:10}},
+'Қаныш Сәтбаев':{ns:[1.15,1.1,1.1],jw:.06,hd:[1.06,1.02,1.10],robe:'#4a525e',pants:'#3a404a',boot:'#101012',b:['suit',{c:'#4a525e',tie:'#23406a',star:1}],hr:'wavy',hair:'#5a5a60',f:{cd:1,nw:7,hhc:'#5a5a60',mh:'m',fu:1,hc:'#3a3a40',bc:'#2a2a2e',gl:'round',gc:'#3a2a1a',bt:4.6,sm:.35,wr:2}},
+'Абай Құнанбайұлы':{ns:[1.25,1.1,1.1],hk:2.6,jw:-.01,hd:[1.13,1.05,1.05],robe:'#3a2a22',coat:1,wide:1.1,b:['chapan',{c:'#3a2a22',fur:'#15100e',a:'#c9a24a'}],hat:'tqb',hc:'#17120f',hr:'short',lbeard:'#17110f',sb:1,f:{ck:.6,fu:1,hl:1,be:'full',mu:'long',bt:4.8,sm:.05,wr:1,nw:7,eh:5.6}},
+'Мұхтар Әуезов':{ns:[1.25,1.15,1.15],jw:.13,hd:[1.07,1.04,1.16],robe:'#54483e',pants:'#3a322c',boot:'#101012',b:['suit',{c:'#54483e',tie:'#5a1f28'}],hr:'highswept',hair:'#1c1614',f:{hc:'#241a16',mh:'m',fu:1,bt:4.2,sm:.45,wr:2,nw:7,mw:13}},
+'Құрманғазы':{jw:.04,hd:[1.05,1,1.05],robe:'#8a4a22',coat:1,trim:1,b:['chapan',{c:'#8a4a22'}],hat:'tym',hc:'#6a3a1e',lbeard:'#e4e0da',f:{ck:.9,be:'full',mu:'long',hc:'#dcd8d2',wr:2,bt:5.4,sm:.3}},
+'Дина Нұрпейісова':{ns:[1.1,1,.9],jw:.05,hd:[1.10,1,1],robe:'#2a5a9a',long:1,fem:1,trim:1,b:['vest',{c:'#2a5a9a'}],hat:'kim',f:{ck:.6,hl:1,fu:1,wr:3,bt:3.4,hc:'#8a8480',sm:.55,bl:.34,eh:5}},
+'Қорқыт ата':{ns:[1,1.3,1.2],jw:.14,hd:[.93,1,1.14],robe:'#f0ead9',long:1,b:['robe',{a:'#b08a4a',b:'#7a5a34'}],hat:'tur',lbeard:'#ffffff',xl:1,f:{nl:2,hl:1,ck:1.2,hc:'#ffffff',be:'full',mu:'long',wr:3,bt:5.6,sm:0,eh:4.4}},
+'Шоқан Уәлиханов':{jw:.15,hd:[.93,1,1.08],robe:'#1d3050',pants:'#2a2f3a',boot:'#0e0e10',b:['epaul',{}],hr:'side',hair:'#17100e',f:{mh:'w',hl:1,ck:.8,mu:'thin',bt:4.2,sm:.1,ey:1.06,sl:2.4,nw:5}},
+'Әбілхан Қастеев':{ns:[1.2,1,1],jw:.05,hd:[1.07,1,1.02],robe:'#4a5a78',b:['apron',{}],hat:'tqb',hc:'#2a2430',hr:'short',hair:'#8a8a8c',f:{hl:1,fu:1,hc:'#6a6a6c',wr:2,bt:4.4,sm:.5}},
+'Димаш Құдайберген':{jw:.18,hd:[.92,1,1.10],trim:0,robe:'#dfe3f0',pants:'#17171f',boot:'#0c0c10',s:1.07,skin:'#efc9a6',coat:1,b:['glitter',{}],hr:'pop',hair:'#1a1214',f:{mh:'w',ck:.7,ey:1.14,eh:6.6,bt:4.8,sm:.3,lip:'#b85a52',bl:.16,nw:5}},
+'Геннадий Головкин':{ns:[1.2,1,1],jw:.06,hd:[1,1.02,1.08],bare:1,skin:'#dfae84',shorts:'#1c4aa0',glove:'#c8202a',b:['boxer',{}],hr:'crew',hair:'#5a4030',f:{ck:.7,mh:'r',hc:'#4a3224',bt:4.4,ba:.5,sm:.15,shave:1,sl:.8,nw:7}},
+'Қарсылас':{jw:.02,hd:[1.05,1.02,1.03],bare:1,skin:'#a86e4a',shorts:'#2a2a30',glove:'#22252c',b:['boxer',{}],hr:'crew',f:{sq:1,mh:'r',bt:5,ba:1.4,sm:-.3,shave:1,nw:8}},
+'Мұғалім':{jw:.16,hd:[.98,1,1.03],f:{mh:'r',gl:'round',wr:1,bt:3.4,sm:.2,ls:1,lip:'#a8443e'},hr:'bun',fem:1,b:['dress',{a:'#e8d8f0'}]},
+'Режиссер':{jw:.08,hd:[1.03,1,1.05],b:['leather',{}],hr:'curl',hat:'cap',f:{gl:'sq',be:'goat',bt:4.6,sm:.5}},
+'Білге қаған':{jw:.03,hd:[1.05,1,1.06],robe:'#7a2a24',coat:1,trim:1,b:['armor',{c:'#c0923a'}],hat:'crownm',hr:'long',f:{hl:1,ck:1,mu:'long',be:'goat',bt:5.4,ba:.8,sm:.05}},
+'Йоллығ тегін':{jw:.12,hd:[.96,1,1.04],robe:'#3a5a7a',coat:1,trim:1,b:['chapan',{c:'#3a5a7a'}],hr:'long',band:'#d9b25a',f:{ck:.6,mu:'thin',bt:4.4,sm:.25}},
+'Сұлтан Бейбарыс':{jw:.05,hd:[1.02,1,1.07],robe:'#1f5a4a',long:1,cape:'#c08a2a',b:['chapan',{c:'#1f5a4a',a:'#ffd86a',belt:'#8a1f1f'}],hat:'turb',skin:'#e0b48a',f:{hk:1,ck:.9,hc:'#4a3020',ic:'#4a7a9a',be:'goat',mu:'thick',bt:5.8,ba:1.4,sm:-.1}},
+'Біржан сал':{jw:.10,hd:[1,1,1.05],robe:'#a82430',coat:1,trim:1,b:['chapan',{c:'#a82430',a:'#ffd86a'}],hat:'bork',hc:'#a82430',f:{dm:1,ck:.6,mu:'curl',bt:4.8,sm:.6,ey:1.05}},
+'Ақын Сара':{jw:.18,hd:[.96,1,1.02],robe:'#f6f1e8',long:1,fem:1,b:['vest',{c:'#1f7a78'}],sleeve:'#f6f1e8',hat:'uki',hc:'#1f7a78',braid:1,f:{dm:1,ls:1,ey:1.14,eh:6.8,bt:3.2,lip:'#c03a40',sm:.6,bl:.4,nw:4.4,mw:10}},
+'Бүркітші':{jw:.04,hd:[1.04,1,1.04],robe:'#6a4a2c',coat:1,b:['sheep',{}],hat:'tym',hc:'#8a3a22',f:{hl:1,ck:1.2,mu:'long',be:'goat',wr:2,bt:5,sm:.3}},
+'Бүркітші қыз':{jw:.14,hd:[1.05,1,.98],robe:'#8a2430',coat:1,fem:1,b:['sheep',{}],hat:'tym',hc:'#c98a4a',braid:1,f:{fu:1,ls:1,ey:1.16,eh:7,bt:3.4,sm:.8,bl:.5,lip:'#b8443e',nw:4.6}}
 };
 for(const n in CHAR){const c=CHAR[n];if(c.f)face(c.f);if(c.b)body(c.b[0],c.b[1])}FP=faceN;
 /* everyday people: a face is picked from the figure's own number */
@@ -138,14 +147,14 @@ function look(o,name,n){const C=CHAR[name]&&!o.raw?{...o,...CHAR[name]}:o,l={...
   l.skin=C.skin||pick2(['#e2b288','#d9a77a','#cf9a6c','#ebc19a'],n);l.hair=C.hair||'#17110f';
   const old=C.beard&&(C.beard==='#f2f2f2'||C.beard==='#dddddd'||C.beard==='#ddd'||C.beard==='#ffffff'||C.beard==='#d8d8d8');
   let f=C.f;if(!f){const g=kid?(fem?[CROWD.k[2]]:CROWD.k.slice(0,2)):C.hat==='kim'?CROWD.e:fem?CROWD.f:old?CROWD.o:CROWD.m;f={...pick2(g,n)};if(C.beard&&!old){f.be=n%2?'full':'goat';f.mu='thick';f.hc=C.beard==='#2a1a12'?C.beard:'#1a1210'}if(C.mus&&!f.mu)f.mu=['thick','curl','thin'][n%3];if(C.glas)f.gl=n%2?'round':'sq';if(old&&!C.lbeard)l.lbeard='#e8e6e2'}
-  l.fi=face(f);
+  l.fi=face(f);l.fo=f;
   const rb=l.robe=C.bare?l.skin:(C.robe||'#445566');let b=C.b;
   if(!b&&!C.bare){const a=C.trim&&C.trim!==1?C.trim:G1;b=C.star?['mil',{c:rb,med:C.medal?2:0}]:C.plates?['scales',{c:rb}]:C.medal?['mil',{c:rb,med:3}]:C.hat==='bor'?['armor',{c:rb}]:C.hat==='hard'&&(rb==='#c86a1a')?['miner',{}]:C.trim&&C.hat==='helm'?['sokol',{}]:rb==='#eef1f4'?['lab',{}]:C.trim||C.hat==='tym'||C.hat==='k'||C.hat==='tq'?(fem?['dress',{a}]:['chapan',{c:rb,a}]):C.hat==='kim'?['dress',{a}]:C.hat==='tur'?['robe',{}]:kid?['tee',{v:n%3}]:['tee',{v:[3,0,1,2,3][n%5]}]}
   if(C.bare&&!b)b=['boxer',{}];l.bi=b?body(b[0],b[1]):0;l.kind=b?b[0]:'';
   if(l.trim===undefined||l.trim===0)l.trim=0;l.coat=C.coat||(!C.short&&!C.long&&(l.kind==='chapan'));
   l.sl=C.sleeve||(C.bare?l.skin:shade(rb,.93));l.pn=C.pants||'#33281f';l.bt=C.boot||'#1f1510';l.gv=C.glove||l.skin;
   l.hs=C.hr||(C.lh?HAIRF[n%4]:C.braid?'braids':fem?'long':HAIRM[n%4]);if(C.hat==='mop'){l.hs='tsoi';l.hat=0}if(C.hat==='bun'){l.hs='bun';l.hat=0}
-  l.hm=(kid?.8:.575);return l}
+  l.hm=kid?.84:CHAR[name]&&!o.raw?.68:.6;const q=(k,m)=>1+((n*k)%7-3)*m;l.hd=C.hd||(kid?[1.04,1,.98]:[q(3,.022),1,q(5,.02)]);l.jw=C.jw===undefined?(fem?.17:kid?.06:[.06,.1,.13][n%3]):C.jw;l.hk=C.hk||2.35;l.ns=C.ns||(kid?[.8,.8,.8]:fem?[.84,.9,.86]:[1,1,1]);return l}
 const pick2=(a,n)=>a[n%a.length];
 
 /* ======================= bodies in motion ======================= */
@@ -204,6 +213,7 @@ const EP=[0,0,0],elbow=(m,u,ep)=>{const s=Math.max(0,Math.min(1,u+1)),r=Math.max
 function man(x,y,yaw,o,pose='stand',name,z=0){
   const key=(SID||'~')+(o.id!==undefined?'#'+o.id:FC++);let st=FST.get(key);
   if(!st||st.nm!==name||st.rb!==o.robe||st.ht!==o.hat){const n=[...key].reduce((a,c)=>(a*31+c.charCodeAt(0))%9973,7);st={nm:name,rb:o.robe,ht:o.hat,n,l:look(o,name,n),v:new Float32Array(NV),f:new Float32Array(NV),k:1,p:pose,g:n%7,x,y,new:1};FST.set(key,st)}
+  if(SID&&CHAR[name]){const q=CAST[SID]||(CAST[SID]={});if(!q[name])q[name]=o}
   const l=st.l,t=T,ph=st.n%10,s=fs=(l.s||1),V=st.v;
   /* the gait follows the distance really covered, so feet do not slide */
   {const d=Math.hypot(x-st.x,y-st.y);st.g+=d>.002&&d<12?d/((pose==='run'?17.2:14.3)*s*(o.k||1))*2*PI*(pose==='run'?.72:1):(pose==='walk'||pose==='run')&&d<=.002?DT*5.5:0;st.x=x;st.y=y}
@@ -215,7 +225,7 @@ function man(x,y,yaw,o,pose='stand',name,z=0){
   /* listeners look at whoever speaks */
   if(spk&&spk.on&&!me&&spk.x!==undefined&&pose!=='write'&&pose!=='walk'){let a=Math.atan2(-(spk.x-ox-x),spk.y-oy-y)-yaw;a=Math.atan2(sin(a),cos(a));if(abs(a)<1.5)Vt[19]=Math.max(-1,Math.min(1,a))}
   /* faces keep turning a little towards the viewer */
-  if((pose!=='write'||CHAR[name])&&pose!=='jab'&&pose!=='guard'){const c=Math.atan2(sin(-PI/4-yaw),cos(-PI/4-yaw));if(abs(c)<2.4){const k=CHAR[name]?.72:pose==='walk'||pose==='run'?.12:.34,b=Math.max(-1.05,Math.min(1.05,c));Vt[19]=Vt[19]*(1-k)+b*k}}Vt[20]-=CHAR[name]?.32:.26;
+  if((pose!=='write'||CHAR[name])&&pose!=='jab'&&pose!=='guard'){const c=Math.atan2(sin(-PI/4-yaw),cos(-PI/4-yaw));if(abs(c)<2.4){const k=CHAR[name]?.72:pose==='walk'||pose==='run'?.12:.34,b=Math.max(-1.05,Math.min(1.05,c));Vt[19]=Vt[19]*(1-k)+b*k}}Vt[20]-=CHAR[name]?.42:.32;
   /* things in the hands */
   const seated=Vt[14]<8;
   if(it)switch(it){case'staff':case'spear':case'flag':if(pose!=='up'&&pose!=='ride'){Vt[0]=5.7;Vt[1]=2.8;Vt[2]=13.6}else if(pose==='ride'){Vt[0]=5.2;Vt[1]=3;Vt[2]=14}break;case'book':case'tray':case'box':Vt[0]=2.9;Vt[3]=-2.9;Vt[1]=Vt[4]=it==='box'?5.6:6;Vt[2]=Vt[5]=it==='tray'?13.4:it==='box'?11.6:13;if(it==='book')Vt[20]=.3;break;case'camera':Vt[0]=3;Vt[1]=5;Vt[2]=19;Vt[3]=-.4;Vt[4]=5.6;Vt[5]=18;break;case'phone':if(pose==='stand'||pose==='walk'){Vt[0]=1.6;Vt[1]=5.6;Vt[2]=15.4;Vt[20]=.28;Vt[19]*=.2}break;case'mic':Vt[0]=1.9;Vt[1]=5;Vt[2]=15.6;break;case'rifle':if(pose==='stand'){Vt[0]=2;Vt[1]=4.4;Vt[2]=11;Vt[3]=-2.4;Vt[4]=5;Vt[5]=15.5}break;case'lighter':Vt[0]=4.4;Vt[1]=5;Vt[2]=15;Vt[3]=-4.6;Vt[4]=.6;Vt[5]=8.8;Vt[20]=-.2;break;case'dombra':if(!seated&&pose!=='talk')strum(Vt,t,ph,{});break}
@@ -249,23 +259,23 @@ function man(x,y,yaw,o,pose='stand',name,z=0){
   /* arms */
   const HR=[0,0,0],HL=[0,0,0];
   for(let i=0;i<2;i++){const m=i?-1:1,q=i?3:0,sx=cx(m*3.55*wd,-.1,16.1),sy=cy(m*3.55*wd,-.1,16.1),sz=cz(m*3.55*wd,-.1,16.1),tx=cx(V[q],V[q+1],V[q+2]),ty=cy(V[q],V[q+1],V[q+2]),tz=cz(V[q],V[q+1],V[q+2]),ep=V[24];
-    ik(sx,sy,sz,tx,ty,tz,4.7,4.4,...elbow(m,(tz-sz)/9.1,ep));const c1=l.sl,mm=l.bare?0:CLOTH;LB(sx,sy,sz,K[0],K[1],K[2],2.2*bk,c1,mm,.1,3.4,.5);LB(K[0],K[1],K[2],E[0],E[1],E[2],1.8*bk,c1,mm,.16,3.6,.36);
+    ik(sx,sy,sz,tx,ty,tz,4.7,4.4,...elbow(m,(tz-sz)/9.1,ep));const c1=l.sl,mm=l.bare?0:CLOTH;LB(sx,sy,sz,K[0],K[1],K[2],2.05*bk,c1,mm,.12,3.4,.46);LB(K[0],K[1],K[2],E[0],E[1],E[2],1.68*bk,c1,mm,.16,3.6,.34);
     const ux=E[0]-K[0],uy=E[1]-K[1],uz=E[2]-K[2],ul=Math.hypot(ux,uy,uz)||1;if(tm&&!l.bare)LB(E[0]-ux/ul*1.1,E[1]-uy/ul*1.1,E[2]-uz/ul*1.1,E[0]-ux/ul*.2,E[1]-uy/ul*.2,E[2]-uz/ul*.2,2.1,typeof l.trim==='string'?l.trim:GOLD,0,0,8,.1);
-    const gb=l.bare&&l.glove?1.75:1,Hx=E[0]+ux/ul*.8*gb,Hy=E[1]+uy/ul*.8*gb,Hz=E[2]+uz/ul*.8*gb;P(Hx,Hy,Hz,1.55*gb*bk,1.7*gb*bk,2.1*gb*bk,l.gv,0,0,2.4,2.4);const h=i?HL:HR;h[0]=Hx;h[1]=Hy;h[2]=Hz}
+    const gb=l.bare&&l.glove?1.75:1,Hx=E[0]+ux/ul*.8*gb,Hy=E[1]+uy/ul*.8*gb,Hz=E[2]+uz/ul*.8*gb;P(Hx,Hy,Hz,1.45*gb*bk,1.6*gb*bk,2*gb*bk,l.gv,0,0,2.4,2.4);const h=i?HL:HR;h[0]=Hx;h[1]=Hy;h[2]=Hz}
   /* neck and head */
   const hm=l.hm,X=cx(0,.25,18.5),Y=cy(0,.25,18.5),Z=cz(0,.25,18.5);P(X,Y,Z+.5,1.9,1.9,3.6,shade(l.skin,.84),0,0,2,4);
-  const hyw=V[19]+tw,hp=V[20]+ln*.4,hr=V[21],a1=cos(hyw),a2=sin(hyw),b1=cos(hp),b2=sin(hp),c1=cos(hr),c2=sin(hr),bx=X,by=Y+.25,bz=Z+.75+3.6*hm;
-  const Hd=(lx,ly,lz,w,d,h,col,m,e,kh,kv,tp,pt=0)=>{lx*=hm;ly*=hm;lz*=hm;const x1=lx*c1+lz*c2,z1=lz*c1-lx*c2,y1=ly*b1+z1*b2,z2=z1*b1-ly*b2;P(bx+x1*a1-y1*a2,by+x1*a2+y1*a1,bz+z2,w*hm,d*hm,h*hm,col,m,e,kh,kv,tp,-hp+pt,hr,hyw)};
+  const hyw=V[19]+tw,hp=V[20]+ln*.4,hr=V[21],a1=cos(hyw),a2=sin(hyw),b1=cos(hp),b2=sin(hp),c1=cos(hr),c2=sin(hr),bx=X,by=Y+.25,bz=Z+.75+3.6*hm*l.hd[2];
+  const h0=l.hd[0],h1=l.hd[1],h2=l.hd[2],Hd=(lx,ly,lz,w,d,h,col,m,e,kh,kv,tp,pt=0)=>{lx*=hm*h0;ly*=hm*h1;lz*=hm*h2;w*=h0;d*=h1;h*=h2;const x1=lx*c1+lz*c2,z1=lz*c1-lx*c2,y1=ly*b1+z1*b2,z2=z1*b1-ly*b2;P(bx+x1*a1-y1*a2,by+x1*a2+y1*a1,bz+z2,w*hm,d*hm,h*hm,col,m,e,kh,kv,tp,-hp+pt,hr,hyw)};
   const talk=me&&spk.tl||o.sing||l.sing||(pose==='talk'&&!(spk&&spk.on)),tk=talk?[2,0,3,2,3,0,2,3][floor(t*8.5+ph*3)%8]:(t*.9+ph)%3.7<.13?1:0;
-  if(l.hat!=='eva')Hd(0,0,0,6.3,6.3,7.1,l.skin,TEX,(l.fi+tk)/1024,2.35,2.5,.09);
+  if(l.hat!=='eva')Hd(0,0,0,6.3,6.3,7.1,l.skin,TEX,(l.fi+tk)/1024,l.hk,2.5,l.jw);
   headgear(Hd,l,t,ph);
   item(it,o,l,HR,HL,P,Cx,t,ph,V,cx,cy,cz);
-  if(name!==undefined){const[u,v]=iso(ox+x,oy+y,z);HOT.push([u-6*s,v-(seated?18:24)*s,12*s,(seated?21:26)*s,name,SID,o.ag]);if(me){spk.x=ox+x;spk.y=oy+y;spk.u=u;spk.v=iso(ox+x,oy+y,z+(seated?pz+21:32)*s)[1]-(l.hat==='sauk'||l.hat==='gold'?9:l.hat&&l.hat!=='cap'?2:0);spk.z=z+(seated?21:31)*s;spk.hz=(l.kid?300:l.fem?205:112)+st.n%6*7;spk.fr=T}}
+  if(name!==undefined){const[u,v]=iso(ox+x,oy+y,z);HOT.push([u-6*s,v-(seated?18.6:24.8)*s,12*s,(seated?21.6:26.8)*s,name,SID,o.ag]);if(me){spk.x=ox+x;spk.y=oy+y;spk.u=u;spk.v=iso(ox+x,oy+y,z+(seated?pz+21:32)*s)[1]-(l.hat==='sauk'||l.hat==='gold'?9:l.hat&&l.hat!=='cap'?2:0);spk.z=z+(seated?21:31)*s;spk.hz=(l.kid?300:l.fem?205:112)+st.n%6*7;spk.fr=T}}
 }
 function headgear(H,l,t,ph){const c=l.hair,h=l.hat,hc=l.hc||RED,full=h==='kim'||h==='eva'||h==='comm'||h==='cosm';
   /* ears, nose */
   if(!full&&h!=='tym'&&h!=='bor'){const e=l.ear||1;for(const m of[-1,1])H(m*3.15,-.2,-.2,1*e,1.5*e,2.1*e,shade(l.skin,.93))}
-  if(h!=='eva')H(0,3.15,-.5,1.35,1.5,2,shade(l.skin,.98),0,0,2,2,-.2);
+  if(h!=='eva'){const n=l.ns;H(0,3.1+.18*n[2],-.55-.25*(n[1]-1),1.35*n[0],1.6*n[2],2.1*n[1],shade(l.skin,.985),0,0,2,2,-.24)}
   /* hair */
   if(!full){const top=!h||h==='band';const cap=(k=1,y=-.62,z=1.12)=>H(0,y,z,6.95*k,6.75*k,6.5,c,FUR);
     switch(l.hs){
@@ -274,6 +284,8 @@ function headgear(H,l,t,ph){const c=l.hair,h=l.hat,hc=l.hc||RED,full=h==='kim'||
      case'swept':cap();if(top)H(0,.7,3.3,5.8,5.4,2.3,c,FUR,0,2.6,2.2,0,-.16);break;
      case'highswept':H(0,-1.3,1.3,6.9,6,6.6,c,FUR);if(top)for(let i=0;i<4;i++)H((i-1.5)*1.45,-.3,3.6,1.9,5,1.8,c,FUR,0,2,2,0,-.1);break;
      case'wavy':H(0,-1,1.2,7,6.2,6.6,c,FUR);if(top)for(let i=0;i<5;i++)H((i-2)*1.3,.2+(i%2)*.5,3.3+(i%2)*.4,2.2,4.4,2,c,FUR);break;
+     case'back':H(0,-1.5,1.5,6.9,5.9,6.7,c,FUR);if(top){H(0,-.2,3.5,5.7,5.6,2,c,FUR,0,2.6,2.2,0,-.2);for(const m of[-1,1])H(m*2.7,-.9,1.6,1.7,4.6,4.4,c,FUR)}break;
+     case'aue':H(0,-1.6,1.6,7.2,6,7,c,FUR);if(top)for(let i=0;i<6;i++){const a=(i-2.5)*.46;H(sin(a)*2.9,-.5-(i%2)*.4,3.5+cos(a)*.6,2.3,4,2.2,c,FUR)}for(const m of[-1,1])H(m*3.05,-1.1,.9,1.6,3.8,4.2,c,FUR);break;
      case'tsoi':H(0,-.7,1.4,7.7,7.1,7.2,c,FUR);H(0,1.5,3.1,6.4,4,2.3,c,FUR,0,2.6,2.4,0,.16);for(let i=0;i<5;i++)H((i-2)*1.35,2.95,2.7-(i%2)*.4,1.5,.9,1.6,c,FUR,0,2,2,-.3);for(const m of[-1,1])H(m*3.2,-.3,-.4,1.6,3.6,5,c,FUR);H(0,-2.4,-2.2,6.6,3,6.4,c,FUR);break;
      case'pop':cap(1.02);for(let i=0;i<5;i++)H((i-2)*1.25+.4,1.4-abs(i-2)*.4,3.5+(i%2)*.5,2,3.6,2.4,c,FUR,0,2,2,0,-.35);for(const m of[-1,1])H(m*3,-.6,.6,1.2,3.4,3.6,c,FUR);break;
      case'bob':cap(1.03);for(const m of[-1,1])H(m*2.9,-.3,-1.2,1.9,4.4,6.4,c,FUR);H(0,-2.2,-1.4,6.8,3.2,6.4,c,FUR);if(top)H(-.4,2,2.6,5.2,2,1.8,c,FUR);break;
@@ -285,7 +297,7 @@ function headgear(H,l,t,ph){const c=l.hair,h=l.hat,hc=l.hc||RED,full=h==='kim'||
      default:cap()}
     if(l.braid)for(const m of[-1,1]){for(let i=0;i<6;i++)H(m*(2.7+.1*i),-1.4+i*.5*(i<3?1:.5),-3-i*1.75,1.7-i*.1,1.7,2.1,c,FUR);H(m*3.2,.2,-13.4,1.1,1.1,1.7,'#d8dce2',METAL)}}
   if(l.band)H(0,-.1,2.3,6.85,6.8,1,l.band,CLOTH,0,2.35,5);
-  if(l.lbeard){const b=l.lbeard,L=l.xl?8.6:l.sb?2.6:5.4;H(0,2.1,-3.1-L*.33,4.9,2.7,L+1.6,b,FUR,0,2,2.4,.38,.12)}
+  if(l.lbeard){const b=l.lbeard,L=l.xl?8.6:l.wb?4.2:l.sb?2.4:5.4;if(l.wb)for(const m of[-1,1])H(m*2.3,1.3,-3.2,2,2.8,4,b,FUR,0,2,2.4,.2);H(0,2.1,-3.1-L*.33,4.9,2.7,L+1.6,b,FUR,0,2,2.4,.38,.12)}
   const fur=l.furc||'#5a3c26';
   switch(h){
    case'k':H(0,0,2.7,7.9,7.8,1.3,'#1d1b1e',CLOTH,0,2,5);H(0,-.1,5,7,6.9,5,'#f6f2e8',FELT,0,2,3.4,-.2);H(0,-.1,7.4,3,3,2,'#f6f2e8',FELT);for(const m of[-1,1])H(m*1.7,3,4.6,.5,.6,2.6,'#1d1b1e',0,0,2,2,0,-.2);break;
