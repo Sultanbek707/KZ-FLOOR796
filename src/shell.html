@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SHANYRAQ 796: QAZAQSTAN</title>
-<meta name="claude:search" content="SHANYRAQ 796: QAZAQSTAN is a living isometric world: one huge floor seen from above at an angle, where hundreds of animated characters walk, talk in speech bubbles and play music. Thirty five open rooms show Baikonur and Kazakh cosmonauts, Kazakh cinema, the Great Steppe and the Khanate, Alash and wartime courage, literature and music, the Silk Road, and living customs such as Nauryz, eagle hunting and aitys. Every scene has a longer story, facts and two quiz questions, and an atlas puts them on a timeline. Hunt for six hidden relics, take the guided tour, switch between day, sunset and night, and listen to seven original dombra and qobyz pieces that change with the part of the floor in view. All in Kazakh.">
+<meta name="description" content="SHANYRAQ 796 — бір шаңырақ астындағы тірі әлем: 100 бөлме, 48 қазақ фильмі, 470-тен астам белгілі кейіпкер, ойындар, викторина және уақыт саяхаты.">
+<meta name="claude:search" content="SHANYRAQ 796: QAZAQSTAN is a living isometric world seen from above at an angle: one huge yurt under a shanyraq with one hundred open rooms. More than 470 recognisable people from Kazakh history, literature, legend and 48 Kazakh films walk, ride, talk in speech bubbles and play music. Every room has a story, facts and two quiz questions; every person has a portrait card. Search the catalogue of people, follow a walker, take a guided trip through time from Botai to our days, hunt for six hidden relics, find people from their portraits, play togyzqumalaq, asyq and dombra, switch between day, sunset and night, and listen to original dombra and qobyz pieces. All in Kazakh.">
 <style>
 :root{color-scheme:dark;--bar:#444;--pop:#4a4a4a;--line:#5f5f5f;--tx:#ddd;--dim:#aaa;--on:#9fdbe6}
 *{box-sizing:border-box;min-width:0}
@@ -36,6 +37,28 @@ button:hover{background:#686868;color:#fff}button:focus-visible{outline:2px soli
 #about{left:8px;width:min(400px,calc(100% - 16px));max-height:calc(100% - 50px);padding:14px 16px}
 #gfx,#snd{left:8px;width:min(320px,calc(100% - 16px));max-height:calc(100% - 50px);padding:14px 16px}
 .badge{font-size:12px;color:var(--on)}
+/* catalogue of people */
+#folk{left:8px;bottom:8px;width:min(456px,calc(100% - 16px));display:flex;flex-direction:column;padding:14px 8px 0 16px;overflow:hidden}
+#folk h2{margin-bottom:2px}
+#fq{margin:8px 8px 8px 0;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:3px;background:#3a3a3a;color:#fff;font:inherit;user-select:text}#fq:focus{outline:2px solid var(--on);outline-offset:-1px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;flex:none;margin:0 8px 10px 0}.chips button{flex:none;min-height:28px;padding:0 10px;font-size:12.5px}.chips button[aria-pressed=true]{background:#ddd;color:#333}
+#fl{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 12px 0;scrollbar-width:thin}#fl h3{margin:8px 0 6px;font-size:13px;font-weight:400;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px 8px}.grid button{display:flex;flex-direction:column;align-items:center;min-height:0;padding:0;background:none;text-align:center;font-size:11.5px;line-height:1.25}.grid canvas{width:100%;aspect-ratio:192/221;border-radius:4px;background:#e3d2ab;margin-bottom:5px;outline:2px solid transparent}.grid button:hover canvas{outline-color:#fff}.grid .met canvas{outline-color:var(--on)}.grid b{font-weight:400}.grid small{margin-top:2px;font-size:10.5px;color:var(--dim)}
+.me{display:flex;gap:14px;margin:0 30px 10px 0}.me canvas{flex:none;width:138px;height:159px;border-radius:5px}.me h2{margin:2px 0 4px!important}.me .who{margin-bottom:6px!important}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.acts:empty{display:none}.era{display:block;color:var(--on);font-size:12px;margin-bottom:2px}#card h3{margin:10px 0 2px;font-size:13px;font-weight:400;color:var(--dim)}
+.ppl figure[data-m]{cursor:pointer}.ppl figure[data-m]:hover canvas{outline:2px solid #fff}
+/* games */
+#games{left:8px;width:min(330px,calc(100% - 16px));padding:14px 8px 10px}#games h2{margin-left:8px}.gm{min-height:52px}.gm:hover{background:#585858}
+#gback{position:fixed;inset:0;z-index:9;background:rgba(40,40,40,.62)}
+#game{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(800px,calc(100% - 12px));max-height:calc(100% - 12px);overflow-y:auto;padding:14px 18px 12px;background:var(--pop);border:1px solid var(--line);border-radius:5px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+#game h2{margin:0 40px 10px 0;font-size:18px;color:#fff}#game .x{position:absolute;right:6px;top:6px;width:36px;padding:0;background:none;font-size:22px;color:#bbb}
+#gc{display:block;width:100%;border-radius:4px;touch-action:none}#gs{margin:10px 0;min-height:32px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;color:#e4e4e4}#gs b{color:#fff}
+#game details{margin-top:8px;color:#ccc}#game summary{cursor:pointer;min-height:28px}#game details p{margin:4px 0 8px}
+#qst button,#trip button{flex:none}
+#qst{position:fixed;z-index:6;left:50%;top:42px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;max-width:calc(100% - 12px);padding:8px 8px 8px 10px;background:var(--pop);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+#trip{position:fixed;z-index:6;left:12px;bottom:14px;display:flex;align-items:center;gap:8px;padding:7px 8px;max-width:calc(100% - 24px);background:var(--pop);border:1px solid var(--line);border-radius:5px;box-shadow:0 4px 18px rgba(0,0,0,.4);overflow:hidden}#trip::after{content:'';position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(var(--k,0));background:var(--on)}#trip .qi{min-width:190px}#trip b{font-size:14px;font-weight:400}#tx{width:34px;padding:0;background:none;font-size:20px}
+h3.go{display:flex;align-items:center;justify-content:space-between;gap:8px}h3.go button{min-height:26px;padding:0 10px;font-size:12px}
+#qcv{flex:none;width:60px;height:69px;border-radius:4px}.qi{display:flex;flex-direction:column;max-width:250px;line-height:1.3}.qi small{color:var(--on);font-size:12px}.qi b{color:#fff;font-size:15px}.qi span{color:#bbb;font-size:12px}.qr{display:flex;flex-direction:column;align-items:center;min-width:62px}.qr b{color:#fff;font-size:17px;font-weight:400;font-variant-numeric:tabular-nums}.qr i{font-style:normal;font-size:12px;padding:1px 8px;border-radius:9px;background:#3f6f9a;color:#fff}#qst[data-k="1"] .qr i{background:#4f8a96}#qst[data-k="2"] .qr i{background:#b9822c}#qst[data-k="3"] .qr i{background:#b8432f}#qx{width:36px;padding:0;background:none;font-size:20px}
 #card h2{margin:2px 34px 0 0;font-size:18px}
 #card .who{margin:0 0 10px;color:#bbb;font-size:13px}
 .ppl{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px;scrollbar-width:thin}.ppl figure{margin:0;flex:none;width:84px;text-align:center}.ppl canvas{display:block;width:84px;height:97px;border-radius:4px}.ppl figcaption small{display:block;margin-top:2px;font-size:10px;line-height:1.2;opacity:.7}.ppl figcaption{margin-top:4px;font-size:11px;line-height:1.25;color:#ccc}
@@ -88,7 +111,7 @@ div.row{cursor:default}
 .conf{position:fixed;width:7px;height:10px;z-index:11;pointer-events:none;animation:fall 1.4s ease-in forwards}
 @keyframes fall{to{transform:translate(var(--dx),70vh) rotate(720deg);opacity:0}}
 @media(pointer:coarse){#bar{height:42px}.pop{top:50px}#bar .zb button{width:42px}button{min-height:40px}.opts button,.row{min-height:44px}}
-@media(max-width:700px){#toast{bottom:auto;top:50px}.logo i,.cnt span:last-child{display:none}#card{top:auto;bottom:8px;max-height:56%}#mini{width:150px;height:110px}.bub{max-width:180px}}
+@media(max-width:700px){#toast{bottom:auto;top:50px}.logo i,.logo b,.cnt span:last-child{display:none}#bar button{padding:0 11px}#abt{order:3}#mus{order:3}#gfxb{order:3}.cnt{order:4}#bar .sp{order:5}#bar .zb{order:6}#tour{order:7}#card{top:auto;bottom:8px;max-height:56%}#mini{width:150px;height:110px}.bub{max-width:180px}#folk{width:calc(100% - 16px)}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.me canvas{width:104px;height:120px}#qst{gap:8px;padding:6px}#qcv{width:46px;height:53px}.qi span{display:none}#qst{left:6px;right:6px;transform:none;max-width:none}#qst .qi{flex:1;max-width:none}#qst button{padding:0 9px}#trip{top:42px;bottom:auto;left:6px;right:6px}#trip .qi{min-width:0;flex:1}#game{padding:12px 10px}}
 @media(prefers-reduced-motion:reduce){.conf{animation:none;display:none}#spot,#cap,#whoc{transition:none}}
 </style>
 </head>
@@ -98,10 +121,12 @@ div.row{cursor:default}
 <nav id="bar">
   <span class="logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="M4 4.2c4 2 8 2 12 0M4 15.8c4-2 8-2 12 0M4.2 4c2 4 2 8 0 12M15.8 4c-2 4-2 8 0 12"/></svg>SHANYRAQ 796 <i>тірі қабат</i></span>
   <button id="abt" aria-expanded="false" aria-controls="about">Жоба туралы</button>
+  <button id="flk" aria-expanded="false" aria-controls="folk">Кейіпкерлер</button>
   <button id="atl">Атлас</button>
+  <button id="gmb" aria-expanded="false" aria-controls="games">Ойындар</button>
   <button id="mus" aria-expanded="false" aria-controls="snd">Дыбыс</button>
   <button id="gfxb" aria-expanded="false" aria-controls="gfx">Баптау</button>
-  <span class="cnt"><span>Сахна <b id="cs">0</b>/80</span><span>Жәдігер <b id="cr">0</b>/6</span></span>
+  <span class="cnt"><span>Сахна <b id="cs">0</b>/100</span><span>Жәдігер <b id="cr">0</b>/6</span></span>
   <span class="sp"></span>
   <span class="zb"><button id="zo" aria-label="Алыстату">−</button><button id="zi" aria-label="Жақындату">+</button></span>
   <button id="tour" aria-pressed="false">Кезу</button>
@@ -114,13 +139,40 @@ div.row{cursor:default}
 <section id="about" class="pop" aria-label="Жоба туралы" hidden>
   <button class="x" data-close aria-label="Жабу">×</button>
   <h2>SHANYRAQ 796: QAZAQSTAN</h2>
-  <p id="abtx">Бір шаңырақ астындағы тірі әлем: алып киіз үйдің ішінде 80 бөлме бар. Ішіндегілердің бәрі — тарихтан, әдебиеттен, аңыздан және 28 қазақ фильмінен белгілі кейіпкерлер.</p>
-  <p>Бөлмені бассаңыз, оның тарихы, деректері және екі сұрағы ашылады. Бөлмелердің арасына 6 киелі жәдігер жасырылған.</p>
-  <button class="wide" id="gtour">Тарихи турды бастау</button>
+  <p id="abtx">Бір шаңырақ астындағы тірі әлем: алып киіз үйдің ішінде 100 бөлме бар. Ішіндегілердің бәрі — тарихтан, әдебиеттен, аңыздан және 48 қазақ фильмінен белгілі кейіпкерлер.</p>
+  <p>Бөлмені бассаңыз, оның тарихы, деректері және екі сұрағы ашылады. Адамды бассаңыз, портреті мен бөлмесі шығады. Бөлмелердің арасына 6 киелі жәдігер жасырылған.</p>
+  <button class="wide" id="gtour">Уақыт саяхатын бастау</button>
+  <p class="note">Ботайдан бүгінгі күнге дейін 100 бөлмені ретімен аралайсыз. Тақырып бойынша саяхаттар Атласта.</p>
   <h3>Ескерту</h3>
   <p>Көпіршіктегі диалогтар — көркем қиял. Сурет пен музыка осы сайт үшін жасалған. Пішімі floor796.com жобасынан шабыт алған, бірақ онымен байланысы жоқ.</p>
   <p class="note"><a href="classic.html" style="color:inherit">Алғашқы мұнара нұсқасы</a></p>
 </section>
+<aside id="folk" class="pop" aria-label="Кейіпкерлер" hidden>
+  <button class="x" data-close aria-label="Жабу">×</button>
+  <h2>Кейіпкерлер</h2><p class="note" id="fn"></p>
+  <input type="search" id="fq" placeholder="Аты, рөлі немесе фильмі" aria-label="Кейіпкерді не бөлмені іздеу" autocomplete="off" spellcheck="false">
+  <div id="fgs" class="chips" role="group" aria-label="Топтар"></div>
+  <div id="fl"></div>
+</aside>
+<section id="games" class="pop" aria-label="Ойындар" hidden>
+  <button class="x" data-close aria-label="Жабу">×</button>
+  <h2>Ойындар</h2>
+  <button class="row gm" data-gm="find"><span>Кейіпкерді тап<small>Портретін көріп, бөлмелердің арасынан іздеңіз</small></span><em></em></button>
+  <button class="row gm" data-gm="tq"><span>Тоғызқұмалақ<small>Компьютермен ойнаңыз</small></span><em></em></button>
+  <button class="row gm" data-gm="as"><span>Асық ату<small>Сақамен асықтарды шеңберден шығарыңыз</small></span><em></em></button>
+  <button class="row gm" data-gm="dm"><span>Домбыра<small>Екі ішекті өзіңіз шертіп көріңіз</small></span><em></em></button>
+</section>
+<div id="gback" hidden></div>
+<section id="game" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+  <button class="x" id="gx" aria-label="Жабу">×</button>
+  <h2 id="gt"></h2>
+  <canvas id="gc"></canvas>
+  <p id="gs" aria-live="polite"></p>
+  <div id="gb" class="seg"></div>
+  <details><summary>Ережесі</summary><div id="gr"></div></details>
+</section>
+<div id="trip" hidden><button data-d="-1" aria-label="Алдыңғы бөлме">←</button><div class="qi"><small id="tn"></small><b id="ty"></b></div><button id="tp">Кідірту</button><button data-d="1" aria-label="Келесі бөлме">→</button><button id="tx" aria-label="Саяхатты тоқтату">×</button></div>
+<div id="qst" hidden><canvas id="qcv" width="120" height="138"></canvas><div class="qi"><small id="qk"></small><b id="qn"></b><span id="qw"></span></div><div class="qr"><b id="qt">0:00</b><i id="qd">Суық</i></div><button id="qh">Кеңес</button><button id="qx" aria-label="Ойынды тоқтату">×</button></div>
 <section id="gfx" class="pop" aria-label="Баптау" hidden>
   <button class="x" data-close aria-label="Жабу">×</button>
   <h2>Баптау</h2>

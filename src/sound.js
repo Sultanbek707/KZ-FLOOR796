@@ -76,10 +76,37 @@ const PIECES0=[
   {i:'flute',o:24,v:.8,pan:.3,p:['____4...5...7...','9.......7.......','____5...4...3...','4...........____']},
   {i:'dombra',o:12,v:.8,pan:.2,h:1,p:['4.44.3.44.44.5.4','3.33.2.33.33.4.3','2.22.1.22.22.3.5','4.44.3.22.11.0.0']},{i:'drum',v:.55,p:['D.....k.D...k...','D.....k.D.k.k.T.']},
   {i:'strings',o:12,v:.95,p:['0...............','5...............','3...............','4...............']}],
-  fm:[[4,[0,1]],[8,[0,1,2]],[8,[0,1,2,6]],[8,[0,1,3,4,5]],[8,[0,1,2,4,5,6]],[4,[0,3,6]],[8,[0,1,2,3,4,5,6]],[4,[0,2]]]}
+  fm:[[4,[0,1]],[8,[0,1,2]],[8,[0,1,2,6]],[8,[0,1,3,4,5]],[8,[0,1,2,4,5,6]],[4,[0,3,6]],[8,[0,1,2,3,4,5,6]],[4,[0,2]]]},
+ /* a fast dombra piece in the western manner: the whole hand on both strings */
+ {n:'Төкпе',bpm:142,st:16,root:43,sc:'dor',tr:[
+  {i:'dombra',o:0,v:0.51,pan:-.1,p:['0.000.0.0.000.0.','0.000.0.3.333.3.']},
+  {i:'dombra',o:12,v:0.78,pan:.08,h:1,p:['7.7787.7.6764.4.','4.4454.4.3432.2.','2.2343.4.4643.2.','0.0020.0.0.00.0.']},
+  {i:'dombra',o:12,v:0.78,pan:.12,h:1,p:['9.9ba9.9.7987.7.','7.7987.6.6764.4.','4.4676.4.3432.2.','2.2343.2.0.00.0.']},
+  {i:'dombra',o:12,v:0.82,pan:.05,h:1,p:['b.bbdb.b.a9a7.7.','9.9ba9.7.6764.6.','7.7787.6.4643.2.','0.0232.0.0.00.0.']},
+  {i:'drum',v:0.57,p:['D.kkd.kkD.kkd.kk','D.kkd.kkDDkkd.T.']},{i:'bass',o:-12,v:0.61,p:['0...0.0.0...0...','0...0.0.3...3...','2...2.2.4...4...','0...0.0.0...4...']},
+  {i:'qobyz',o:12,v:0.7,pan:-.4,p:['7...............','4.......6.......','7.......4.......','2.......0.......']},{i:'jaw',o:0,v:0.74,pan:.5,p:['0.0.00.00.0.00.0']},{i:'flute',o:24,v:0.53,pan:.4,p:['4...7...9.......','7...6...4.......','4...3...2...4...','0...........____']}],
+  fm:[[2,[0,4]],[4,[0,1]],[4,[0,1,4,5]],[4,[0,2,4,5]],[4,[0,1,4,5,6]],[8,[0,3,4,5,6]],[4,[0,7,4]],[8,[0,2,4,5,6,8]],[4,[0,3,4,5]],[4,[0,1,5]]]},
+ /* by the hearth, under the shanyraq */
+ {n:'Ошақ басы',bpm:72,st:12,root:45,sc:'pen',tr:[
+  {i:'dombra',o:12,v:.72,pan:-.15,p:['0..2..4..2..','1..3..5..3..','0..2..4..5..','1..2..3..1..']},
+  {i:'flute',o:24,v:.9,pan:.25,p:['4.....5..4..','3........___','2..3..4.....','3........___','5.....7..5..','4........___','3..2..1.....','0........___']},
+  {i:'qobyz',o:12,v:.95,pan:-.3,p:['0...........','2.....3.....','4...........','2.....1.....']},
+  {i:'pad',o:12,v:.75,p:['0...........','1...........','2...........','0...........']},{i:'bass',o:0,v:.65,p:['0.....0.....','1.....1.....','2.....2.....','0.....0.....']},
+  {i:'bell',o:36,v:.55,pan:.45,p:['____4.......','_______2....','____5.......','_______3....']},{i:'jaw',o:0,v:.55,pan:.5,p:['0.....0..0..']}],
+  fm:[[4,[0,3]],[8,[0,1,3]],[8,[0,1,2,3,4]],[4,[0,5,3]],[8,[0,2,3,4,5]],[8,[0,1,2,3,4,6]],[4,[0,3,5]]]},
+ /* the late films */
+ {n:'Соңғы сеанс',bpm:94,st:16,root:50,sc:'min',tr:[
+  {i:'harp',o:12,v:.72,pan:-.3,p:['0.4.7.9.7.4.7.4.','5.7.9.c.9.7.9.7.','2.4.6.9.6.4.6.4.','4.6.8.b.8.6.4.3.']},{i:'bass',o:-12,v:.9,p:['0.....0.4.......','5.....5.2.......','2.....2.6.......','4.....4.3...1...']},
+  {i:'strings',o:12,v:1.15,pan:.15,p:['7.......8...9...','7...5...4.......','6.......7...8...','6...........____','9.......a...b...','9...7...5.......','4...5...6...4...','7...........____']},
+  {i:'flute',o:12,v:.85,pan:.35,p:['4...7...b.......','9...7...5.......','6...9...d.......','b...8...6.......']},{i:'dombra',o:0,v:.72,pan:.1,h:1,p:['7.7.77.7.7.77.5.','7.7.77.7.7.77.9.','6.6.66.6.6.66.4.','6.6.66.6.8.86.4.']},
+  {i:'drum',v:.5,p:['D...k.s.D.k.C.s.','D...k.s.D.kkC.sk']},{i:'strings',o:0,v:.85,p:['7...............','5...............','9...............','8...............']}],
+  fm:[[4,[0,1]],[8,[0,1,2]],[8,[0,1,3,5]],[8,[0,1,2,4,5,6]],[4,[0,6]],[8,[0,1,2,3,4,5,6]],[4,[0,2]]]}
 ];
 /* one tune for each row of rooms */
-const PIECES=[0,1,2,7,3,4,8,5,6,9].map(i=>PIECES0[i]);
+/* which tune belongs to which row of rooms (left and right wings in turn) */
+const RMUS=[0,4,2,10,7,7,1,4,5,4,5,2,3,1,6,12,9,12,3,8,10];
+const nearRow=()=>{const[x,y]=ground(cam.x,cam.y+10);let b=0,bd=1e9;for(const id of RIDS){const o=ROOM[id],q=Math.hypot(x-Math.max(o.x,Math.min(o.x+o.w,x)),y-Math.max(o.y,Math.min(o.y+o.d,y)));if(q<bd){bd=q;b=o.row}}return b};
+const PIECES=[0,1,2,7,3,4,8,5,6,9,10,11,12].map(i=>PIECES0[i]);
 for(const p of PIECES)for(const tr of p.tr){const s=tr.p.join(''),ev=tr.ev=[];tr.len=s.length;for(let i=0;i<s.length;i++){const c=s[i];if(c==='.'||c==='_')continue;let d=1;while(i+d<s.length&&s[i+d]==='.')d++;ev[i]={c,d}}}
 /* schedule one step of a piece; n = steps since it began */
 function stepPiece(M,pc,n,t){const sd=60/pc.bpm/(pc.st===12?2:4),bar=n/pc.st|0,tot=pc.fm.reduce((a,f)=>a+f[0],0);let b=bar%tot,sec=pc.fm[0];for(const f of pc.fm){if(b<f[0]){sec=f;break}b-=f[0]}const sc=SC[pc.sc],left=1;
@@ -108,7 +135,7 @@ function ambInit(){const SR=AC.sampleRate,n=SR*6|0,loop=(d,x)=>{const k=SR*.4|0;
   const B={wind:mk(x=>{let a=0,b=0;for(let i=0;i<x.length;i++){const t=i/SR,c=.02+.018*sin(t*1.1)+.01*sin(t*2.7+1);a+=(nz()-a)*c;b+=(a-b)*.25;x[i]=b*2.6*(.7+.3*sin(t*.9))}}),water:mk(x=>{let a=0,b=0;for(let i=0;i<x.length;i++){const t=i/SR,w=nz();a+=(w-a)*.25;b+=(a-b)*.02;x[i]=(a-b)*.32*(.6+.4*sin(t*2.1)*sin(t*.7+2))}}),fire:mk(x=>{let a=0,c=0;for(let i=0;i<x.length;i++){a+=(nz()-a)*.03;if(nz()>.99985)c=.9;c*=.9965;x[i]=a*.8+c*nz()*.55}}),
    crowd:mk(x=>{for(let v=0;v<16;v++){let ph=0,y1=0,y2=0,f0=100+v*11,on=0,F=600;const r=2*.0;for(let i=0;i<x.length;i++){if(i%(SR*.13|0)===(v*397)%(SR*.13|0)){on=nz()>-.25?.5+.5*abs(nz()):0;F=420+500*abs(nz());f0=(95+v*12)*(1+.12*nz())}ph+=f0/SR;ph-=ph|0;const s=(ph*2-1)*on,w=2*PI*F/SR,q=.985;const y=s*.03+2*q*cos(w)*y1-q*q*y2;y2=y1;y1=y;x[i]+=y*.16}}})};
   for(const k in B){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=B[k];s.loop=true;g.gain.value=0;s.connect(g).connect(MX.amb);s.start();AMB[k]=g}}
-const SRC={wind:['aldar','tulpan','isatai','shal','burkit','igla','kultegin','botai'],water:['takiya','atlah','zhibek','korkyt'],fire:['zhelt','tamgaly','gauhar','amangeldi','mynbala','heroines','tomiris','nauryz','botai'],crowd:['taue','semey','medeu','biler','betashar','koshpendi','dimash','ggg','khanate','aitys','otrar','nauryz']};
+const SRC={wind:['aldar','tulpan','isatai','shal','burkit','igla','kultegin','botai','kenesary','qugyn','mode','anyraqai','kelin','wildeast','kokpar'],water:['takiya','atlah','zhibek','korkyt','qozy','asan','qanter','birzhan'],fire:['zhelt','tamgaly','gauhar','amangeldi','mynbala','heroines','tomiris','nauryz','botai','botagoz','shal','mongol','abaiandr'],crowd:['taue','semey','medeu','biler','betashar','koshpendi','dimash','ggg','khanate','aitys','otrar','nauryz','amire','qazhymuqan','qoyandy','dosmuk']};
 let aT0=0;
-function soundTick(now){if(!AC||now-aT0<200)return;aT0=now;const z=Math.min(1,Math.max(0,(cam.z-.8)/1.4)),[gx,gy]=ground(cam.x,cam.y+10),row=Math.max(0,Math.min(ROWS.length-1,Math.floor((gy-10)/(RD+CW))));if(row!==lastRow&&cam.z>1.15){lastRow=row;hold=-1}want=hold>=0?hold:cam.z>1.15?row:(want<0?2:want);
+function soundTick(now){if(!AC||now-aT0<200)return;aT0=now;const z=Math.min(1,Math.max(0,(cam.z-.8)/1.4)),[gx,gy]=ground(cam.x,cam.y+10),row=Math.hypot(gx-HX,gy-HY)<165?11:RMUS[nearRow()]||0;if(row!==lastRow&&cam.z>1.15){lastRow=row;hold=-1}want=hold>=0?hold:cam.z>1.15?row:(want<0?2:want);
   const tt=AC.currentTime,set=(p,v)=>p.setTargetAtTime(v,tt,.35);set(MX.mus.gain,SND.on?SND.mus:0);set(MX.fx.gain,SND.on?SND.voice:0);set(MX.amb.gain,SND.on?SND.amb:0);for(const k in AMB){let v=k==='crowd'?.16*z:0;for(const id of SRC[k]){const o=ROOM[id];if(!o)continue;const d=Math.hypot(gx-o.x-o.w/2,gy-o.y-o.d/2);v=Math.max(v,Math.max(0,1-d/170)*z)}set(AMB[k].gain,v*(k==='crowd'?.55:k==='wind'?.9:.6))}}

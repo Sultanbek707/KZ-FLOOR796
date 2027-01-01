@@ -2,7 +2,7 @@
 const TK={},CHATS={};let talkOn=1,sylT=0;const RATE=26;
 const lineOf=(spk,name,text,want)=>Object.assign(spk,{on:true,name,text,t:0,rev:text.length/RATE,dur:1.5+text.length*.062,key:undefined,want,x:undefined,fr:-9,tl:true});
 function chatStart(a,b){const kid=a.kid&&b.kid,L=AP(kid?KIDS:SMALL),c={a,b,L,i:-1,w:.6};CHATS[a.pid]=c;SPK[a.pid]={on:false,want:0}}
-function pokeAgent(i){const a=AG[i];if(!a||SPK["~k"+i])return;if(a.pid){const q=a.pid;delete CHATS[q];delete SPK[q];for(const b of AG)if(b.pid===q)b.pid=null}if(a.mate){const b=a.mate;b.mate=null;aim(b)}a.mate=null;a.go='pass';a.m='idle';a.sp=0;a.poke=3.4;a.tm=3.6;a.fy=a.yaw;const p='~k'+i;SPK[p]=lineOf({},a.nm,(CHAR[a.nm].w?a.nm+' — '+CHAR[a.nm].w+'.':AP(POKE)),'~#a'+i);CHATS[p]={poke:1}}
+function pokeAgent(i){const a=AG[i];if(!a||SPK["~k"+i])return;if(a.pid){const q=a.pid;delete CHATS[q];delete SPK[q];for(const b of AG)if(b.pid===q)b.pid=null}if(a.mate){const b=a.mate;b.mate=null;pass(b)}a.mate=null;a.go='pass';a.m='idle';a.sp=0;a.poke=3.4;a.tm=3.6;a.fy=a.yaw;const p='~k'+i;SPK[p]=lineOf({},a.nm,HI[a.nm]||POKE[i%POKE.length],'~#a'+i);CHATS[p]={poke:1}}
 /* move every conversation forward */
 function speech(dt){
  const adv=s=>{if(!s.on)return false;s.t+=dt;s.tl=s.t<s.rev;if(s.t>s.dur){s.on=false;return false}return true};

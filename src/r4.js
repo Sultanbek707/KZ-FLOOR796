@@ -1,0 +1,96 @@
+/* ======================= rooms, part 4: the Silk Road, khans, scholars ======================= */
+/* ---- КҮЛТЕГІН ---- */
+STY.kultegin=['#d6e9f2',PLAIN,'#cfd08c',GRASS,{out:1}];
+BUILD.kultegin=(w,d)=>{backV(w,VW.steppe(51));
+ podium(38,10,40,22,2.4,'#c6bfb0',ROCK);/* the turtle carries the stele */smo(ox+58,oy+22,5,0,24,18,9,0,'#b5aea0',ROCK,0,2,2.4);smo(ox+72,oy+22,5,0,7,6,5,0,'#b5aea0',ROCK);for(const[a,b]of[[48,30],[67,30],[48,14],[67,14]])smo(ox+a,oy+b,3.4,0,5,5,4,0,'#a69f90',ROCK);
+ box(48,18,9,20,7,36,'#d9d3c4',ROCK);smo(ox+58,oy+21.5,46,0,21,8,9,0,'#cfc8b8',ROCK,0,3,2.4);onBack(49,11,18,31,pic(108,186,(c,W,H)=>{c.strokeStyle='#4a4438';c.lineWidth=2.2;const g=[[0,0,0,12],[0,0,6,5,6,5,0,8],[0,12,6,0],[0,0,6,12],[0,3,5,0,5,0,5,12],[1,0,1,12,1,6,6,2],[3,0,3,12,0,4,6,4]];for(let i=0;i<5;i++)for(let j=0;j<11;j++){const q=g[(i*3+j*5)%7],x=W-16-i*20,y=8+j*16;c.beginPath();for(let k=0;k<q.length;k+=2)k%4?c.lineTo(x+q[k],y+q[k+1]):c.moveTo(x+q[k],y+q[k+1]);c.stroke()}}),0,25.15);
+ for(const x of[14,26,94,104])bals(x,18+(x%3)*4,15);for(let i=0;i<5;i++)box(40+i*3,40+i%2*2,0,2,1.6,.8+i%3*.5,'#c9c2b2',ROCK);grass(w,d,18,'#a8b458',6,44)};
+LIVE.kultegin=(t,w,d)=>{const h=abs(sin(t*3.2));st('Йоллығ тегін',66,34,PI+.1,'stand',{it:'hammer',arm:'tap'});for(let i=0;i<3;i++){const k=(t*1.02+i*.3)%1;ball(62+i*1.6+k*3,28+k*4,17*(1-k),.5,'#d9d3c4')}
+ const s=beat([6,6]);st('Білге қаған',42,52,V0,'stand',{arm:s[0]?'open':'show'});st('Тоныкөк',26,44,VR+.3,'stand',{it:'spear'});act('Вильгельм Томсен',[[82,42,6,'stand',PI-.6,{it:'lens'}],[90,54,5,'stand',V0,{it:'scroll'}],[78,60,3,'stand',PI]],{},7);
+ const g=go(t,'kul',[[30,72,4,'x',V0],[88,74,4,'x',V0],[60,80,0]],13);rider(g.x,g.y,g.yaw,{kind:'horse',c:'#f2ead8',mane:'#d8ccb4',leg:9.4,len:17,saddle:'#a8322d'},{},g.mv?'sit':'sitwave',g.mv,'Күлтегін')};
+/* ---- АТЛАХ ---- */
+STY.atlah=['#f2e2c6',PLAIN,'#e2cb95',SAND,{out:1}];
+BUILD.atlah=(w,d)=>{backV(w,VW.town(7));
+ /* a paper mill: vat, press, sheets drying on the lines */
+ cyl(24,28,0,9,8,'#9a6a3e',WOOD);cyl(24,28,7.4,8,1,'#e9eee4');table(38,18,20,12,8,'#b98a52');for(let i=0;i<9;i++)box(40,20,8+i*.5,15,8,.4,i%2?'#fbf8ec':'#f0ead6');for(const x of[39,57])box(x,24,8,1.6,1.6,14,'#8a5a32',WOOD);box(38,23.6,21,22,2.4,2.6,'#a8743e',WOOD);
+ for(const y of[12,22]){for(const x of[66,110])box(x,y,0,1.2,1.2,25,'#a8743e',WOOD);put(ox+88.5,oy+y+.6,24.4,0,44,.4,.4,0,'#e8dcc0')}
+ cart(18,62,VR,1);crate(92,46,9);crate(102,44,8);rug(40,46,34,24,'#a8403a','#f0cf7a','#3a5a6a');grass(w,d,6,'#b8a85c',6,70)};
+LIVE.atlah=(t,w,d)=>{for(const[y,n]of[[12,4],[22,4]])for(let i=0;i<n;i++)cloth(68+i*10.4,y+.6,18.6,8.6,11,'#fbf8ec',1,.5);st('Ду Хуань',24,41,PI,'stand',{arm:'scoop'});st('Гао Сяньчжи',78,58,VL-.6,'stand',{arm:(t*.15|0)%2?'show':'hips'});
+ const s=beat([6,5,5]);st('Зияд ибн Салих',50,56,VR,'stand',{it:s[0]?'letter':0,arm:s[0]?0:'show'});beast(100,70,1,{kind:'camel',c:'#c79c64',mane:'#94703f',leg:11,len:16,s:.92,saddle:'#a8322d'});act('Чжан Цянь',[[60,34,5,'stand',PI,{it:0,arm:'pat'}],[84,38,5,'stand',PI,{arm:'eyes'}],[70,44,0]],{},8)};
+/* ---- ҚАШҚАРИ ---- */
+STY.qashqari=['#f3e6cd',PANEL,'#d9c9a4',TILE,{lamp:'#ffdc9c'}];
+BUILD.qashqari=(w,d)=>{for(const x of[6,66])onBack(x,3,22,29,pic(120,156,(c,W,H)=>{c.beginPath();c.moveTo(0,H);c.lineTo(0,H*.36);c.quadraticCurveTo(W*.1,H*.1,W/2,0);c.quadraticCurveTo(W*.9,H*.1,W,H*.36);c.lineTo(W,H);c.fillStyle='#3f93a4';c.fill();inkp(c,.5,2);for(let i=0;i<6;i++)for(let j=0;j<7;j++){c.fillStyle=(i+j)%2?'#f6ecd2':'#2f6f86';c.save();c.translate(W*(i+.5)/6,H*(.3+j*.1));c.rotate(.785);c.fillRect(-5,-5,10,10);c.restore()}}));
+ /* his round map of the Turkic lands */
+ onBack(31,6,28,28,pic(168,168,(c,W,H)=>{c.beginPath();c.arc(W/2,H/2,W*.48,0,7);c.fillStyle='#4f9ab4';c.fill();inkp(c,.6,3);c.beginPath();c.arc(W/2,H/2,W*.41,0,7);c.fillStyle='#f4e8c4';c.fill();c.strokeStyle='#4f9ab4';c.lineWidth=5;c.beginPath();c.moveTo(W*.2,H*.3);c.bezierCurveTo(W*.4,H*.5,W*.6,H*.3,W*.8,H*.6);c.moveTo(W*.5,H*.42);c.lineTo(W*.44,H*.86);c.stroke();c.strokeStyle='#c8503a';c.lineWidth=6;c.beginPath();c.moveTo(W*.26,H*.66);c.quadraticCurveTo(W*.5,H*.56,W*.7,H*.74);c.stroke();c.fillStyle='#d9a531';for(let i=0;i<15;i++){const a=i*2.4,r=W*(.08+.022*i);c.beginPath();c.arc(W/2+cos(a)*r,H/2+sin(a)*r,4.4,0,7);c.fill()}}),0,3.3);
+ shelf(90,4,16,30,4);rug(14,32,76,46,'#2f6a78','#f0cf7a','#8a2f2a');for(const[x,y]of[[24,40],[62,40]]){box(x,y+10,0,16,8,5,'#a8743e',WOOD);box(x+3,y+11,5,10,6,.5,'#fbf4de');korp(x+1,y-1,14,10,x<50?'#c8503a':'#3f8a96')}for(let i=0;i<5;i++)box(44+(i%2),36,i*1.4,8,6,1.3,books[i]);for(const x of[20,88]){cyl(x,30,0,1.9,1,'#c9973a',METAL);cyl(x,30,1,.5,13,'#c9973a',METAL);candle(x,30,14)}};
+LIVE.qashqari=(t,w,d)=>{st('Махмұд Қашқари',32,45,0,'floor',{arm:'write'});st('Жүсіп Баласағұн',70,45,0,'floor',{arm:(t*.12|0)%3?'write':'chin'});act('Тамғаш Боғра хан',[[52,70,6,'stand',PI-.5,{arm:'show'}],[84,66,6,'stand',V0,{arm:'back'}]],{},7);
+ act('Ахмет Йүгінеки',[[44,28,7,'stand',PI,{arm:'show'}],[12,40,4,'stand',V0,{it:'book'}]],{},6)};
+/* ---- ӘЛ-ФАРАБИ ---- */
+STY.farabi=['#efe6d2',PANEL,'#dfd2b4',MARBLE,{lamp:'#ffe2a8'}];
+BUILD.farabi=(w,d)=>{wnd(8,10,18,20,VW.town(12));shelf(32,4,30,31,4);
+ /* celestial globe, sextant, organ of his own making */
+ podium(84,8,22,18,2.4,'#b98a52');for(const[a,b]of[[88,12],[102,12],[88,22],[102,22]])box(a,b,2.4,1.2,1.2,9,'#8a5a32',WOOD);smo(ox+95.6,oy+17,13,0,18,18,2,0,'#c99a3a',METAL);boardB(68,12,14,18,(c,W,H)=>{c.strokeStyle='#f4f6f0';c.lineWidth=2;c.beginPath();c.arc(W/2,H*.4,22,0,7);c.moveTo(W/2-22,H*.4);c.lineTo(W/2+22,H*.4);c.moveTo(W/2,H*.4-22);c.lineTo(W/2+18,H*.4+13);c.lineTo(W/2-18,H*.4+13);c.closePath();c.stroke();F(c,600,12);c.fillStyle='#f4f6f0';c.fillText('2 : 3 : 4',W/2,H*.86)});
+ rug(20,34,70,44,'#8f2f2a','#f0cf7a','#2b5a66');box(42,54,0,20,9,5.4,'#a8743e',WOOD);box(46,56,5.4,9,6,.5,'#fbf4de');korp(44,42,16,11,'#2f8a94');korp(22,56,13,12,'#c8503a');smo(ox+102,oy+52,8,0,7,7,16,0,'#f4f1ea',MARBLE,0,2,8);smo(ox+102,oy+52,20,0,8,6,7,0,'#f4f1ea',MARBLE,0,2.4,2.6);ball(102,52,26.4,3.2,'#f4f1ea',MARBLE);smo(ox+102,oy+54,24,0,4,2.6,4,0,'#e6e2d8',MARBLE);onBack(96.6,3,10.8,3.4,pic(86,26,(c,W,H)=>{c.fillStyle='#c9973a';c.fillRect(0,0,W,H);F(c,800,14);c.fillStyle='#fff';c.fillText('АРИСТОТЕЛЬ',W/2,H/2+1)}),0,55.7);flamp(12,40,'#f6dfa8')};
+LIVE.farabi=(t,w,d)=>{const g=sgrp(95.6,17,17.6,t*.3);ball(95.6,17,19,7.2,'#4f8ab4',MARBLE);for(let i=0;i<9;i++){const a=i*.7,b=sin(i*2.1);g(cos(a)*7*cos(b),sin(a)*7*cos(b),1.4+7*sin(b),1.2,1.2,1.2,'#ffe27a',0,.5)}
+ st('Әл-Фараби',52,47,0,'floor',{arm:(t*.1|0)%2?'write':'show'});st('Әбу Наср шәкірті Яхия',28,62,VR-.2,'floor',{it:'book'});act('Сайф ад-Даула',[[86,72,6,'stand',PI-.4,{arm:'fold'}],[72,64,5,'stand',PI-.5,{arm:'show'}],[92,44,3,'stand',V0]],{},7);act('Ибн Сина',[[26,30,7,'stand',PI,{it:'book'}],[14,54,5,'stand',V0,{arm:'heart'}]],{},6)};
+/* ---- АЙША БИБІ ---- */
+STY.aisha=['#f6dcc0',PLAIN,'#d8cd8e',GRASS,{out:1}];
+BUILD.aisha=(w,d)=>{backV(w,VW.dusk(15));
+ /* the lace of terracotta */
+ const X=34,Y=24;box(X-15,Y-14,0,30,28,20,'#d98f62',BRICK);onBack(X-15,0,30,20,pic(180,120,(c,W,H)=>{c.fillStyle='#d98f62';c.fillRect(0,0,W,H);for(let i=0;i<12;i++)for(let j=0;j<8;j++){const x=W*(i+.5)/12,y=H*(j+.5)/8;c.save();c.translate(x,y);c.rotate((i+j)%2?.785:0);c.fillStyle=(i+j)%2?'#b86a42':'#efb98e';c.fillRect(-4.6,-4.6,9.2,9.2);c.fillStyle='#8a4a2a';c.fillRect(-1.6,-1.6,3.2,3.2);c.restore()}c.fillStyle='#7a4028';c.beginPath();c.moveTo(W*.38,H);c.lineTo(W*.38,H*.36);c.quadraticCurveTo(W/2,H*.1,W*.62,H*.36);c.lineTo(W*.62,H);c.fill()}),0,Y+14.15);for(const m of[-1,1])cyl(X+m*15,Y+14,0,3.2,22,'#c97c50',BRICK,0,-.1);smo(ox+X,oy+Y,19,0,24,24,36,0,'#c97c50',BRICK,0,2,2.4,-.82);ball(X,Y,37.6,1.4,GOLD,METAL);
+ water(70,10,34,20,'#8fc0c8');for(const[x,y]of[[72,8],[100,32],[68,30]])reeds(x,y,8,14);grass(w,d,14,'#b6b45c',6,42);for(let i=0;i<12;i++)tulip(50+i*4.6,40+3*sin(i*2.3),i%2?'#e0506a':'#f6c23a',5)};
+LIVE.aisha=(t,w,d)=>{const s=beat([7,6]);st('Айша бибі',44,56,VR-.1,'stand',{arm:s[0]?'heart':'eyes'});act('Бабаджа қатын',[[28,62,7,'stand',VR,{arm:'bata'}],[34,72,5,'stand',V0,{it:'tray'}]],{},6);
+ const g=go(t,'ais',[[96,84,4,'x',1.1],[78,62,8,'x',1],[98,54,0]],11);rider(g.x,g.y,g.yaw,{kind:'horse',c:'#f4ecdc',mane:'#d8cbb0',leg:9.6,len:17,saddle:'#2f6a8a'},{it:g.mv?0:'flower'},'sit',g.mv,'Қарахан');for(let i=0;i<3;i++){const a=t*.4+i*2;const X=86+cos(a)*7,Y=20+sin(a)*5;smo(ox+X,oy+Y,1.6,a,3.4,6,2.6,0,'#ffffff');LBq(X+sin(-a)*3,Y+cos(a)*3,2,6)}};
+const LBq=(x,y,z,h)=>{smo(ox+x,oy+y,z+h*.4,0,.9,.9,h,0,'#ffffff');smo(ox+x,oy+y+.6,z+h*.9,0,1.3,2.2,1.3,0,'#f4c04a')};
+/* ---- ТҮРКІСТАН ---- */
+STY.yasawi=['#dcebf2',PLAIN,'#e6d9ba',TILE,{out:1}];
+BUILD.yasawi=(w,d)=>{backV(w,(c,W,H)=>{PNT.sky(c,W,H,'#9fd2ec','#fbf0d6');PNT.cloud(c,W*.14,H*.2,16);PNT.hill(c,W,H,.8,.1,6,'#dcc99a',3)});
+ /* the great arch and the turquoise dome */
+ const X=74;box(X-34,8,0,68,20,24,'#dcbb84',BRICK);for(const m of[-1,1]){cyl(X+m*35,28,0,5,32,'#d2ae74',BRICK);smo(ox+X+m*35,oy+28,34,0,9.6,9.6,8,0,'#3f9ab0',TILE)}box(X-20,26,0,40,5,36,'#e2c48e',BRICK);onBack(X-15,0,30,33,pic(168,186,(c,W,H)=>{c.beginPath();c.moveTo(0,H);c.lineTo(0,H*.42);c.quadraticCurveTo(W*.08,H*.1,W/2,0);c.quadraticCurveTo(W*.92,H*.1,W,H*.42);c.lineTo(W,H);c.fillStyle='#8a5f3c';c.fill();c.lineWidth=8;c.strokeStyle='#3f93ac';c.stroke();c.fillStyle='#6a4428';c.fillRect(W*.34,H*.56,W*.32,H*.44);c.fillStyle='#3f93ac';for(let i=0;i<7;i++)c.fillRect(W*(.16+i*.1),H*.42,W*.06,H*.05)}),0,31.2);
+ cyl(X,16,24,13,9,'#3f93ac',TILE);smo(ox+X,oy+16,34,0,27,27,30,0,'#4aaec4',TILE,0,2,2.2);for(let i=0;i<12;i++){const a=i/12*2*PI;tube([ox+X+cos(a)*13.2,oy+16+sin(a)*13.2,34],[ox+X+cos(a)*9,oy+16+sin(a)*9,45],1.1,'#2f86a0')}cyl(X,16,48.6,.8,5,GOLD,METAL);
+ /* scaffolding of the tile masters and the great cauldron */
+ for(const x of[14,30])for(const y of[22,34])box(x,y,0,1.4,1.4,26,'#b98a52',WOOD);box(13,21,13,20,16,1.4,'#c99a5e',WOOD);for(let i=0;i<4;i++)box(16+i*3,23+i%2*3,14.4,2.6,2.6,2,'#3f9ab0',TILE);box(8,54,0,16,12,1,'#c9b48a');for(let i=0;i<12;i++)box(9+(i%4)*3.6,55+(i/4|0)*3.6,1,3,3,1+i%3,['#3f9ab0','#f6ecd2','#2f6f9a'][i%3],TILE)};
+LIVE.yasawi=(t,w,d)=>{st('Шамс Абд-аль-Ваххаб',23,30,PI,'stand',{arm:'paint'},14.4);act('Қожа Хұсейн Ширази',[[30,62,5,'stand',PI+.4,{it:'scroll'}],[48,52,6,'stand',VR,{it:'scroll'}]],{},7);const s=beat([6,7]);st('Әмір Темір',62,56,VL-.9,'stand',{arm:s[0]?'show':'hips'});
+ act('Қожа Ахмет Ясауи',[[92,50,7,'stand',0,{arm:'bata'}],[100,66,5,'stand',V0,{arm:'heart'}]],{},5);act('Арыстан баб',[[112,56,7,'stand',VL-.8,{it:'staff'}],[116,70,5,'stand',V0,{it:'staff'}]],{},5);birds(74,20,66,5,22,'#ffffff')};
+/* ---- ЖОШЫ ХАН ---- */
+STY.zhoshy=['#f2e6cc',LATT,'#d2ab76',WOOD,{lamp:'#ffd79a'}];
+BUILD.zhoshy=(w,d)=>{for(let i=0;i<3;i++)tusk(4+i*40,8,26,24,['#2f6f7a','#a8322d','#2f6f7a'][i],'#f4ecd8','#4a2a2a');podium(34,6,46,20,5,'#8f3a2c',FELT);rug(36,8,42,16,'#a8322d','#f0cf7a','#2b5a66');box(50,8,5,16,10,7,'#c99a3a',METAL);box(50,7,5,16,2.4,24,'#b8802f',METAL);smo(ox+58,oy+13,12.6,0,14,9,2.4,0,'#3a4a7a',CLOTH,0,6,4);for(const x of[38,76]){cyl(x,16,5,1,18,'#8a5a32',WOOD);smo(ox+x,oy+16,24,0,5,5,9,0,'#4a3226',FUR,0,2,2.4,-.2)}
+ rug(24,44,66,42,'#9a2f2a','#f0cf7a','#2b4f66');sandyk(94,8,17);sandyk(4,40,15,'#2f6f7a');cyl(100,58,0,4,1,'#6a6058',METAL);smo(ox+100,oy+58,3,0,9,9,4,0,'#4a4c54',METAL)};
+LIVE.zhoshy=(t,w,d)=>{fire(100,58,3,.6);const s=beat([8,5]);st('Жошы хан',58,16,0,'sit',{arm:s[0]?'cry':'chin'},6.4);st('Кетбұға жырау',52,58,PI-.5,'floorplay',{it:'dombra'});st('Бату хан',30,52,VR-.3,'stand',{arm:s[0]?'heart':'fold'});st('Берке хан',82,54,VL-.7,'stand',{arm:s[0]?'heart':'hips'});
+ /* what the kui tells: a lame kulan runs over the strings */
+ const k=(t*.13)%1,x=20+k*74,z=30+3*sin(k*12);for(let i=0;i<4;i++)smo(ox+x-9-i*5,oy+66,z-1+sin(t*3+i)*1.4,0,4.6-i*.7,1,2.6-i*.4,0,'#ffffff',0,.995);beast(x,66,VR,{kind:'horse',c:'#d8a45c',mane:'#6a4a2c',leg:6.4,len:11,s:.5},1,z-9);notes(54,60,20,4,['#c8503a','#3f8a96','#d9a531'])};
+/* ---- БЕЙБАРЫС ---- */
+STY.beibars=['#f8ead0',PLAIN,'#ecd6a6',SAND,{out:1}];
+BUILD.beibars=(w,d)=>{backV(w,(c,W,H)=>{VW.town(23)(c,W,H);for(const[x,s]of[[.3,.36],[.44,.24]]){c.beginPath();c.moveTo(W*(x-s*.5),H*.62);c.lineTo(W*x,H*(.62-s*1.3));c.lineTo(W*(x+s*.5),H*.62);c.closePath();c.globalCompositeOperation='destination-over';c.globalCompositeOperation='source-over'}});
+ podium(36,8,44,24,4,'#e2c48e',MARBLE);for(const x of[38,76])for(const y of[10,28]){cyl(x+1,y,4,1.5,24,'#fbf4e2',MARBLE);cyl(x+1,y,27,2.3,1.6,GOLD)}box(36,8,28.4,44,23,2,'#3f93ac',TILE);smo(ox+58,oy+19,31,0,32,22,16,0,'#e0b84a',METAL,0,2,2.2);ball(58,19,40,1.6,GOLD,METAL);box(50,10,4,16,10,6,'#a8322d',CLOTH);box(50,9,4,16,2.4,16,'#8a2428',CLOTH);
+ for(const[x,y]of[[12,16],[104,14],[108,64]]){for(let k=0;k<6;k++)cyl(x+k*.3,y,k*4,1.5-k*.1,4.2,k%2?'#a8763f':'#96693a',WOOD);for(let i=0;i<8;i++){const a=i/8*2*PI;smo(ox+x+1.6+cos(a)*6,oy+y+sin(a)*6,25-(i%2),a-PI/2,3,13,1.2,-.3,i%2?'#5f9a4a':'#4f8a3e',LEAF,0,2,2)}}
+ water(84,50,24,16,'#7fc4d8');jug(30,66,0,1);jug(24,72,0,.8,'#c98a5a')};
+LIVE.beibars=(t,w,d)=>{const s=beat([6,6]);st('Сұлтан Бейбарыс',58,38,V0+.5,'stand',{it:s[0]?0:'letter',arm:s[0]?'heart':0});act('Қалауын',[[28,46,7,'stand',VR,{it:'spear'}],[36,62,5,'stand',V0,{it:'spear'}]],{},8);st('Құтыз',80,44,VL-.7,'stand',{arm:s[0]?'show':'fold'});
+ const g=go(t,'bei',[[14,84,4],[96,84,5],[60,78,0]],7);beast(g.x,g.y,g.yaw,{kind:'camel',c:'#dcb478',mane:'#b08a54',leg:11.6,len:15,s:.92,saddle:'#2f6a8a'});for(let i=0;i<5;i++){const k=(t*.8+i/5)%1;smo(ox+96+(i-2)*k*3,oy+58,2+13*k*(1-k)*3,0,1,1,1.6,0,'#dff2f8',0,.995)}};
+/* ---- ОТЫРАР ---- */
+STY.otrar=['#f0dcb8',PLAIN,'#dcc08a',SAND,{out:1}];
+BUILD.otrar=(w,d)=>{backV(w,VW.dunes(31));
+ /* mud-brick wall with two towers, library behind the gate */
+ const c='#d8b27a';for(const x of[6,78]){cyl(x+10,22,0,11,30,c,BRICK,0,-.08);for(let i=0;i<9;i++){const a=i/9*2*PI;box(x+10+cos(a)*9.4-1.6,22+sin(a)*9.4-1.6,30,3.2,3.2,4,c,BRICK)}}box(24,16,0,56,11,22,c,BRICK);for(let i=0;i<9;i++)box(24.6+i*6.3,16,22,3.6,11,3.6,c,BRICK);box(44,26.4,0,16,1.4,16,'#7a4f30',WOOD);for(const z of[4,11])box(44,27.6,z,16,.6,1.2,'#4a4a52',METAL);
+ for(let i=0;i<8;i++)rockp(108+(i%4)*5,22+(i>>2)*6,.62,'#c9a06a');/* siege engine */box(104,58,0,22,14,2,'#9a6a3a',WOOD);for(const y of[58,70])put(ox+114,oy+y+1,10,0,1.6,1.6,19,.0,'#9a6a3a',WOOD);for(const[x,y]of[[104,56],[124,56],[104,73],[124,73]])disc(x+1,y,3.4,3.4,1.4,0,'#8a5a32',WOOD);grass(w,d,8,'#b8a85c',6,64)};
+LIVE.otrar=(t,w,d)=>{const s=beat([6,6]);st('Қайыр хан',52,21,V0+.3,'stand',{it:'sword',arm:s[0]?'up':0},22);/* the long arm of the siege engine */const k=(t%7)/7,a=k<.72?mix(-.9,1.1,ez(k/.72)):k<.78?mix(1.1,-.9,(k-.72)/.06):-.9;put(ox+114,oy+65,19+0,VR,2,2,34,a,'#a8743e',WOOD);ball(114-sin(a)*-15*-1,65,19-cos(a)*15*-1,3,'#8a8278',ROCK);
+ st('Шағатай',96,66,VL-.5,'stand',{arm:s[0]?'show':'ropes'});st('Үгедей',84,78,2.3,'stand',{arm:'fold'});for(let i=0;i<4;i++){const u=(t*.11+i*.25)%1;box(52+sin(i)*2,28+u*22,.2+abs(sin(u*26))*.5,5,4,3,books[i],WOOD)}const g=go(t,'otc',[[24,80,6],[64,72,4],[40,84,0]],7);beast(g.x,g.y,g.yaw,{kind:'camel',c:'#caa068',mane:'#94703f',leg:10.6,len:15,s:.84,saddle:'#a8322d'})};
+/* ---- ИСАТАЙ МЕН МАХАМБЕТ ---- */
+STY.isatai=['#dfe7ea',PLAIN,'#d3cf8c',GRASS,{out:1}];
+BUILD.isatai=(w,d)=>{backV(w,VW.steppe(61));/* the khan's wooden house with a porch */const X=86;box(X-22,8,0,46,22,20,'#d9b27c',WOOD);for(let i=0;i<5;i++)box(X-22,29.4,2+i*4,46,1,.8,'#b98a52',WOOD);smo(ox+X+1,oy+19,24,0,52,30,16,0,'#8a4a3a',TILE,0,12,3,-.5);for(const x of[X-16,X+10]){box(x,30,7,9,.8,10,'#ffffff');onBack(x+1,8,7,8,pic(36,40,VW.night(2)),0,30.9)}box(X-4,30,0,10,1,15,'#7a4a2c',WOOD);podium(X-10,30,22,10,3,'#c79258');for(const x of[X-9,X+10])box(x,38,3,1.4,1.4,15,'#ffffff');
+ fence(6,14,50,14,5);grass(w,d,26,'#a8ae54',6,42);hay(16,22,.8)};
+LIVE.isatai=(t,w,d)=>{const s=beat([6,5]);st('Жәңгір хан',87,36,V0+.3,'stand',{it:0,arm:s[0]?'chin':'fold'},3);const A=go(t,'isa',[[26,44,6,'x',VR-.3],[52,54,5,'x',VR-.1],[20,70,0]],14),B=go(t,'mah',[[44,70,6,'x',VR-.5],[66,72,5,'x',PI+.9],[34,84,0]],14);
+ rider(A.x,A.y,A.yaw,{kind:'horse',c:'#3a2a24',leg:9.6,len:17,saddle:'#a8322d'},{it:'flag',ic:'#3f8a5a'},'sit',A.mv,'Исатай батыр');rider(B.x,B.y,B.yaw,{kind:'horse',c:'#a8643c',leg:9.4,len:17,saddle:'#2f6a8a'},{it:'sword',arm:B.mv?0:'up'},'sit',B.mv,'Махамбет');act('Сырым Датұлы',[[92,62,6,'stand',VL-.5,{it:0,arm:'hips'}],[100,78,5,'stand',V0,{it:'spear'}]],{},8)};
+/* ---- АСАН ҚАЙҒЫ ---- */
+STY.asan=['#cfe6f2',PLAIN,'#bfdc88',GRASS,{out:1}];
+BUILD.asan=(w,d)=>{backV(w,VW.lake(8));water(56,10,48,24,'#74bcd6');for(const[x,y]of[[58,8],[100,36],[70,36]])reeds(x,y,8,14);tree(14,16,1);tree(30,12,.8,'#e0503a');for(let i=0;i<22;i++)tulip(8+rnd()*94,42+rnd()*50,pick(['#e0403a','#f6c23a','#f48ab0','#ffffff']),5);grass(w,d,26,'#8fc05c',6,40)};
+LIVE.asan=(t,w,d)=>{/* the fleet camel paces through the promised meadow */const g=go(t,'asa',[[22,50,5,'x',V0],[78,54,6,'x',V0],[88,82,2,'x',V0],[28,80,0]],12);rider(g.x,g.y,g.yaw,{kind:'camel',c:'#e8cfa0',mane:'#c8a870',leg:13,len:17,saddle:'#a8322d'},{it:g.mv?0:'kobyz'},g.mv?'sit':'sit',0,'Асан қайғы');act('Абат батыр',[[46,62,6,'stand',V0,{it:'spear'}],[64,42,5,'stand',PI+.3,{arm:'eyes',it:0}],[56,76,4,'stand',V0,{it:'spear'}]],{},9);
+ for(let i=0;i<4;i++){const a=t*.3+i*1.6,X=80+cos(a)*13,Y=22+sin(a)*7;smo(ox+X,oy+Y,1.7,a,3.6,6.4,2.8,0,'#ffffff');LBq(X-sin(a)*3,Y+cos(a)*3,2,6)}beast(44,26,-.8,{kind:'sheep',c:'#fbf6ea'});beast(32,32,1.4,{kind:'sheep',c:'#f0e6d2',s:.8})};
+/* ---- ШОҚАН · ҚАСТЕЕВ ---- */
+STY.shokan=['#eef0ea',PANEL,'#d9b27c',WOOD,{end:1}];
+BUILD.shokan=(w,d)=>{wnd(6,10,20,19,VW.peaks(33),'#e8dcc0');frame(32,12,16,13,VW.peaks(41));frame(52,10,12,16,(c,W,H)=>{c.fillStyle='#e9d2a4';c.fillRect(0,0,W,H);PNT.yurt(c,W*.5,H*.86,W*.34)});frame(68,12,18,13,VW.lake(4));shelf(92,4,20,30,4);
+ desk(8,20,26,11,9.4,'#b0743f');onFloor(10,21.5,18,8,pic(96,42,(c,W,H)=>{c.fillStyle='#f4e8c8';c.fillRect(0,0,W,H);c.strokeStyle='#4a8ab0';c.lineWidth=2.4;c.beginPath();c.moveTo(0,H*.4);c.bezierCurveTo(W*.3,0,W*.5,H,W,H*.5);c.stroke();c.strokeStyle='#a8643c';c.lineWidth=1.6;for(let i=0;i<5;i++){c.beginPath();c.moveTo(W*(.3+i*.12),H*.9);c.lineTo(W*(.34+i*.12),H*.6);c.lineTo(W*(.38+i*.12),H*.9);c.stroke()}}),0,9.55);tlamp(31,23,9.4);
+ /* easels */
+ for(const[x,y,f]of[[54,38,VW.aul(44)],[86,48,VW.fall(3)]]){for(const m of[-1,1])put(ox+x+m*5,oy+y,10,0,1,1,21,.06*m,'#b98a52',WOOD);put(ox+x,oy+y-5,10,0,1,1,21,-.3,'#b98a52',WOOD);box(x-9,y+.4,9,18,.9,14,'#ffffff');onBack(x-8.2,9.8,16.4,12.4,pic(96,72,f),0,y+1.5);box(x-9,y+.4,8,18,2,1,'#b98a52',WOOD)}
+ table(14,64,26,13,8.4,'#c79258');for(let i=0;i<5;i++)jug(18+i*4.6,70,8.4,.34+.1*(i%3),['#c8503a','#3f8a96','#e0b048','#7fae4a','#8a5a9a'][i]);stool(74,58)};
+LIVE.shokan=(t,w,d)=>{st('Шоқан Уәлиханов',18,18,0,'sit',{arm:(t*.1|0)%3?'write':'show'});st('Пётр Семёнов-Тян-Шанский',42,26,VL,'stand',{arm:'show'});st('Фёдор Достоевский',30,44,2.6,'stand',{arm:'chin'});st('Әбілхан Қастеев',60,54,PI+.3,'stand',{it:'brush',arm:'paint'});st('Гүлфайрус Исмаилова',92,62,PI+.3,'stand',{it:'brush',arm:'paint'});act('Молдахмет Кенбаев',[[30,86,6,'stand',PI,{arm:'rub'}],[56,80,5,'stand',PI+.2,{arm:'chin'}],[76,76,4,'stand',V0,{it:'brush'}]],{},8)};
