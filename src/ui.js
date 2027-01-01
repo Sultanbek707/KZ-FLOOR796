@@ -10,7 +10,7 @@ function openScene(id,tab=0){
   const s=SB[id],x=X[id]||{m:[],k:[]},isNew=!ST.seen[id];if(isNew){ST.seen[id]=1;save();counters()}curS=id;
   const quiz=(z,k,key)=>`<div class="quiz" data-k="${k}"><p><b>${k+1}.</b> ${esc(z[0])}</p><div class="opts">${z[1].map((o,i)=>`<button data-i="${i}" class="${ST[key][id]&&i===z[2]?'ok':''}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite">${ST[key][id]?'Бұл сұраққа дұрыс жауап бергенсің ★':''}</div></div>`;
   const ql=z2(x.z);const i=ORDER.indexOf(id),ppl=castOf(id);
-  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">${esc(s.era)}</span><h2>${esc(s.t)}</h2><p class="who">${esc(s.who)}</p>${ppl.length?`<div class="ppl">${ppl.map(([n],i)=>`<figure><canvas width="192" height="221" data-c="${i}"></canvas><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>`:''}
+  card.innerHTML=`<button class="x" id="cxx" aria-label="Жабу">×</button><span class="badge">${esc(s.era)}</span><h2>${esc(s.t)}</h2><p class="who">${esc(s.who)}</p>${ppl.length?`<div class="ppl">${ppl.map(([n],i)=>`<figure><canvas width="192" height="221" data-c="${i}"></canvas><figcaption>${esc(n)}${CHAR[n]&&CHAR[n].w?`<small>${esc(CHAR[n].w)}</small>`:''}</figcaption></figure>`).join('')}</div>`:''}
    <div class="tabs" role="tablist">${['Оқиға','Деректер','Сұрақтар'].map((n,k)=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${n}</button>`).join('')}</div>
    <div class="pg" data-p="0"><p class="st">${esc(s.st)}</p>${x.m.map(p=>`<p class="st">${esc(p)}</p>`).join('')}<blockquote>${esc(s.q[0])}<small>— ${esc(s.q[1])}</small></blockquote>${kkVoice()?'<button class="say" id="rd">Дауыстап оқу</button>':''}</div>
    <div class="pg" data-p="1"><h3>Білесің бе?</h3><ul>${x.k.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${D[id]?`<h3>Бөлмедегі әңгіме</h3><div class="dlg">${D[id].map(l=>`<p><b>${esc(l[0])}</b>${esc(l[1])}</p>`).join('')}</div><p class="note">Диалогтар — көркем қиял.</p>`:''}</div>
@@ -57,7 +57,7 @@ function atDraw(){
 /* graphics panel */
 const gfxP=$('#gfx');
 function gfxSync(){gfxP.querySelectorAll('[data-g]').forEach(i=>i.checked=!!GFX[i.dataset.g]);$('#mm').hidden=!GFX.map;$('#cine').hidden=!GFX.st;$('#stk').checked=!!talkOn;gfxP.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.st===GFX.st));gfxP.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q==='a'?!!GFX.auto:!GFX.auto&&+b.dataset.q===GFX.q))}
-const gfxSave=()=>{try{localStorage.setItem('sh796-iso-gfx',JSON.stringify(GFX))}catch(e){}};
+const gfxSave=()=>{try{localStorage.setItem('sh796-gfx3',JSON.stringify(GFX))}catch(e){}};
 $('#gfxb').onclick=()=>{pop('gfxb');gfxSync()};$('#abt').onclick=()=>pop('abt');$('#gtour').onclick=()=>{ac();pop();startTour(1)};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>pop());
 gfxP.onchange=e=>{const k=e.target.dataset.g;if(k){GFX[k]=e.target.checked?1:0;gfxSave();gfxSync()}};
 gfxP.onclick=e=>{const q=e.target.closest('[data-st]');if(q){GFX.st=+q.dataset.st;thumb=-1;gfxSave();gfxSync();return}const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'){GFX.auto=1;GFX.q=2;seenN=slowN=slowS=0}else{GFX.auto=0;GFX.q=+b.dataset.q}resize();gfxSync();gfxSave()};
@@ -75,8 +75,8 @@ function spotDraw(now){
  let q=spot;if(!q&&hover&&!pts.size&&now-hovT>380){let b=null,bd=1e9;for(const h of HOT)if(h[4]===hover.name&&h[5]===hover.id&&h[6]===hover.ag){const d=Math.hypot(h[0]-hover.b[0],h[1]-hover.b[1]);if(d<bd){bd=d;b=h}}if(b&&bd<30){hover.b=b;q={n:hover.name,p:()=>[[b[0]-1.5,b[1]-3],[b[0]+b[2]+1.5,b[1]-3],[b[0]+b[2]+1.5,b[1]+b[3]+1],[b[0]-1.5,b[1]+b[3]+1]]}}}
  const wn=q&&!spot&&CHAR[q.n]?q.n:'';if(whoN!==wn){whoN=wn;if(wn){let o={};for(const k in CAST)if(CAST[k][wn]){o=CAST[k][wn];break}bust(whoEl,wn,o)}whoEl.classList.toggle('on',!!wn);spK=''}
  const on=!!q;if(spotEl.classList.contains('on')!==on){spotEl.classList.toggle('on',on);capEl.classList.toggle('on',on)}
- if(!q)return;const P=q.p().map(a=>toS(...a)),k=P.map(a=>a.map(v=>v.toFixed(1)+'px').join(' ')).join(',');if(k===spK&&capEl.textContent===q.n)return;spK=k;
- spotEl.style.clipPath='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+k+','+k.split(',')[0]+')';if(capEl.textContent!==q.n)capEl.textContent=q.n;
+ if(!q)return;const P=q.p().map(a=>toS(...a)),k=P.map(a=>a.map(v=>v.toFixed(1)+'px').join(' ')).join(',');const lb=!spot&&CHAR[q.n]&&CHAR[q.n].w?q.n+' — '+CHAR[q.n].w:q.n;if(k===spK&&capEl.textContent===lb)return;spK=k;
+ spotEl.style.clipPath='polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+k+','+k.split(',')[0]+')';if(capEl.textContent!==lb)capEl.textContent=lb;
  const xs=P.map(a=>a[0]),top=Math.min(...P.map(a=>a[1])),mx=spot&&P.length===6?P[2][0]:(Math.min(...xs)+Math.max(...xs))/2,w=capEl.offsetWidth;capEl.style.transform=`translate(${Math.max(6,Math.min(vw-w-6,mx-w/2))|0}px,${Math.max(40,top-26)|0}px)`;if(whoN)whoEl.style.transform=`translate(${Math.max(6,Math.min(vw-102,mx-48))|0}px,${(top-26-116>40?top-26-114:Math.max(...P.map(a=>a[1]))+8)|0}px)`}
 const TOUR=ORDER;
 let tour=null;

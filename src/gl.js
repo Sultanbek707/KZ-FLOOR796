@@ -2,8 +2,8 @@
    shadow maps + floor lightmap -> mirrored pass for glossy floors ->
    HDR main pass (instanced boxes, decals, halos) -> bloom -> occlusion,
    ink outline and grade                                              */
-const GFX={st:0,map:0,sm:0,q:2,auto:1,pbr:1,refl:1,bloom:1,rays:1,grade:1,ink:1};
-try{Object.assign(GFX,JSON.parse(localStorage.getItem('sh796-gfx2')||'{}'))}catch(e){}
+const GFX={st:0,map:0,sm:1,q:2,auto:1,pbr:1,refl:1,bloom:1,rays:1,grade:1,ink:1};
+try{Object.assign(GFX,JSON.parse(localStorage.getItem('sh796-gfx3')||'{}'))}catch(e){}
 const LOOK=[
  {fl:[1,1,1],fk:.05,L:[.42,.72,1.15],sun:[1.5,1.36,1.12],amb:[.50,.56,.68],ck:1,lk:.22,hk:.2,ex:.86,sky:[[.16,.42,.78],[.42,.70,.92]],cl:[1.5,1.5,1.5]},
  {fl:[1.0,.87,.74],fk:.16,L:[1,.42,.72],sun:[1.55,.82,.42],amb:[.38,.31,.42],ck:.9,lk:.6,hk:.45,ex:1,sky:[[.30,.16,.34],[.95,.45,.22]],cl:[1.25,.68,.45]},
@@ -89,8 +89,8 @@ void main(){if(uClip>.5&&(vp.z<.35))discard;vec3 n=normalize(vn),w=uStat>.5?vp:v
  else if(m==17){a*=.76+.5*ns(q*1.5+vm.z*7.);}
  else if(m==18){a*=.66+.62*fb(q*.22+vm.z*5.);}
  else if(m==19){float v=abs(fb(q*.06+vm.z)-.5);a*=mix(1.,.95+.08*nz-.22*(1.-smoothstep(0.,.035,v)),fd);g=.7;}
- else if(m==20){int id=int(em*1024.+.5);em=0.;float u=.5+atan(vq.x,max(vq.y,.001))/3.14159;if(vq.y<0.){if(id<${FB})id=-1;else{id++;u=.5+atan(-vq.x,max(-vq.y,.001))/3.14159;}}
-  if(id>=0){vec2 tc=(vec2(float(id%${TC}),float(id/${TC}))+.03+.94*vec2(u,.5-.5*vq.z))*vec2(.04,.0234375);vec4 tx=textureLod(uF,tc,max(0.,log2(96./(1.57*vm.w/uPx))-.35));a=a*(1.-tx.a)+tx.rgb;}g=.1;}
+ else if(m==20){int id=int(em*2048.+.5);em=0.;float u=.5+atan(vq.x,max(vq.y,.001))/3.14159;if(vq.y<0.){if(id<${FB})id=-1;else{id++;u=.5+atan(-vq.x,max(-vq.y,.001))/3.14159;}}
+  if(id>=0){vec2 tc=(vec2(float(id%${TC}),float(id/${TC}))+.03+.94*vec2(u,.5-.5*vq.z))*vec2(.026041667,.01953125);vec4 tx=textureLod(uF,tc,max(0.,log2(80./(1.57*vm.w/uPx))-.35));a=a*(1.-tx.a)+tx.rgb;}g=.1;}
  else if(m==21){vec3 gd=vec3(.88,.47,.06);float k=0.;if(abs(n.z)<.75){k=max(step(vq.z,-.80),step(.0,vq.y)*(1.-smoothstep(.05,.09,abs(vq.x))));float z=fract(atan(vq.x,vq.y)*4.5);k*=.62+.38*step(.35,abs(z-.5)*2.);}if(!F)a*=1.+(ns(q*1.6)-.5)*.12*fd;a=mix(a,F?vec3(.80,.50,.12):gd,k);em=0.;g=.2+k*.4;mt=k*.4;}
  else if(m==22){float s=ns(vec2(q.x*2.6+vm.z*9.,q.y*.9))*.6+ns(q*3.4)*.4;if(F)a=a*mix(.88,1.10,smoothstep(.46,.52,s));else a=a*(.72+.62*s)+.012*s;g=.03;}
  vec3 c=lit(a,n,vp,g,mt*uOn.x);if(uStat<.5&&!F){float rm=pow(1.-clamp(dot(n,uVw),0.,1.),2.6);c+=(a*.7+.05)*rm*(uAmb*1.5+uSun*.22);}

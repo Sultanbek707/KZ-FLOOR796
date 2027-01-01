@@ -22,7 +22,6 @@ Object.assign(CHAR,{
  'Ұялшақ жігіт':{jw:.05,hd:[1.08,1,1.02],robe:'#e8e2d0',pants:'#4a5a6a',s:1.12,wide:1.1,b:['suit',{c:'#9ab0c0',tie:'#c0392b'}],hat:'tqb',hc:'#1d1d28',f:{dm:1,fu:1,sm:.5,bt:4,ba:-.8,bl:.5,ey:1.12}},
  'Келін':{jw:.17,hd:[.98,1,1],robe:'#c8344a',long:1,fem:1,b:['dress',{}],hat:'tq',hc:'#7a1f3a',braid:1,f:{dm:1,ls:1,ey:1.18,eh:7,bt:3.2,lip:'#c03a40',sm:.8,bl:.45,nw:4.4}},
  'Теңізші жігіт':{jw:.1,hd:[1,1,1.04],robe:'#f4f6f8',pants:'#1f3458',b:['tee',{v:1}],hat:'cap',hc:'#f4f6f8',f:{ck:.4,sm:.6,bt:4.2,ey:1.1,bl:.2}}});
-for(const n in CHAR){const c=CHAR[n];if(c.f)face(c.f);if(c.b)body(c.b[0],c.b[1])}FP=faceN;
 /* pieces shared by the film sets */
 const cineCam=(x,y,yaw,h=17,c='#2a2c34')=>{for(const a of[0,2.1,4.2])smo(ox+x+cos(a+yaw)*3.4,oy+y+sin(a+yaw)*3.4,h/2-1,Math.atan2(cos(a+yaw),-sin(a+yaw)),1,1,h,-.4,'#6a4a30',WOOD,0,2,8);const g=sgrp(x,y,h,yaw);g(0,0,3,5,9,6,c,METAL,0,6,6);g(0,6.4,3,3.4,5,3.4,'#3a3d48',METAL,0,2,8,0,0);g(0,9,3,3.2,.8,3.2,'#8fc6e8',0,.2);for(const m of[-3,2.6])g(0,m,8.6,1.8,6,6,c,METAL)};
 const dirChair=(x,y,yaw,c='#a8322d')=>{const g=grp(x,y,0,yaw);g(0,0,6,8,7,1,c,CLOTH);g(0,-3.6,11,8,.8,5,c,CLOTH);for(const m of[-4,4]){g(m,0,5,1,7,10,'#8a5a32',WOOD);g(m,0,9.6,1.4,8,1,'#8a5a32',WOOD)}};

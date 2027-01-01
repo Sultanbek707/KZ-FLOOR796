@@ -26,7 +26,6 @@ Object.assign(CHAR,{
  'Гитарашы (актер)':{hd:[.97,1,1.08],jw:.10,robe:'#f4efe3',pants:'#1f5a7a',boot:'#f4efe3',b:['vest',{c:'#1f5a7a'}],sleeve:'#f4efe3',hr:'tsoi',hair:'#1a1210',f:{mu:'thick',sd:2,bt:4.6,sm:.4,ck:.6}},
  'Барабаншы (актер)':{hd:[1.06,1,1.03],jw:.06,robe:'#f4efe3',pants:'#7a2430',b:['vest',{c:'#c98a2a'}],sleeve:'#f4efe3',hr:'curl',hair:'#20140f',f:{sd:2,bt:4.4,sm:1,teeth:1,fu:1}},
  'Клавишші (актер)':{hd:[1.02,1,1.05],jw:.09,robe:'#f4efe3',pants:'#2f6a4a',b:['vest',{c:'#2f6a4a'}],sleeve:'#f4efe3',hr:'side',f:{gl:'sq',sd:2,bt:4.2,sm:.5}}});
-for(const n in CHAR){const c=CHAR[n];if(c.f)face(c.f);if(c.b)body(c.b[0],c.b[1])}FP=faceN;
 /* shared pieces */
 const line3=(a,b,w,c,m=0)=>{const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],l=Math.hypot(x,y);put(ox+(a[0]+b[0])/2,oy+(a[1]+b[1])/2,(a[2]+b[2])/2,Math.atan2(x,-y),w,w,Math.hypot(l,z),Math.atan2(l,z),c,m)};
 const boat=(x,y,yaw,c='#7a4a2c')=>{const g=sgrp(x,y,0,yaw);for(let i=0;i<9;i++){const k=(i-4)/4,w=15*(1-k*k*k*k*.86),h=8+3.4*k*k;for(const m of[-1,1])g(m*w/2,k*24,h/2,1.6,7.8,h,i%2?c:shade(c,.93),WOOD,0,6,6,0,0,m*.14,m*Math.atan(1.07*k*k*k));g(0,k*24,1,w,6.6,1.8,shade(c,.7),WOOD,0,6,6)}for(const k of[-11,1,12])g(0,k,6,13,3,1.2,'#a8703c',WOOD,0,6,6);g(0,26.6,8,2.4,2.4,13,shade(c,.8),WOOD,0,3,4)};
