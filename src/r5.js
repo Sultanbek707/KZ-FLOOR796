@@ -62,14 +62,6 @@ LIVE.heroines=(t,w,d)=>{/* propeller, song, two girls at their posts */
  {const a=(T*12|0)*1.3,x=34+21*cos(.35)*1,y=26+21*sin(.35);for(const q of[0,PI/2])put(ox+x,oy+y,13,VR+.35,1.4,.8,19,0,'#8a5a32',WOOD),0;tube([ox+x,oy+y,13],[ox+x+sin(.35)*-9*cos(a),oy+y+cos(.35)*9*cos(a),13+9*sin(a)],1.2,'#8a5a32',WOOD)}
  act('Хиуаз Доспанова',[[58,44,4,'stand',VL,{arm:'salute'}],[48,48,5,'stand',PI-.5,{arm:'rub'}],[66,64,3,'stand',V0,{it:'scroll'}]],{},9);st('Роза Бағланова',100,22,0,'stand',{arm:(t*.3|0)%2?'open':'heart'},7);notes(100,24,38,5,['#c8503a','#3f8a96','#f0c24e']);
  st('Мәншүк Мәметова',25.5,51,0,'kneel',{arm:'aim'});const s=beat([8,4]);st('Әлия Молдағұлова',68,60,V0+.4,s[0]?'stand':'kneel',{it:'rifle',arm:s[0]?0:'aim'})};
-/* ---- ЫБЫРАЙ ---- */
-STY.ybyrai=['#f3e8d0',PANEL,'#cfa26c',WOOD];
-BUILD.ybyrai=(w,d)=>{boardB(34,11,36,18,chalk(['Кел, балалар,','оқылық!'],.24),'#3a4a58');wnd(8,11,16,18,VW.vill(51),'#f0dcc0');wnd(82,11,16,18,VW.vill(53),'#f0dcc0');
- /* a big tiled stove, abacus, globe */
- box(92,24,0,13,15,34,'#f4f1e6',BRICK);box(98,39,4,1,.6,0,'#fff');box(95,38.8,4,7,1,7,'#3a3a40',METAL);desk(26,18,24,10,9.4,'#a8703e');ball(31,23,13,3.2,'#6ab0d4',MARBLE);cyl(31,23,9.4,2,1,'#8a5a32',WOOD);for(let i=0;i<3;i++)box(41,20.6,9.4+i*1.2,7,5,1.1,books[i+2]);
- for(const y of[50,72]){box(20,y,0,56,1.6,7,'#a8743e',WOOD);box(18,y-3,8.4,60,10,1.4,'#c08a54',WOOD);box(20,y+12,0,56,5.4,5.4,'#b07a44',WOOD);for(const x of[28,46,64]){box(x,y-1,9.8,6,4.6,.5,'#fffdf4');cyl(x+8.4,y+.6,9.8,.9,1.2,'#3a3a5a')}}};
-LIVE.ybyrai=(t,w,d)=>{const s=beat([6,5,5]);st('Ыбырай Алтынсарин',60,19,s[0]===0?PI:V0+.5,'stand',{arm:s[0]===0?'paint':s[0]===1?'open':'show'});st('Асан',34,64,PI,'sit',{arm:s[0]===1?'hail':'write'});st('Үсен',54,64,PI,'sit',{arm:s[0]===2?'hail':'write'});
- st('Балғожа би',88,54,VL+.3,'stand',{it:'staff',arm:0});act('Николай Ильминский',[[12,40,6,'stand',VR,{it:'book'}],[10,66,5,'stand',VR,{it:'book'}]],{},8)};
 /* ---- ҚОРҚЫТ ---- */
 STY.korkyt=['#cfe6f2',PLAIN,'#d9c98e',SAND,{out:1}];
 BUILD.korkyt=(w,d)=>{backV(w,VW.sea(3));water(5,8,74,62,'#6fbad6');for(const[x,y]of[[8,12],[76,10],[70,66],[12,66]])reeds(x,y,9,15);rockp(92,20,1.5);rockp(100,34,1.1);rockp(84,70,.8);tree(98,62,.9,0);grass(w,d,8,'#a8b460',80,40)};

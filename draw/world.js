@@ -14,4 +14,4 @@ let HEADP=null;const ph0=ph;ph=function(id,e){if(HEADP){const m=G.getTransform()
 const HC={};function headOf(c){if(HC[c.id])return HC[c.id];const t=document.createElement('canvas').getContext('2d'),g=G,f=F,s=ST;t.canvas.width=t.canvas.height=4;G=t;F=c.pf||0;ST=3;HEADP=[];pickB(c.blk,1);put(c);G=g;F=f;ST=s;const h=HEADP[0]||[U(c.x,c.y),V(c.x,c.y)-100,1];HEADP=null;return HC[c.id]=h}
 /* кейіпкердің жақыннан салынған портреті */
 function bustTo(g,c,w,h,z=1){const[x,y,k]=headOf(c),q=h*.0135*z*1.25/k;pickB(c.blk,1);G=g;F=c.pf||0;ST=3;sd=F*97+c.id.length*31+7;G.save();G.translate(w*(.5-(c.px||0)*c.f),h*(c.py||.45));G.scale(q,q);G.translate(-x,-y);put(c);if(c.d2)put(c,1);G.restore()}
-return{BLK,BY,TIER,SW,SH,OX,OY,C,VC,RIM,WH,U,V,FR,box2,frameTo,ready,bustTo,headOf,size:id=>({rw:BLK[id].rw||560,rd:BLK[id].rd||380})};
+return{BLK,BY,TIER,SW,SH,OX,OY,C,VC,RIM,WH,U,V,FR,box2,frameTo,ready,bustTo,headOf,size:id=>({rw:BLK[id].rw||560,rd:BLK[id].rd||380,nol:BLK[id].nol}),move(c,f){if(!c.mv)return[0,0];F=f;return c.mv()}};

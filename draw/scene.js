@@ -23,13 +23,21 @@ const ACAST=[
  {id:'auez',n:'Әуезов',N:'Мұхтар Әуезов',e:'1897–1961',t:'«Абай жолы» эпопеясының авторы. Болашақтан келіп, көргенін блокнотына түртіп алып тұр.',x:306,y:72,f:-1,pf:36,d:auezov,b:[-22,-122,38,6]},
  {id:'aiger',n:'Әйгерім',N:'Әйгерім',e:'Абайдың жары',t:'Әнші. Домбыра шертіп, Абайдың әнін айтып отыр.',x:322,y:330,f:-1,d:aigerim,sit:1,b:[-40,-104,58,30]},
  {id:'dilda',n:'Ділдә',N:'Ділдә',e:'Абайдың бәйбішесі',t:'Самаурыннан шай құйып, қонаққа ұсынады.',x:474,y:206,f:-1,d:dilda,sit:1,b:[-40,-98,48,30]}];
+/* mv — кейіпкер жүріп кететін болса, орнынан қанша жылжығаны (сурет нүктесімен) */
+const YCAST=[
+ {id:'ybyrai',n:'Ыбырай',N:'Ыбырай Алтынсарин',e:'1841–1889',t:'Ағартушы, жазушы, мектеп ашқан ұстаз. Тақтаға «Кел, балалар, оқылық!» деп жазып, сыныпқа бұрылады да, жазуын сүртіп, қайта бастайды.',x:236,y:42,f:-1,pf:36,d:ybyrai,sit:1,mv:()=>[MT.w*MJ()*C,MT.w*MJ()*VC],b:[-24,-124,40,8]},
+ {id:'usen',n:'Үсен',N:'Үсен',e:'«Асан мен Үсен»',t:'Ыбырай әңгімесіндегі зерек бала. Ұқыпты жазып болып, бірінші болып қол көтереді.',x:96,y:150,f:1,pf:20,d:usen,d2:usen2,b:[-24,-112,42,6]},
+ {id:'asan',n:'Асан',N:'Асан',e:'«Асан мен Үсен»',t:'Ыбырай әңгімесіндегі еркін өскен бай баласы. Мұғалім жазып тұрғанда Үсеннің дәптеріне қарайды, бұрылған кезде сыр бермей ысқырып отырады.',x:96,y:282,f:1,pf:36,d:asan,d2:asan2,b:[-24,-102,44,6]},
+ {id:'ilm',n:'Ильминский',N:'Николай Ильминский',e:'1822–1891',t:'Шығыстанушы, педагог, Ыбырайдың әріптесі. Оның хрестоматиясын парақтап, басын изейді.',x:424,y:172,f:-1,pf:44,d:ilminsky,b:[-22,-122,38,-20]},
+ {id:'balg',n:'Балғожа би',N:'Балғожа би',e:'Ыбырайдың атасы',t:'Ыбырайды оқуға берген атасы. Балаларға қарап, сақалын сипап тұр.',x:326,y:300,f:-1,d:balgoja,b:[-24,-124,40,6]}];
 /* ord: '#' — бір рет салынатын қабат, '~' — әр кадрда қозғалатын зат, ':2' — кейіпкердің алдыңғы бөлігі */
 const BLK={
  abai:{n:'Абайдың бөлмесі',rw:524,cast:ACAST,ord:['#aroom','~amoon','auez','abai3','shak','#asamo','#atable','kokb','dilda','aiger','#afront','~alamp'],mk:{aroom,asamo,atable,afront},an:{amoon,alamp}},
+ ybyrai:{n:'Ыбырайдың мектебі',rw:470.5,nol:1,cast:YCAST,ord:['#mroom','~mtale','~mchalk','ybyrai','usen','#mdesk1','usen:2','asan','#mdesk2','asan:2','ilm','#mtable','balg'],mk:{mroom,mdesk1,mdesk2,mtable},an:{mchalk,mtale}},
  qymyz:{n:'Қымызхана',cast:QCAST,ord:['#qroom','jambyl','jibek','#qbar','jibek:2','moro','abai','#qtable','abai:2','#qsofra','qoja2','bauka','shoqan','qajy','#qprops'],mk:{qroom,qbar,qtable,qsofra,qprops}},
  dari:{n:'Дәріхана',cast:CAST,ord:['#room','utei','ibn','aqqa','#counter','luqman','qoja','#stand','aldar','#basket','esek','#glass'],mk:{room,counter,stand,basket,glass}}};
 const BY={};let B,ORD,LAY;for(const k in BLK)for(const c of BLK[k].cast){BY[c.id]=c;c.blk=k;KEYS[c.id]=new Set([0])}
 const put=(c,two)=>at(c.x,c.y,c.f,two?c.d2:c.d,c.z||0,!two&&!c.sit);
 /* блокты таңдау: өлшемі мен қозғалмайтын қабаттары бір рет салынады */
 function pickB(id,dry){B=BLK[id];ORD=B.ord;RW=B.rw||560;RD=B.rd||380;if(!dry&&!B.lay){B.lay={};for(const k in B.mk)B.lay[k]=layer(B.mk[k])}LAY=B.lay;return B}
-const box2=c=>{const x=U(c.x,c.y),y=V(c.x,c.y,c.z||0),a=x+c.b[0]*FS*c.f,b=x+c.b[2]*FS*c.f;return[min(a,b),y+c.b[1]*FS,max(a,b),y+c.b[3]*FS]};
+const box2=c=>{const m=c.mv?c.mv():[0,0],x=U(c.x,c.y)+m[0],y=V(c.x,c.y,c.z||0)+m[1],a=x+c.b[0]*FS*c.f,b=x+c.b[2]*FS*c.f;return[min(a,b),y+c.b[1]*FS,max(a,b),y+c.b[3]*FS]};
