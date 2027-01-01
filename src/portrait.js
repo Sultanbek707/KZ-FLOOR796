@@ -3,6 +3,7 @@
    drawn large from the front, for the story card                              */
 const CAST={};
 function bust(cv,name,o){
+ if(DRP[name]){const c=cv.getContext('2d'),W=160,H=184,k=cv.width/W;c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#f3e8cf');g.addColorStop(1,'#dcc79b');c.fillStyle=g;c.fillRect(0,0,W,H);c.globalAlpha=.5;for(const x of[24,136])horn(c,x,30,12,'#c39a5c');c.globalAlpha=1;DRW.bustTo(c,DRP[name],W,H);c.setTransform(1,0,0,1,0,0);return}
  const l=look(o||{},name,7),C=CHAR[name]?{...o,...CHAR[name]}:o||{},c=cv.getContext('2d'),W=160,H=184,k=cv.width/W,INK='#33221c';c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,W,H);c.lineJoin=c.lineCap='round';
  if(['sauk','gold','uki','bor'].includes(l.hat)){const z=l.hat==='bor'||l.hat==='uki'?.86:.76;c.translate(80*(1-z),184*(1-z));c.scale(z,z);var K=[k*z,0,0,k*z,80*(1-z)*k,184*(1-z)*k]}else var K=[k,0,0,k,0,0];const[s,,v]=l.hd,w=33*s,M=84,T=M-38*v,B=M+39*v,X=80,hc=l.hair,h=l.hat,hat=l.hc||RED,rb=l.robe,fur=l.furc||'#5a3c26',cw=w*Math.max(.3,Math.min(.72,.64-l.jw*1.35));
  const P=(f,g,lw=2)=>{c.beginPath();g();if(f){c.fillStyle=f;c.fill()}if(lw){c.strokeStyle=INK;c.lineWidth=lw;c.stroke()}},m=(x,y)=>c.moveTo(X+x*s,y),n=(x,y)=>c.lineTo(X+x*s,y),q=(a,b,x,y)=>c.quadraticCurveTo(X+a*s,b,X+x*s,y),b3=(a,b,d,e,x,y)=>c.bezierCurveTo(X+a*s,b,X+d*s,e,X+x*s,y),el=(x,y,a,b,f,lw=2,r=0)=>P(f,()=>c.ellipse(X+x*s,y,a*s,b,r,0,7),lw);

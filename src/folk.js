@@ -1,8 +1,10 @@
 /* ======================= people: catalogue, search, personal card, following, links ======================= */
 const WHERE={},folkP=$('#folk'),flList=$('#fl'),flQ=$('#fq');
 {const add=(n,w)=>{if(CHAR[n])(WHERE[n]=WHERE[n]||[]).push(w)};
- for(const id of ORDER){const had={};for(const m of LIVE[id].toString().matchAll(/'([А-ЯӘІҢҒҮҰҚӨҺ«][^'\n]{2,44})'/g)){const n=castName(m[1]);if(n&&!had[n]){had[n]=1;add(n,id)}}}
- AG.forEach(a=>add(a.nm,a.i));GUESTS.forEach(([n])=>add(n,'~'))}
+ for(const id of ORDER){const had={};const dr=DRL.find(r=>r.id===id);if(dr)for(const q of dr.cast){if(!had[q.n]){had[q.n]=1;add(q.n,id)}}for(const m of LIVE[id].toString().matchAll(/'([А-ЯӘІҢҒҮҰҚӨҺ«][^'\n]{2,44})'/g)){const n=castName(m[1]);if(n&&!had[n]){had[n]=1;add(n,id)}}}
+ AG.forEach(a=>add(a.nm,a.i));GUESTS.forEach(([n])=>add(n,'~'));
+ /* the hand-drawn figure is the one shown first */
+ for(const n in DRP)if(WHERE[n]){const i=WHERE[n].findIndex(r=>DRL.some(q=>q.id===r));if(i>0)WHERE[n].unshift(WHERE[n].splice(i,1)[0])}}
 const NAMES=Object.keys(WHERE).sort((a,b)=>a.replace(/[«»]/g,'').localeCompare(b.replace(/[«»]/g,''),'kk'));
 const FG=['Барлығы','Тарих','Кино','Әдебиет','Өнер','Ғылым','Ғарыш пен спорт','Аңыз'],GR={},IX={},RX={};
 for(const n of NAMES){const w=(CHAR[n].w||'').replace('әніне арқау','')+(/жырау$/.test(n)?' жырау':/ сері$/.test(n)?' әнші':''),R=WHERE[n].filter(r=>ROOM[r]);

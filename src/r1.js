@@ -35,14 +35,6 @@ LIVE.kozha=(t,w,d)=>{const s=beat([6.5,.8,7,.8]),back=s[0]===0||s[0]===3&&s[1]>.
  const q=act('Сұлтан',[[w-6,80,2,'stand',VL],[88,80,3,'squat',PI,{arm:'eyes'}],[75,80,5,'stand',PI,{arm:'hail'}],[88,80,1,'stand',VR]],{},14);
  /* the frog that lives in the teacher's bag */
  {const k=(t*.9)%4,u=k%1,i=k|0,P=[[36,30],[44,34],[38,38],[31,33]],a=P[i],b=P[(i+1)%4],x=mix(a[0],b[0],ez(u*1.6)),y=mix(a[1],b[1],ez(u*1.6)),z=1.4+5*Math.max(0,sin(Math.min(1,u*1.6)*PI));const g=sgrp(x,y,z,toward(...a,...b));g(0,0,0,3,3.6,2.4,'#6fb04a');for(const m of[-1,1]){g(m*.8,1.1,1.4,1,1,1,'#9fd06a');g(m*1.5,-1,-.5,1.3,2.4,1,'#5a9a3c')}}};
-/* ---- АБАЙ ---- */
-STY.abai=['#f3e6cc',PANEL,'#c99d68',WOOD,{solid:1,sc:'#eddcbc',lamp:'#ffd79a'}];
-BUILD.abai=(w,d)=>{wnd(30,11,20,17,VW.steppe(7),'#a8413a');shelf(56,4,22,30,4);tusk(82,9,32,21,'#a8322d');onSide(70,9,40,21,pic(160,84,(c,W,H)=>{c.fillStyle='#23555f';c.fillRect(0,0,W,H);c.fillStyle='#c8863a';c.fillRect(6,6,W-12,H-12);for(let i=0;i<3;i++){horn(c,W*(i+.5)/3,H*.36,15,'#f6ecd4');c.save();c.translate(W*(i+.5)/3,H*.66);c.rotate(PI);horn(c,0,0,15,'#f6ecd4');c.restore()}}),0,3.3);
- rug(26,34,72,42,'#b3382f','#f0cf7a','#2b5a66');desk(12,16,28,11,9.4,'#b87a42');candle(16,20,9.4);for(let i=0;i<4;i++)box(32,18.5+(i%2)*.4,9.4+i*1.2,6,4.4,1.1,books[i]);box(22,19,9.4,7,5,.4,'#fffdf4');sandyk(94,7,18,'#a8402f');dast(62,54,11.5);korp(38,48,11,13,'#c8403a');korp(76,47,11,13,'#2f8a94');korp(55,68,14,9,'#f0c24e','#c8403a');cyl(112,40,0,3,3,'#8a5a36',WOOD);jug(112,40,3,.9)};
-LIVE.abai=(t,w,d)=>{const s=beat([9,4]);st('Абай Құнанбайұлы',26,13,0,s[0]?'sit':'write',{arm:s[0]?'chin':0});
- st('Әйгерім',43,54,VR,'floorplay',{});st('Шәкәрім Құдайбердіұлы',82,54,VL,'floor',{it:'book'});st('Көкбай Жанатайұлы',62,72,PI,'floor',{arm:'drink'});
- act('Ділдә',[[w-8,82,1.5,'stand',V0,{it:'tray'}],[84,76,0,0,0,{it:'tray'}],[74,66,2.4,'stoop',2.3,{it:0}],[90,78,1,'stand',V0,{it:0,arm:'heart'}]],{},9);
- act('Мұхтар Әуезов',[[50,32,5,'stand',2.2,{it:'book'}],[78,30,4,'stand',V0,{it:'book'}],[92,32,4,'stand',1.2,{arm:'chin',it:0}]],{},8)};
 /* ---- БОТАЙ ---- */
 STY.botai=['#d6e9f2',PLAIN,'#d3cf92',GRASS,{out:1,nowall:0}];
 BUILD.botai=(w,d)=>{backV(w,VW.steppe(11));

@@ -10,10 +10,10 @@ const PLT={},plate=id=>{if(PLT[id])return PLT[id];const s=SB[id],film=s.f===4,y=
  return PLT[id]=pic(w+w2+54,38,(c,W,H)=>{c.fillStyle='#ffffff';c.fillRect(0,0,W,H);const k=['#3f6fb0','#8a5a9a','#a8463a','#5f8a4a','#2f2f36','#2f8a94','#c2802c'][s.f]||'#777';c.fillStyle=k;c.fillRect(0,0,34,H);if(film){c.fillStyle='#fff';c.fillRect(7,10,20,18);c.fillStyle=k;for(let i=0;i<4;i++){c.fillRect(8.5+i*5,11.5,2.6,3);c.fillRect(8.5+i*5,23.5,2.6,3)}c.fillRect(8.5,16.5,17,5)}else horn(c,17,20,9,'#fff');F(c,800,25);c.fillStyle='#2b2f36';c.textAlign='left';c.fillText(tx,42,H/2+1.5);if(y){F(c,400,21);c.textAlign='left';c.fillStyle='#8a8f98';c.fillText(y,42+w+10,H/2+1.5)}})};
 const TRC=['#d9a56f','#c98a54'];
 /* walls and floor of one room */
-function arch(id){const o=ROOM[id],L=STY[id]||LOOKS.felt,[wc,wm,fc,fm,q={}]=L,w=o.w,d=o.d;
+function arch(id){if(DRL.some(r=>r.id===id))return drawnArch(id);const o=ROOM[id],L=STY[id]||LOOKS.felt,[wc,wm,fc,fm,q={}]=L,w=o.w,d=o.d;
  box(0,0,-1,w,d,1,fc,fm);box(0,d-1.3,-.96,w,1.3,1,'#d9d2c4');
  if(!q.nowall){box(0,0,0,w,3,WALLH,wc,wm);box(-.1,-.25,WALLH,w+.2,3.5,1.3,q.trim||TRC[0],WOOD);if(!q.out)box(0,3,0,w,.5,2,shade(wc,.9))}
- if(q.solid){box(0,3,0,3,d-3,WALLH,q.sc||wc,wm);box(-.25,3,WALLH,3.5,d-2.6,1.3,q.trim||TRC[0],WOOD)}else glassY(.2,3.2,0,d-4,24,id.length%2);
+ if(q.solid){box(0,3,0,3,d-3,WALLH,q.sc||wc,wm);box(-.25,3,WALLH,3.5,d-2.6,1.3,q.trim||TRC[0],WOOD)}else{/* beside a drawn room the glass is low, so that nobody there is hidden */const b=!o.first&&ROWS[o.row][ROWS[o.row].indexOf(id)-1];if(!DRW.BLK[b])glassY(.2,3.2,0,d-4,24,id.length%2);else if(b!=='dari')glassY(.2,3.2,0,d-4,10)}
  if(o.last||q.end)glassY(w-1.5,3.2,0,d-4,10);
  if(!q.open){const g=q.gap===undefined?w-34:q.gap,gw=q.gw||28;if(g>8)glassX(1.6,d-1.5,0,g-1.6,10);if(w-g-gw>6)glassX(g+gw,d-1.5,0,w-g-gw-1.6,10)}
  {const r=plate(id),h=6.8,pw=r[2]*h/r[3];box(3.5,d-1.1,2.4,pw+1,1.5,h+1,'#cfd3d6');onBack(4,2.9,pw,h,r,0,d+.45)}
@@ -22,7 +22,7 @@ function arch(id){const o=ROOM[id],L=STY[id]||LOOKS.felt,[wc,wm,fc,fm,q={}]=L,w=
 const SEAT=[];
 function bench(x,y,w=26){box(x,y,4.2,w,7,1.3,'#e3b27c',WOOD);for(const a of[1.5,w-3.5])box(x+a,y+1,0,2,5,4.2,'#f4f4f2');box(x,y-.2,5.5,w,1,5.6,'#e3b27c',WOOD)}
 function streets(){leave();put(900,900,-1.06,0,1800,1800,2,0,'#f2efe7',FLOOR);
- for(const id of RIDS){const o=ROOM[id],q=(STY[id]||[])[4]||{};if(q.open||o.w<100)continue;const r=plate(id),pw=r[2]*6.8/r[3]+6,g=q.gap===undefined?o.w-34:q.gap;if(g-pw>29){const x=o.x+pw+(g-pw-26)/2,y=o.y+o.d+1.4;bench(x,y);SEAT.push([x+7,y+5,0,o.st],[x+19,y+5,0,o.st])}}
+ for(const id of RIDS){const o=ROOM[id],q=(STY[id]||[])[4]||{};if(q.open||o.w<100||DRW.BLK[id])continue;const r=plate(id),pw=r[2]*6.8/r[3]+6,g=q.gap===undefined?o.w-34:q.gap;if(g-pw>29){const x=o.x+pw+(g-pw-26)/2,y=o.y+o.d+1.4;bench(x,y);SEAT.push([x+7,y+5,0,o.st],[x+19,y+5,0,o.st])}}
  /* lamp posts with a little shanyrak on top, where streets meet the avenue */
  for(const n of ND)if(n.k==='a')for(const m of[-1,1]){const x=n.x+m*31,y=n.y-15;if(RIDS.some(i=>{const o=ROOM[i];return x>o.x-4&&x<o.x+o.w+4&&y>o.y-4&&y<o.y+o.d+4}))continue;cyl(x,y,0,2.6,1.4,'#8a5a3a',WOOD);cyl(x,y,1.4,.8,35,'#c98a54',WOOD);cyl(x,y,36,4.6,1.2,'#b4462f',WOOD);ball(x,y,40.4,3.4,'#fff6dc',0,.4);lite(x,y,96,'#ffe0b0',.85);halo(x,y,40,13,'#ffdca0',.4)}
  for(const e of NE)if(e.k==='s'||e.k==='p'){const a=ND[e.a],b=ND[e.b],n=Math.max(1,Math.round(e.l/150));for(let i=0;i<n;i++)lite(a.x+(b.x-a.x)*(i+.5)/n,a.y+(b.y-a.y)*(i+.5)/n,100,'#ffe2bc',.62)}}

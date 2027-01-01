@@ -138,8 +138,8 @@ float D(vec2 u){return -texture(uD,u).r*3200.;}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){vec2 u=gl_FragCoord.xy/uRes,t=1./uRes;vec3 c=texture(uH,u).rgb;float d=D(u);
  if(uFl.x>0.){float f=clamp((uPxu-.55)*.75,0.,1.);if(d>-3199.){
-   if(uOn.y>.5&&uPxu>.9){float r=clamp(4.4*uPxu,3.,26.),a=0.,j0=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));for(int i=0;i<7;i++){float an=(float(i)+j0)*2.39996;vec2 q=vec2(cos(an),sin(an))*r*sqrt((float(i)+j0)/7.)*t;float k=D(u+q)+D(u-q)-2.*d;a+=clamp(k*.15,0.,1.)*(1.-smoothstep(9.,24.,k));}c*=1.-vec3(.34,.31,.25)*min(a/7.*1.7,1.);}
-   if(uOn.w>.5){float i0=texture(uH,u).a,i1=texture(uH,u+vec2(t.x,0)).a,i2=texture(uH,u+vec2(0,t.y)).a,i3=texture(uH,u-vec2(t.x,0)).a,i4=texture(uH,u-vec2(0,t.y)).a,mxi=max(max(max(i0,i1),max(i2,i3)),i4),fg=step(.5,mxi),no=step(.985,mxi);
+   if(uOn.y>.5&&uPxu>.9&&texture(uH,u).a<.985){float r=clamp(4.4*uPxu,3.,26.),a=0.,j0=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));for(int i=0;i<7;i++){float an=(float(i)+j0)*2.39996;vec2 q=vec2(cos(an),sin(an))*r*sqrt((float(i)+j0)/7.)*t;float k=D(u+q)+D(u-q)-2.*d;a+=clamp(k*.15,0.,1.)*(1.-smoothstep(9.,24.,k));}c*=1.-vec3(.34,.31,.25)*min(a/7.*1.7,1.);}
+   if(uOn.w>.5){float i0=texture(uH,u).a,i1=texture(uH,u+vec2(t.x,0)).a,i2=texture(uH,u+vec2(0,t.y)).a,i3=texture(uH,u-vec2(t.x,0)).a,i4=texture(uH,u-vec2(0,t.y)).a,mxi=max(max(max(i0,i1),max(i2,i3)),i4),fg=step(.5,mxi),no=max(step(.9965,mxi),step(.985,i0));
    float w=mix(clamp(uPxu*.13,.8,1.3),clamp(uPxu*.19,1.,2.1),fg);vec2 x=vec2(w,0)*t,y=vec2(0,w)*t;float l=D(u-x),r=D(u+x),b=D(u-y),e=D(u+y),k=uPxu/w,p=2.*d-l-r,q=2.*d-b-e,cr=max(abs(p),abs(q))*k,si=max(p,q),id=max(abs(i0-i1),abs(i0-i2));
    float ink=max(max(smoothstep(.75,1.5,cr)*mix(.40,.44,fg),smoothstep(1.2,3.,si)*mix(.62,.92,fg)),smoothstep(.035,.10,id)*mix(.34,.62,fg));c=mix(c,mix(c*c*.34+.02*uFl,c*c*.10+.006*uFl,fg),ink*f*(1.-no));}}
   c=pow(clamp(c,0.,1.),vec3(1./2.2));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.05)*.972+.020;o=vec4(c,l);return;}
@@ -153,6 +153,9 @@ void main(){vec2 u=gl_FragCoord.xy/uRes,t=1./uRes;vec3 c=texture(uH,u).rgb;float
 void main(){vec2 u=gl_FragCoord.xy/uR,t=1./uR;vec3 m=texture(uH,u).rgb;float M=dot(m,vec3(.3,.59,.11)),a=Y(u+vec2(-1,-1)*t),b=Y(u+vec2(1,-1)*t),c=Y(u+vec2(-1,1)*t),d=Y(u+vec2(1,1)*t),lo=min(M,min(min(a,b),min(c,d))),hi=max(M,max(max(a,b),max(c,d)));
  if(hi-lo<max(.04,hi*.10)){o=vec4(m,1.);return;}vec2 g=vec2(-((a+b)-(c+d)),(a+c)-(b+d));float r=1./(min(abs(g.x),abs(g.y))+max((a+b+c+d)*.03125,.0078));g=clamp(g*r,-6.,6.)*t;
  vec3 A=.5*(texture(uH,u-g/6.).rgb+texture(uH,u+g/6.).rgb),B=A*.5+.25*(texture(uH,u-g*.5).rgb+texture(uH,u+g*.5).rgb);float l=dot(B,vec3(.3,.59,.11));o=vec4(l<lo||l>hi?A:B,1.);}`];
+ P.drw=[H0+`layout(location=0)in vec3 aP;layout(location=1)in vec2 aT;uniform vec4 uP[3];out vec3 vp;out vec2 vt;void main(){vp=aP;vt=aT;vec4 h=vec4(aP,1.);gl_Position=vec4(dot(uP[0],h),dot(uP[1],h),dot(uP[2],h)-.00012,1.);}`,
+ H0+`in vec3 vp;in vec2 vt;out vec4 o;uniform sampler2D uA,uLM;uniform vec3 uFl,uSun,uAmb;uniform float uFk,uLK;
+void main(){vec4 t=texture(uA,vt);if(t.a<.4)discard;vec3 a=t.rgb/t.a,lm=texture(uLM,(vp.xy+20.)/vec2(${FX+44}.,${FY+64}.)).rgb;lm/=1.+dot(lm,vec3(.33))*.7;o=vec4(a*(uFl.x>0.?uFl+lm*uFk:uSun*.52+uAmb*.7+lm*uLK*.5),.992);}`];
  P.smo[1]=P.box[1];for(const k of['dn','up','cmp','fxa'])P[k][0]=P.bg[0];
  const G={};
  for(const k in P){const pr=gl.createProgram();for(const[i,ty]of[gl.VERTEX_SHADER,gl.FRAGMENT_SHADER].entries()){const s=gl.createShader(ty);gl.shaderSource(s,P[k][i]);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(k,i,gl.getShaderInfoLog(s));gl.attachShader(pr,s)}gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(k,gl.getProgramInfoLog(pr));
@@ -197,7 +200,7 @@ void main(){vec2 u=gl_FragCoord.xy/uR,t=1./uR;vec3 m=texture(uH,u).rgb;float M=d
  function shadow(t,LP,L,g,gs,q){to(t);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);use('shd',{uP:LP,uV:L,uMir:1});inst(g,18);use('ssd',{uP:LP,uV:L,uMir:1});instS(gs,q);gl.disable(gl.POLYGON_OFFSET_FILL)}
  /* nothing new to show: the last picture stays on the screen */
  let was='',lms=-1,pend=0;
- function frame(c,t,hold){/* never put the same picture off twice, or a slow machine would not show it at all */hold=hold&&!pend;pend=hold;const key=[c.x,c.y,c.z,MODE,cvs.width,cvs.height,JSON.stringify(GFX),hold?ln:LN].join();if(key===was&&!DIRTY.length)return;was=key;size();const K=LOOK[MODE],L=nrm(K.L),LP=lightM(L),w=cvs.width,h=cvs.height;
+ function frame(c,t,hold){/* never put the same picture off twice, or a slow machine would not show it at all */hold=hold&&!pend;pend=hold;const key=[c.x,c.y,c.z,MODE,cvs.width,cvs.height,JSON.stringify(GFX),hold?ln:LN,DRN].join();if(key===was&&!DIRTY.length)return;was=key;size();const K=LOOK[MODE],L=nrm(K.L),LP=lightM(L),w=cvs.width,h=cvs.height;
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);
   const px=c.z*w/vw,fresh=!hold&&ln!==LN;if(fresh)ln=LN;if(DIRTY.length)tiles();const seen=smode===MODE&&CB[0]>0&&abs(Math.log(px/CB[0]))<.16&&c.x>=CB[1]&&c.x<=CB[2]&&c.y>=CB[3]&&c.y<=CB[4];if(smode!==MODE)order(gSs,SMA,SMA.length/16,px);if(fresh){fill(gD,DA.subarray(0,dn*12),true);order(gSd,DM,dm,px,true);fill(gLd,pL(DLT),true);fill(gHd,pH(DHA),true)}
   if(smode!==MODE){smode=MODE;shadow(s0,LP,L,gS,gSs,1);shadow(s1,LP,L,gD,gSd,0)}else if(fresh)shadow(s1,LP,L,gD,gSd,0);if(!seen)cull(c,px);
@@ -206,8 +209,10 @@ void main(){vec2 u=gl_FragCoord.xy/uR,t=1./uR;vec3 m=texture(uH,u).rgb;float M=d
   const base={uP:vp,uS0:s0.d,uS1:s1.d,uLM:LM.t,uLP:LP,uL:L,uSun:K.sun,uAmb:K.amb,uVw:V,uT:t,uLK:K.lk,uFl:fl,uFk:K.fk,uCk:[YC[0]+sin(t/64)*120,YC[1]+cos(t/51)*140,172,K.ck],uA:aT,uF:fT};
   /* the sky is drawn last, only where nothing covers it */
   const sky=()=>{gl.bindVertexArray(e0);gl.depthMask(false);use('bg',{...base,uRes:[w,h],uCam:[c.x,c.y,c.z],uPx:1/px});gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true)};
+  /* rooms drawn by hand: one picture on the walls and the floor */
+  const drawnPass=()=>{for(const R of DRL){if(!R.t)continue;use('drw',{...base,uA:R.t});gl.bindVertexArray(R.vao);gl.drawArrays(gl.TRIANGLES,0,R.v.length/5)}};
   const scene=(r,mir)=>{const b={...base,uV:mir?Vm:V,uMir:mir?-1:1,uClip:mir?1:0,uRf:mir?LM.t:rf.t,uRes:[r.w,r.h],uPx:1/px*(mir?2:1),uOn:[GFX.pbr,refl&&!mir?1:0,0]};
-   gl.enable(gl.DEPTH_TEST);use('box',{...b,uStat:1});inst(gS,18);set({uStat:0});inst(gD,18);use('smo',{...b,uStat:1});instS(gSs,mir?1:3);set({uStat:0});instS(gSd,mir?0:3);if(!mir)sky();
+   gl.enable(gl.DEPTH_TEST);use('box',{...b,uStat:1});inst(gS,18);set({uStat:0});inst(gD,18);use('smo',{...b,uStat:1});instS(gSs,mir?1:3);set({uStat:0});instS(gSd,mir?0:3);if(!mir){drawnPass();sky()}
    gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);use('dec',b);inst(gE,6);gl.disable(gl.BLEND);gl.depthMask(true)};
   if(refl){to(rf);gl.clearColor(...K.sky[0].map(x=>x*.4),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(rf,true)}
   const M=ms||hdr;to(M);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -218,4 +223,6 @@ void main(){vec2 u=gl_FragCoord.xy/uR,t=1./uR;vec3 m=texture(uH,u).rgb;float M=d
   if(FL){to(ld);use('cmp',{uH:hdr.t,uB:bl[0].t,uD:hdr.d,uRes:[w,h],uPxu:px,uOn:[0,GFX.q>0?1:0,0,GFX.ink],uFl:fl});full();to(null);use('fxa',{uH:ld.t,uR:[w,h]});full();return}
   if(GFX.bloom){let s=hdr.t;bl.forEach((b,i)=>{to(b);use('dn',{uH:s,uR:[b.w,b.h],uTh:i?0:.95});full();s=b.t});gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);for(let i=bl.length-1;i>0;i--){const b=bl[i-1];to(b);use('up',{uH:bl[i].t,uR:[b.w,b.h]});full()}gl.disable(gl.BLEND)}
   to(null);use('cmp',{uH:hdr.t,uB:bl[0].t,uD:hdr.d,uRes:[w,h],uEx:K.ex,uPxu:px,uT:t,uM:MODE,uOn:[GFX.bloom,0,GFX.grade,GFX.ink],uFl:fl});full()}
- return{init,frame,atlas,tiles,gl}})();
+ function drawn(R,c){if(!R.vao){R.vao=gl.createVertexArray();const b=gl.createBuffer();gl.bindVertexArray(R.vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,R.v,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);gl.bindVertexArray(null);R.t=gl.createTexture()}
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);was=''}
+ return{init,frame,atlas,tiles,drawn,gl}})();
