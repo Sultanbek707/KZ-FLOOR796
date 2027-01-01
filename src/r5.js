@@ -62,15 +62,6 @@ LIVE.heroines=(t,w,d)=>{/* propeller, song, two girls at their posts */
  {const a=(T*12|0)*1.3,x=34+21*cos(.35)*1,y=26+21*sin(.35);for(const q of[0,PI/2])put(ox+x,oy+y,13,VR+.35,1.4,.8,19,0,'#8a5a32',WOOD),0;tube([ox+x,oy+y,13],[ox+x+sin(.35)*-9*cos(a),oy+y+cos(.35)*9*cos(a),13+9*sin(a)],1.2,'#8a5a32',WOOD)}
  act('Хиуаз Доспанова',[[58,44,4,'stand',VL,{arm:'salute'}],[48,48,5,'stand',PI-.5,{arm:'rub'}],[66,64,3,'stand',V0,{it:'scroll'}]],{},9);st('Роза Бағланова',100,22,0,'stand',{arm:(t*.3|0)%2?'open':'heart'},7);notes(100,24,38,5,['#c8503a','#3f8a96','#f0c24e']);
  st('Мәншүк Мәметова',25.5,51,0,'kneel',{arm:'aim'});const s=beat([8,4]);st('Әлия Молдағұлова',68,60,V0+.4,s[0]?'stand':'kneel',{it:'rifle',arm:s[0]?0:'aim'})};
-/* ---- ҚОРҚЫТ ---- */
-STY.korkyt=['#cfe6f2',PLAIN,'#d9c98e',SAND,{out:1}];
-BUILD.korkyt=(w,d)=>{backV(w,VW.sea(3));water(5,8,74,62,'#6fbad6');for(const[x,y]of[[8,12],[76,10],[70,66],[12,66]])reeds(x,y,9,15);rockp(92,20,1.5);rockp(100,34,1.1);rockp(84,70,.8);tree(98,62,.9,0);grass(w,d,8,'#a8b460',80,40)};
-LIVE.korkyt=(t,w,d)=>{/* while the kobyz sounds, death cannot come near */
- const X=40+6*sin(t*.22),Y=38+5*cos(t*.17),Z=1.3+.6*sin(t*1.3);smo(ox+X,oy+Y,Z,.1*sin(t*.3),27,22,1.5,.03*sin(t*1.3),'#a8322d',CLOTH,0,8,4);smo(ox+X,oy+Y,Z+.3,.1*sin(t*.3),22,17,1.5,.03*sin(t*1.3),'#f0cf7a',CLOTH,0,8,4);smo(ox+X,oy+Y,Z+.6,.1*sin(t*.3),18,13,1.4,.03*sin(t*1.3),'#2b5a66',CLOTH,0,8,4);st('Қорқыт ата',X,Y,V0,'floorplay',{it:'kobyz'},Z+1);
- for(let i=0;i<14;i++){const a=-t*.35-i*.075,r=26+2*sin(i*.9+t*3),x=42+cos(a)*r*1.02,y=39+sin(a)*r*.82,q=i?3.4-i*.19:4.4;smo(ox+x,oy+y,1+.8*sin(i*.9+t*3)+(i?0:1.6),a,q,i?4.4:6,q*.8,0,i%2?'#3f6a4a':'#56885a',0,0,2,2.4)}
- {const a=-t*.35+.04,r=26;for(const m of[-1,1])ball(42+cos(a)*(r+m*1.2)*1.02,39+sin(a)*(r+m*1.2)*.82,4.4,.6,'#f6d23a')}
- for(let i=0;i<2;i++){const k=(t*.25+i/2)%1,r=17+k*15;if(k<.9)for(let j=0;j<18;j++){const q=j/18*2*PI;smo(ox+X+cos(q)*r,oy+Y+sin(q)*r*.84,.35,q+PI/2,5.4*(1-k*.5),.9*(1-k),.3,0,'#e6f6fb',0,.99)}}
- st('Ықылас Дүкенұлы',90,48,VL+.2,'sit',{it:'kobyz',arm:0},1);cyl(90,46,0,3.6,5,'#8a5a36',WOOD);const s=beat([7,5]);st('Тепегөз',98,24,VL-.4,'sit',{arm:s[0]?'heart':'chin'},6);notes(X,Y,26,4,['#3a5a7a','#8a5a32'])};
 /* ---- КҮЙ ---- */
 STY.kui=['#f3e3c6',LATT,'#cf9f68',WOOD,{lamp:'#ffdb9c'}];
 BUILD.kui=(w,d)=>{podium(18,6,86,38,3.4,'#b0743f');rug(22,10,78,31,'#a8322d','#f0cf7a','#2b5a66');onBack(46,6,30,28,pic(170,160,(c,W,H)=>{c.strokeStyle='#8a4f2c';c.fillStyle='#d9a25c';c.beginPath();c.ellipse(W/2,H*.66,W*.2,H*.28,0,0,7);c.fill();inkp(c,.7,3);c.fillStyle='#b0743f';c.fillRect(W*.47,H*.02,W*.06,H*.42);c.fillStyle='#4a2a18';c.beginPath();c.arc(W/2,H*.62,5,0,7);c.fill();c.strokeStyle='#4a2a18';c.lineWidth=1.6;for(const q of[-2,2]){c.beginPath();c.moveTo(W/2+q,H*.04);c.lineTo(W/2+q,H*.84);c.stroke()}horn(c,W*.16,H*.5,20,'#a8322d');horn(c,W*.84,H*.5,20,'#a8322d')}),0,3.2);

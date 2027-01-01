@@ -30,10 +30,15 @@ const YCAST=[
  {id:'asan',n:'Асан',N:'Асан',e:'«Асан мен Үсен»',t:'Ыбырай әңгімесіндегі еркін өскен бай баласы. Мұғалім жазып тұрғанда Үсеннің дәптеріне қарайды, бұрылған кезде сыр бермей ысқырып отырады.',x:96,y:282,f:1,pf:36,d:asan,d2:asan2,b:[-24,-102,44,6]},
  {id:'ilm',n:'Ильминский',N:'Николай Ильминский',e:'1822–1891',t:'Шығыстанушы, педагог, Ыбырайдың әріптесі. Оның хрестоматиясын парақтап, басын изейді.',x:424,y:172,f:-1,pf:44,d:ilminsky,b:[-22,-122,38,-20]},
  {id:'balg',n:'Балғожа би',N:'Балғожа би',e:'Ыбырайдың атасы',t:'Ыбырайды оқуға берген атасы. Балаларға қарап, сақалын сипап тұр.',x:326,y:300,f:-1,d:balgoja,b:[-24,-124,40,6]}];
+const KCAST=[
+ {id:'korq',n:'Қорқыт ата',N:'Қорқыт ата',e:'аңыз',t:'Қобыздың атасы саналатын жырау. Суға кілем төсеп, ажалды жолатпау үшін тынбай күй тартады. Қалғып кетсе, жылан жақындайды, ал күй қайта басталса, кері шегінеді.',x:170,y:178,f:1,pf:36,d:korqyt,sit:1,b:[-44,-108,46,26]},
+ {id:'yqyl',n:'Ықылас',N:'Ықылас Дүкенұлы',e:'1843–1916',t:'Атақты қобызшы, күйші. Қорқыттың күйін қостап тартып отырып, жыланды көргенде қысқышымен нұсқап, дабыл қағады.',x:440,y:262,f:-1,pf:52,d:yqylas,b:[-26,-112,40,8]},
+ {id:'tepe',n:'Тепегөз',N:'Тепегөз',e:'«Қорқыт ата кітабы»',t:'Жырдағы жалғыз көзді дәу. Күйге елтіп, көзінен жас парлайды да, білегімен сүртіп алады.',x:420,y:92,f:-1,pf:4,d:tepegoz,sit:1,b:[-62,-150,56,12]}];
 /* ord: '#' — бір рет салынатын қабат, '~' — әр кадрда қозғалатын зат, ':2' — кейіпкердің алдыңғы бөлігі */
 const BLK={
  abai:{n:'Абайдың бөлмесі',rw:524,cast:ACAST,ord:['#aroom','~amoon','auez','abai3','shak','#asamo','#atable','kokb','dilda','aiger','#afront','~alamp'],mk:{aroom,asamo,atable,afront},an:{amoon,alamp}},
  ybyrai:{n:'Ыбырайдың мектебі',rw:470.5,nol:1,cast:YCAST,ord:['#mroom','~mtale','~mchalk','ybyrai','usen','#mdesk1','usen:2','asan','#mdesk2','asan:2','ilm','#mtable','balg'],mk:{mroom,mdesk1,mdesk2,mtable},an:{mchalk,mtale}},
+ korkyt:{n:'Қорқыттың Сырдариясы',rw:483.9,nol:1,cast:KCAST,ord:['#syroom','~sywave','~syswan','korq','~syfish','~syjylan','tepe','yqyl','#sybook'],mk:{syroom,sybook},an:{sywave,syswan,syfish,syjylan}},
  qymyz:{n:'Қымызхана',cast:QCAST,ord:['#qroom','jambyl','jibek','#qbar','jibek:2','moro','abai','#qtable','abai:2','#qsofra','qoja2','bauka','shoqan','qajy','#qprops'],mk:{qroom,qbar,qtable,qsofra,qprops}},
  dari:{n:'Дәріхана',cast:CAST,ord:['#room','utei','ibn','aqqa','#counter','luqman','qoja','#stand','aldar','#basket','esek','#glass'],mk:{room,counter,stand,basket,glass}}};
 const BY={};let B,ORD,LAY;for(const k in BLK)for(const c of BLK[k].cast){BY[c.id]=c;c.blk=k;KEYS[c.id]=new Set([0])}

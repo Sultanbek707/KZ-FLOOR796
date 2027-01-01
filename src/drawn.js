@@ -27,4 +27,4 @@ function drawnPaint(now){let b=null;for(const R of DRL){if(!seenRoom(R.id))conti
  if(!b)return;const t0=performance.now(),r=b.nr,c=DRC[r]||(DRC[r]=Object.assign(document.createElement('canvas'),{width:DRW.SW*r|0,height:DRW.SH*r|0}).getContext('2d'));DRW.frameTo(c,b.id,b.nf,r);GLR.drawn(b,c.canvas);const ms=performance.now()-t0;b.ms+=(Math.min(ms,120)-b.ms)*.3;b.f=b.nf;b.r=r;b.nx=now+Math.max(PXS*b.s<.12?150:20,b.ms*2.2);DRN++}
 /* the first pose of every drawn room is prepared while the visitor looks at the whole yurt */
 const drawnWarm=()=>{const L=DRL.slice(),go=()=>{const R=L.shift();if(!R)return;DRW.ready(R.id);setTimeout(go,120)};setTimeout(go,300)};
-STY.ybyrai=['#efe5cc',PLAIN,'#d6aa70',WOOD];STY.abai=['#3c6660',PLAIN,'#c58c56',WOOD];STY.qymyz=['#efe3cb',PLAIN,'#cf9d69',WOOD];STY.dari=['#f4eee0',PLAIN,'#ece5d8',WOOD];
+STY.ybyrai=['#efe5cc',PLAIN,'#d6aa70',WOOD];STY.korkyt=['#c4e2ee',PLAIN,'#dcc28c',WOOD];STY.abai=['#3c6660',PLAIN,'#c58c56',WOOD];STY.qymyz=['#efe3cb',PLAIN,'#cf9d69',WOOD];STY.dari=['#f4eee0',PLAIN,'#ece5d8',WOOD];

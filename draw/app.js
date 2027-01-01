@@ -46,7 +46,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')retur
 if(innerWidth<700){$('#tl').hidden=true;$('#tg').setAttribute('aria-pressed',false)}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)run(false);
 /* блок ауыстыру */
-function block(id){if(!BLK[id])id='qymyz';pickB(id);solo='';hov='';show('');TH=18+B.cast.length*18+4;document.documentElement.style.setProperty('--tl',TH+'px');names();for(const b of document.querySelectorAll('[data-b]'))b.setAttribute('aria-pressed',b.dataset.b===id);document.title=B.n+' · SHANYRAQ 796';cv.setAttribute('aria-label',B.n+': кадрлап салынған изометриялық бөлме');if(vw){tlSize();fit()}dirty=2}
+function block(id){if(!BLK[id])id='qymyz';pickB(id);solo='';hov='';show('');TH=18+B.cast.length*18+4;document.documentElement.style.setProperty('--tl',TH+'px');names();for(const b of document.querySelectorAll('[data-b]')){b.setAttribute('aria-pressed',b.dataset.b===id);if(b.dataset.b===id)b.scrollIntoView({block:'nearest',inline:'nearest'})}document.title=B.n+' · SHANYRAQ 796';cv.setAttribute('aria-label',B.n+': кадрлап салынған изометриялық бөлме');if(vw){tlSize();fit()}dirty=2}
 for(const b of document.querySelectorAll('[data-b]'))b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.b);block(b.dataset.b)};
 addEventListener('hashchange',()=>block(location.hash.slice(1)));
 let acc=0,lt=performance.now();

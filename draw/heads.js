@@ -31,7 +31,7 @@ let ph=function(id,e={}){const p=P_[id];if(e.k)Object.assign(p,{k:e.k});const k=
  S(p.face,k,{sh:p.sh,hi:p.hi||LITE});if(p.skin)p.skin(e,k);
  if(p.rosy&&ST>1){G.globalAlpha=p.rosy;D(1,11,6,4,'#e0503f');D(21,10,2.8,3.6,'#e0503f');G.globalAlpha=1}
  if(p.beard)p.beard(e);
- peye(...p.eye[0],e,p);peye(...p.eye[1],e,p);
+ if(p.peye)p.peye(e,k);else{peye(...p.eye[0],e,p);peye(...p.eye[1],e,p)}
  const by=e.by||0,ba=(e.ba||0);p.brow.forEach((b,i)=>{const n=b.length-1;L(b.map((q,j)=>{const u=j/n;return[q[0],q[1]-by+(i?(1-u):u)*ba]}),p.bc,p.bw||2.4)});
  pnose(p);pmouth(p,e);if(p.mo)p.mo(e);if(p.front)p.front(e);LW=lw;G.restore()}
 const tick=(a,c,w=1)=>{if(ST>1)for(const q of a)L(q,c,w)};
