@@ -11,7 +11,7 @@ BUILD.aubak=(w,d)=>{backV(w,VW.steppe(5));
 LIVE.aubak=(t,w,d)=>{const s=beat([7,5,6]);
  if(s[0]<2)st('Тоқтар Әубәкіров',54,50,V0+.4,s[0]?'sitwave':'sit',{it:'flower'});else st('Тоқтар Әубәкіров',60,64,V0,'stand',{arm:'both'});
  st('Анатолий Арцебарский',34,52,V0+.4,'sit',{arm:'drink'});st('Франц Фибёк',74,48,V0+.4,(t*.15|0)%2?'sitwave':'sit',{});
- const g=go(t,'aubcam',[[92,30,6],[92,72,7],[20,76,5],[86,78,0]],7);beast(g.x,g.y,g.yaw,{kind:'camel',c:'#c39a62',mane:'#8a6a44',leg:11,len:16,s:.9},0);beast(12,74,-.9,{kind:'camel',c:'#d8b47c',mane:'#a8845a',leg:8,len:11,s:.7});
+ const g=go(t,'aubcam',[[92,30,6],[92,72,7],[20,76,5],[86,78,0]],9);beast(g.x,g.y,g.yaw,{kind:'camel',c:'#c39a62',mane:'#8a6a44',leg:11,len:16,s:.9},0);beast(12,74,-.9,{kind:'camel',c:'#d8b47c',mane:'#a8845a',leg:8,len:11,s:.7});
  wflag(90,10,0,34,'#39a9c8',18,11,GOLD);birds(50,30,62,3,24)};
 /* ---- АШЫҚ ҒАРЫШ ---- */
 STY.musab=['#1d2452',PLAIN,'#232c5e',STARS,{out:1,trim:'#8f9ab8',lamp:'#a8c4ff'}];
@@ -49,7 +49,7 @@ BUILD.baiterek=(w,d)=>{backV(w,VW.city(21));const X=34,Y=30;cyl(X,Y,0,20,1.4,'#c
  desk(60,16,24,11,9.4,'#c79258');box(63,18,9.4,17,8,.5,'#39a9c8');smo(ox+71,oy+21.6,10.2,0,5,4,.8,0,GOLD);pianoP(92,8,22,'#3a2c26');stool(102,26);table(58,58,24,12,9,'#e9ecec');onFloor(60,59.5,20,9,pic(120,54,(c,W,H)=>{c.fillStyle='#fdfcf6';c.fillRect(0,0,W,H);c.strokeStyle='#3a6a9a';c.lineWidth=1.4;c.strokeRect(6,6,W-12,H-12);c.beginPath();c.arc(W*.3,H*.5,14,0,7);c.moveTo(W*.3,H*.1);c.lineTo(W*.3,H*.9);c.moveTo(W*.45,H*.5);c.lineTo(W*.92,H*.5);for(let i=0;i<5;i++)c.rect(W*(.5+i*.09),H*.3,W*.06,H*.4);c.stroke()}),0,9.15);for(const x of[10,52,110])tree(x,10,.7)};
 LIVE.baiterek=(t,w,d)=>{/* Samruk circles the crown */const a=t*.5,x=34+cos(a)*25,y=30+sin(a)*20;bird(x,y,76+4*sin(t*.7),Math.atan2(-(-sin(a)*25),cos(a)*20),2.2);
  st('Шәкен Ниязбеков',72,32,PI,'stand',{arm:'rub'});act('Шота Уәлиханов',[[92,46,6,'stand',VL,{arm:'show'}],[86,40,4,'stand',V0,{arm:'fold'}]],{},8);{const g=sgrp(86,50,18+.6*sin(t),VL-.7);g(0,0,0,12,1.2,12,'#39a9c8',0,0,2,2);g(0,.6,0,9,1.2,9,GOLD,METAL,0,2,2);g(0,1,0,4.4,1.2,4.4,'#39a9c8',0,0,2,2);for(let i=0;i<8;i++){const q=i*PI/4;g(cos(q)*3.6,1,sin(q)*3.6,.7,1,.7,'#fff2c0')}}
- st('Кишо Курокава',70,76,PI,'stand',{arm:(t*.14|0)%2?'show':'tap',it:0});st('Шәмші Қалдаяқов',102,26,PI,'sit',{arm:'type'});act('Жұмекен Нәжімеденов',[[106,46,6,'stand',2.8,{it:'letter'}],[110,62,5,'stand',V0,{it:'letter'}]],{},7);notes(104,14,20,4,['#3a6ab0','#c8503a','#2f8a94'])};
+ st('Кишо Курокава',70,76,PI,'stand',{arm:(t*.14|0)%2?'show':'sketch',it:(t*.14|0)%2?0:'letter'});st('Шәмші Қалдаяқов',102,26,PI,'sit',{arm:'piano'});act('Жұмекен Нәжімеденов',[[106,46,6,'stand',2.8,{it:'letter'}],[110,62,5,'stand',V0,{it:'letter'}]],{},7);notes(104,14,20,4,['#3a6ab0','#c8503a','#2f8a94'])};
 /* ---- ТӘУЕЛСІЗДІК ---- */
 STY.taue=['#f0ead8',PANEL,'#b8463c',FELT,{lamp:'#fff0cc'}];
 BUILD.taue=(w,d)=>{for(const x of[6,w-12]){cyl(x+3,8,0,3.6,2,'#e6ddc8',MARBLE);cyl(x+3,8,2,2.7,WALLH-4,'#fbf8ef',MARBLE);cyl(x+3,8,WALLH-3,3.8,2.4,'#e6ddc8',MARBLE)}
@@ -57,7 +57,7 @@ BUILD.taue=(w,d)=>{for(const x of[6,w-12]){cyl(x+3,8,0,3.6,2,'#e6ddc8',MARBLE);c
  podium(20,6,w-40,26,3,'#c98f56');box(w/2-8,22,3,16,8,13,'#b0703e',WOOD);box(w/2-9,21.4,16,18,9.4,1.2,'#8f5a30',WOOD);onBack(w/2-4.4,7,8.8,7,pic(54,42,(c,W,H)=>{c.beginPath();c.arc(W/2,H/2,18,0,7);c.fillStyle=GOLD;c.fill();horn(c,W/2,H/2,8,'#35a5c6')}),0,30.2);
  for(let r=0;r<2;r++)for(let i=0;i<3;i++)armch(18+i*16+r*0,54+r*18,PI,'#a8413a');for(let i=0;i<2;i++)armch(74+i*16,54,PI,'#a8413a');rug(66,62,34,22,'#b3382f','#f0cf7a','#2b5a66')};
 LIVE.taue=(t,w,d)=>{/* the blue flag goes up again and again */const s=beat([7,8,1.5]),h=s[0]===0?mix(13,40,ez(s[1])):s[0]===1?40:mix(40,13,ez(s[1])),X=92,Y=16;cyl(X,Y,3,.7,42,'#d8dce0',METAL);ball(X,Y,46,1.4,GOLD,METAL);cloth(X-.6,Y,h-2,21,11,'#39a9c8',-1);smo(ox+X-11,oy+Y+.8,h-2,0,5.4,.8,5.4,0,GOLD);
- st('Сағадат Нұрмағамбетов',82,38,toward(82,38,X,Y),'stand',{arm:'salute',at:[X,Y,h+8]});st('Салық Зиманов',w/2,20,0,'stand',{arm:'tap'},3);st('Сұлтан Сартаев',34,54,PI,s[0]===1?'sitwave':'sit',{at:[X,Y,h]});st('Әбіш Кекілбайұлы',50,54,PI,'sit',{arm:s[0]===1?'heart':0,at:[X,Y,h]});
+ st('Сағадат Нұрмағамбетов',82,38,toward(82,38,X,Y),'stand',{arm:'salute',at:[X,Y,h+8]});st('Салық Зиманов',w/2,20,0,'stand',{arm:s[0]===1?'heart':'open'},3);st('Сұлтан Сартаев',34,54,PI,'sit',{arm:s[0]===1?'clap':0,at:[X,Y,h]});st('Әбіш Кекілбайұлы',50,54,PI,'sit',{arm:s[0]===1?'heart':0,at:[X,Y,h]});
  act('Манаш Қозыбаев',[[74,72,6,'stand',PI+.5,{it:'book'}],[90,70,5,'stand',V0,{it:'book'}]],{},7)};
 /* ---- НЕВАДА–СЕМЕЙ ---- */
 STY.semey=['#d6e9f2',PLAIN,'#cdcf8e',GRASS,{out:1}];
@@ -66,8 +66,8 @@ BUILD.semey=(w,d)=>{backV(w,VW.steppe(31));water(6,8,34,22,'#7ab6cc');for(let i=
  /* the memorial: a cloud of stone, a mother who shields her child */
  box(14,44,0,16,10,2,'#c9c4b8',MARBLE);smo(ox+22,oy+48,13,0,6,4.6,24,0,'#d8d3c6',ROCK,0,3,8);smo(ox+22,oy+48,27,0,20,7,9,0,'#d8d3c6',ROCK,0,2.4,2.4);smo(ox+22,oy+51.6,8,0,7,2.6,11,0,'#a89f90',ROCK,0,2.2,2.4);ball(22,52.4,14.6,2,'#a89f90',ROCK);
  grass(w,d,20,'#a4b460',6,36);for(let i=0;i<9;i++)tulip(34+i*3.4,58+3*sin(i*1.9),i%2?'#e0403a':'#f6c23a',5)};
-LIVE.semey=(t,w,d)=>{const s=beat([8,6]);st('Олжас Сүлейменов',70,21,V0+.5,'stand',{arm:s[0]?'both':'show',it:0},4);act('Бақия Атшабаров',[[52,48,6,'stand',VR,{it:'book'}],[62,54,4,'stand',PI,{it:'book'}]],{},8);act('Саим Балмұханов',[[74,50,5,'stand',VL,{it:'letter'}],[84,64,5,'stand',V0,{it:'letter'}],[80,58,0]],{},8);
- beast(88,42,.9,{kind:'horse',c:'#a86a3c',leg:9,len:16});const g=go(t,'foal',[[50,76,4],[78,80,3],[60,70,2]],9);beast(g.x,g.y,g.yaw,{kind:'horse',c:'#d8b07c',mane:'#8a6a44',leg:7.4,len:10,s:.66});birds(54,40,52,5,26,'#ffffff')};
+LIVE.semey=(t,w,d)=>{const s=beat([8,6]);st('Олжас Сүлейменов',70,21,V0+.5,'stand',{arm:s[0]?'command':'open',it:0},4);act('Бақия Атшабаров',[[52,48,6,'stand',VR,{it:'book'}],[62,54,4,'stand',PI,{it:'book'}]],{},8);act('Саим Балмұханов',[[74,50,5,'stand',VL,{it:'letter'}],[84,64,5,'stand',V0,{it:'letter'}],[80,58,0]],{},8);
+ beast(88,42,.9,{kind:'horse',c:'#a86a3c',leg:9,len:16});const g=go(t,'foal',[[50,76,4],[78,80,3],[60,70,2]],12);beast(g.x,g.y,g.yaw,{kind:'horse',c:'#d8b07c',mane:'#8a6a44',leg:7.4,len:10,s:.66});birds(54,40,52,5,26,'#ffffff')};
 /* ---- ЖЕЛТОҚСАН ---- */
 STY.zhelt=['#cfdbe8',PLAIN,'#eef3f8',SNOW,{out:1,end:1,lamp:'#ffe6bf'}];
 BUILD.zhelt=(w,d)=>{backV(w,VW.snow(9));
@@ -75,5 +75,5 @@ BUILD.zhelt=(w,d)=>{backV(w,VW.snow(9));
  podium(30,10,46,24,3,'#c9cfd6',MARBLE);put(ox+41,oy+18,18,.12,3.4,14,32,.1,'#8a95a4',ROCK);put(ox+65,oy+18,18,-.12,3.4,14,32,.1,'#8a95a4',ROCK);smo(ox+53,oy+20,17,0,7,4,26,0,'#c9a45a',METAL,0,2,2.6,-.1);ball(53,20,32,2.3,'#d8b46a',METAL);for(const m of[-1,1])smo(ox+53+m*5,oy+20,29,0,9,1.4,4,0,'#d8b46a',METAL,0,2,2.4,0,-m*.5);
  for(let i=0;i<12;i++)tulip(34+i*3.4,37+(i%3)*1.4,i%4?'#d8343a':'#ffffff',4);for(const[x,y]of[[12,14],[92,16],[94,70]])spruce(x,y,.74);for(const[x,y,r]of[[16,44,7],[88,50,8],[24,82,9],[70,84,8]])snowm(x,y,r,.34);for(let i=0;i<7;i++){cyl(36+i*5.6,40.4,0,1,1.6,'#c8402f');lite(36+i*5.6,42,16,'#ffb050',.5)}};
 LIVE.zhelt=(t,w,d)=>{for(let i=0;i<7;i++)smo(ox+36+i*5.6,oy+40.4,2.5,0,.8,.8,1.6+.4*sin(t*7+i),0,'#ffb43a',0,.9,2,1.8,-.4);
- act('Қайрат Рысқұлбеков',[[40,56,9,'stand',PI,{it:'flower'}],[40,48,4,'kneel',PI,{it:0}],[40,56,7,'stand',V0,{it:0,arm:'heart'}]],{},5);act('Ләззат Асанова',[[54,60,8,'stand',PI,{it:'flower'}],[56,49,4,'kneel',PI,{it:0}],[54,60,8,'stand',V0,{it:0}]],{},5,-6);
- st('Ербол Сыпатаев',28,60,PI+.5,'stand',{it:'lantern'});st('Сәбира Мұхамеджанова',68,58,PI-.5,'stand',{it:'lantern'});act('Жұбан Молдағалиев',[[78,66,9,'stand',V0+.6,{it:'book'}],[66,74,6,'stand',V0,{arm:'heart',it:0}]],{},6);snowf(w,d,46,40)};
+ act('Қайрат Рысқұлбеков',[[40,56,9,'stand',PI,{it:'flower',arm:'mourn'}],[40,48,4,'kneel',PI,{it:0,arm:'scoop'}],[40,56,7,'stand',V0,{it:0,arm:'mourn'}]],{},5);act('Ләззат Асанова',[[54,60,8,'stand',PI,{it:'flower',arm:'mourn'}],[56,49,4,'kneel',PI,{it:0,arm:'scoop'}],[54,60,8,'stand',V0,{it:0,arm:'mourn'}]],{},5,-6);
+ st('Ербол Сыпатаев',28,60,PI+.5,'stand',{it:'lantern',arm:'lamp'});st('Сәбира Мұхамеджанова',68,58,PI-.5,'stand',{it:'lantern',arm:'lamp'});act('Жұбан Молдағалиев',[[78,66,9,'stand',V0+.6,{it:'book'}],[66,74,6,'stand',V0,{arm:'heart',it:0}]],{},6);snowf(w,d,46,40)};

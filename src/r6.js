@@ -5,8 +5,8 @@ BUILD.amangeldi=(w,d)=>{backV(w,VW.steppe(101));
  /* field smithy: forge, bellows, anvil, finished spears */
  for(const x of[8,40])for(const y of[9,30])box(x,y,0,1.8,1.8,24,'#8a5a32',WOOD);smo(ox+25,oy+20,27,0,40,30,7,0,'#c9a468',FUR,0,10,3,-.3);box(14,12,0,14,11,9,'#a89a8a',BRICK);box(16,14,9,10,7,1.4,'#3a2c28');smo(ox+36,oy+18,6,0,7,12,7,0,'#8a4f34',CLOTH,0,3,4,-.3);cyl(28,38,0,3,6,'#8a5a32',WOOD);smo(ox+28,oy+38,8,0,10,4.4,3.6,0,'#4a4e58',METAL,0,5,4);for(let i=0;i<5;i++){put(ox+46+i*2.6,oy+12,13,0,.9,.9,26,.16,'#a8763f',WOOD);smo(ox+46+i*2.6,oy+8,26.6,0,1.9,.8,4,.16,'#dfe4ea',METAL,0,2,2,-.3)}
  yurt(84,22,15,'#eee4cc','#8a5a3a');camT(112,64,2.2);grass(w,d,20,'#a8ae54',8,44)};
-LIVE.amangeldi=(t,w,d)=>{fire(21,17.5,10,.55);const h=(t*1.6)%1;st('Бекет',28,49,PI,'work',{it:'hammer'});if(h<.25)for(let i=0;i<5;i++)ball(28+cos(i*1.3+t)*h*26,38+sin(i*1.3+t)*h*18,11+h*16-h*h*40,.5,'#ffd24a',0,.99);
- const g=go(t,'amg',[[56,46,5,'x',V0],[92,50,5,'x',V0],[70,76,0],[36,72,0]],15);rider(g.x,g.y,g.yaw,{kind:'horse',c:'#3a2a24',leg:9.6,len:17,saddle:'#a8322d'},{it:'sword',arm:g.mv?0:'up'},'sit',g.mv,'Амангелді Иманов');st('Балым',72,36,V0+.6,'stand',{arm:(t*.12|0)%2?'eyes':'offer'});
+LIVE.amangeldi=(t,w,d)=>{fire(21,17.5,10,.55);const h=since('hit')/5;st('Бекет',28,49,PI,'work',{it:'hammer'});if(h<1)for(let i=0;i<7;i++)ball(28+cos(i*.9)*(1+h*8),38+sin(i*.9)*(1+h*6),11+h*9-h*h*12,.7-h*.3,i%2?'#ffd24a':'#ffffff',0,.99);
+ const g=go(t,'amg',[[56,46,5,'x',V0],[92,50,5,'x',V0],[70,76,0],[36,72,0]],26);rider(g.x,g.y,g.yaw,{kind:'horse',c:'#3a2a24',leg:9.6,len:17,saddle:'#a8322d'},{it:'sword',arm:g.mv?0:'up'},'sit',g.mv,'Амангелді Иманов');st('Балым',72,36,V0+.6,'stand',{arm:(t*.12|0)%2?'eyes':'offer'});
  st('Елубай Өмірзақов',100,76,2.3,'stand',{it:'letter'});puff(21,17,19,4,16,1.2,'#e6e2da')};
 /* ---- РАЙХАН, 1940 ---- */
 STY.raikhan=['#e4e7ea',PANEL,'#c9ab80',WOOD,{lamp:'#fff2cc'}];
@@ -36,7 +36,7 @@ BUILD.qozy=(w,d)=>{backV(w,VW.lake(109));water(6,8,46,26,'#7cc4da');for(const[x,
 LIVE.qozy=(t,w,d)=>{/* each time Kodar looks away, Kozy comes with a flower */const s=beat([6,1,5,1]),away=s[0]===0;for(let i=0;i<2;i++){const a=t*.25+i*.5,x=29+cos(a)*13,y=21+sin(a)*7;smo(ox+x,oy+y,1.6,a,3.4,6,2.6,0,'#ffffff');LBq(x-sin(a)*3,y+cos(a)*3,2,6)}
  st('Баян сұлу',50,48,VL-.3,'stand',{it:away?'flower':0,arm:away?0:'heart'});const k=away?ez(s[2]/1.1)*ez((6-s[2])/.9):0,x=mix(18,39,k),y=mix(46,50,k);st('Қозы Көрпеш',x,y,s[2]>5&&away?PI/2:VR,away&&(s[2]<1.2||s[2]>5)?'run':k>.9?'bow':'squat',{arm:k>.9?'offer':0});
  st('Қодар',82,40,away?VR-.4:VL,'stand',{it:'staff'});st('Мақпал',63,33,V0,'stand',{arm:away?'eyes':'fold'});
- for(let i=0;i<5;i++){const g=go(t-i*1.1,'shp'+i,[[78+i*7,70,2+i*.7],[108-i*6,78,2.4],[90+i*3,68,1.6]],6);beast(g.x,g.y,g.yaw,{kind:'sheep',c:i%3?'#fbf6ea':'#e6d8c0',s:.86})}st('Қарабай',110,52,0,'stand',{arm:'show'})};
+ for(let i=0;i<5;i++){const g=go(t-i*1.1,'shp'+i,[[78+i*7,70,2+i*.7],[108-i*6,78,2.4],[90+i*3,68,1.6]],8);beast(g.x,g.y,g.yaw,{kind:'sheep',c:i%3?'#fbf6ea':'#e6d8c0',s:.86})}st('Қарабай',110,52,0,'stand',{arm:'show'})};
 /* ---- ДАЛА ҚЫЗЫ, 1954 ---- */
 STY.dalaqyzy=['#eef0ea',PANEL,'#cfd98e',GRASS,{}];
 BUILD.dalaqyzy=(w,d)=>{/* left the girl she was, right the doctor she became */
@@ -62,7 +62,7 @@ BUILD.manshuk=(w,d)=>{backV(w,VW.fall(117));/* trench on a hill, autumn of 1943 
  smo(ox+42,oy+30,0,0,76,44,14,0,'#b89a66',GRASS,0,2,2.4);bags(16,36,7,3);box(27,26,6,10,1.2,9,'#6f8a68',METAL);tube([ox+32,oy+24,10],[ox+32,oy+40,11],1.6,'#4a5058',METAL);for(const x of[26,38])disc(x,28,7,3.4,1.2,PI/2,'#3a3e46');crate(54,24,7,'#8a9468');birch(12,14,.9,'#e0b048');birch(72,12,1,'#d9a03e');birch(128,16,.9,'#e0b048');
  /* camera on rails */
  for(const y of[72,82])box(58,y,.2,76,1,1,'#9aa2aa',METAL);for(let i=0;i<14;i++)box(59+i*5.6,70,0,2,15,.5,'#a8743e',WOOD);spotL(122,44,28,1.9);dirch(112,58,2.3,'#7a3a30');grass(w,d,14,'#b0a056',84,40)};
-LIVE.manshuk=(t,w,d)=>{const s=beat([7,6]);st('Мәншүк (фильм)',32,19,0,'kneel',{arm:s[0]?'eyes':'aim'},5);st('Валерий Ежов',52,34,V0+.4,'sit',{it:s[0]?'letter':'rifle'},5);
+LIVE.manshuk=(t,w,d)=>{const s=beat([7,6]);st('Мәншүк (фильм)',32,19,0,'kneel',{arm:s[0]?'eyes':'gun'},5);st('Валерий Ежов',52,34,V0+.4,'sit',{it:s[0]?'letter':'rifle'},5);
  const k=keyv([[0,70],[2,70],[9,122],[11,122],[18,70]]);box(k-9,70,1.4,18,15,1.6,'#4a4e58',METAL);for(const m of[-6,6])for(const y of[72.4,82.4])disc(k+m,y,1.6,1.6,1,0,'#2e3036');{const g=grp(k,76,3,2.5);g(0,0,9,2,2,18,'#4a4e58',METAL);g(0,0,19,4.4,8.6,5.6,'#3a3d46');g(0,5.6,19,2.8,3.6,2.8,'#23252b')}disc(k+2,75,27,2.8,1.3,2.5+PI/2,'#6a7078');disc(k-1.6,79,27,2.8,1.3,2.5+PI/2,'#6a7078');
  st('Мәжит Бегалин',k+6,86.5,2.5,Math.abs(k-70)>1&&Math.abs(k-122)>1?'walk':'stand',{arm:'eyes'})};
 /* ---- АНА ТУРАЛЫ АҢЫЗ, 1963 ---- */

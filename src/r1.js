@@ -29,9 +29,9 @@ BUILD.kozha=(w,d)=>{boardB(12,11,44,18,chalk(['Сабақ: Туған өлке',
  cabin(98,6,15,14,'#c08a54',1);ball(105,10,18.4,3.4,'#6ab0d4',MARBLE);plant(63,9,.9)};
 LIVE.kozha=(t,w,d)=>{const s=beat([6.5,.8,7,.8]),back=s[0]===0||s[0]===3&&s[1]>.5;
  /* while the teacher writes, Kozha dances on his desk; when she turns round, he is an angel */
- st('Майқанова апай',58,12,s[0]===0?PI:s[0]===1?mix(PI,V0+.3+2*PI,ez(s[1])):s[0]===2?V0+.3:mix(V0+.3,-PI,ez(s[1])),'stand',{arm:s[0]===0?'paint':s[0]===2?(s[2]<3?'hips':'show'):0,it:0});
- const up=s[0]===0?ez(s[2]/.5)*ez((6.5-s[2])/.4):0;if(s[0]===0&&s[2]>.2)st('Қожа',58,mix(54,42,up),V0+.35*sin(t*2),'dance',{},10*up);else st('Қожа',58,54,PI,'write',{});
- st('Жанар',24,54,s[0]===0?-1.9:PI,s[0]===0?'sit':'write',{arm:s[0]===0?'chin':0,at:s[0]===0?[58,42,30]:undefined});st('Жантас',92,54,s[0]===0?1.9:PI,s[0]===0?'sitwave':'write',{});
+ st('Майқанова апай',58,12,s[0]===0?PI:s[0]===1?mix(PI,V0+.3+2*PI,ez(s[1])):s[0]===2?V0+.3:mix(V0+.3,-PI,ez(s[1])),'stand',{arm:s[0]===0?'board':s[0]===2?'scold':0,it:0});
+ const up=s[0]===0?ez(s[2]/.5)*ez((6.5-s[2])/.4):0;if(s[0]===0&&s[2]>.2)st('Қожа',58,mix(54,42,up),V0,up<1?'up':'dance',{},10*up);else st('Қожа',58,54,PI,'write',{});
+ st('Жанар',24,54,s[0]===0?-1.9:PI,s[0]===0?'sit':'write',{arm:s[0]===0?'~laugh':0,at:s[0]===0?[58,42,30]:undefined});st('Жантас',92,54,s[0]===0?1.9:PI,s[0]===0?'sit':'write',{arm:s[0]===0?'clap':0});
  const q=act('Сұлтан',[[w-6,80,2,'stand',VL],[88,80,3,'squat',PI,{arm:'eyes'}],[75,80,5,'stand',PI,{arm:'hail'}],[88,80,1,'stand',VR]],{},14);
  /* the frog that lives in the teacher's bag */
  {const k=(t*.9)%4,u=k%1,i=k|0,P=[[36,30],[44,34],[38,38],[31,33]],a=P[i],b=P[(i+1)%4],x=mix(a[0],b[0],ez(u*1.6)),y=mix(a[1],b[1],ez(u*1.6)),z=1.4+5*Math.max(0,sin(Math.min(1,u*1.6)*PI));const g=sgrp(x,y,z,toward(...a,...b));g(0,0,0,3,3.6,2.4,'#6fb04a');for(const m of[-1,1]){g(m*.8,1.1,1.4,1,1,1,'#9fd06a');g(m*1.5,-1,-.5,1.3,2.4,1,'#5a9a3c')}}};
@@ -46,7 +46,7 @@ BUILD.botai=(w,d)=>{backV(w,VW.steppe(11));
  cyl(40,62,0,6,.6,'#8a8278',ROCK);for(let i=0;i<8;i++)rockp(40+cos(i*.785)*7,62+sin(i*.785)*7,.34);put(ox+33,oy+62,7,0,1,1,14,0,'#8a5a36',WOOD);put(ox+47,oy+62,7,0,1,1,14,0,'#8a5a36',WOOD);put(ox+40,oy+62,14,0,16,1,1,0,'#8a5a36',WOOD);smo(ox+40,oy+62,8.6,0,7.4,7.4,6.6,0,'#9a5a34',0,0,2,2.4);grass(w,d,26,'#a9b964')};
 LIVE.botai=(t,w,d)=>{fire(40,62,0,.7);puff(40,62,14,3,14,1.2);
  /* a young stallion circles on the rope */
- const a=-t*.75,cx=98,cy=33,x=cx+cos(a)*15,y=cy+sin(a)*13.5;beast(x,y,Math.atan2(-(-sin(a)*-1*15),cos(a)*-1*13.5),{kind:'horse',c:'#c98a4a',mane:'#3a2416',leg:9,len:16},1);
+ const a=-t*1.45,cx=98,cy=33,x=cx+cos(a)*15,y=cy+sin(a)*13.5;beast(x,y,Math.atan2(-(-sin(a)*-1*15),cos(a)*-1*13.5),{kind:'horse',c:'#c98a4a',mane:'#3a2416',leg:9,len:16},1);
  st('Қамбар ата',cx,cy,toward(cx,cy,x,y),'stand',{arm:'ropes',it:0});tube([ox+cx,oy+cy,15],[ox+mix(cx,x,.9),oy+mix(cy,y,.9),17],.5,'#8a5a32');
- beast(114,20,1.2+.05*sin(t*.3),{kind:'horse',c:'#8a5a3a',leg:9,len:17});beast(84,18,-.6,{kind:'horse',c:'#e8dcc4',mane:'#8a7a66',leg:6.4,len:11,s:.72});
+ beast(114,20,1.2,{kind:'horse',c:'#8a5a3a',leg:9,len:17});beast(84,18,-.6,{kind:'horse',c:'#e8dcc4',mane:'#8a7a66',leg:6.4,len:11,s:.72});
  const s=beat([6,4]);st('Виктор Зайберт',98,76,s[0]?V0:2.6,s[0]?'kneel':'squat',{it:s[0]?'lens':'brush',arm:s[0]?0:'rub'})};

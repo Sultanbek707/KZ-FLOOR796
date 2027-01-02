@@ -39,27 +39,29 @@ const halo=(x,y,z,r,c,k=1)=>(DYN?DHA:HALO).push([ox+x,oy+y,z,r,typeof c==='strin
 
 /* ---- decals: pictures drawn on a 2D canvas, placed on floors and walls ---- */
 const ATL=2048,ATH=4096,atl=document.createElement('canvas');atl.width=ATL*2;atl.height=ATH;const A=atl.getContext('2d');
-let ax=2,ay=2,ah=0;const DEC=[],REDRAW=[];
-function pic(w,h,fn){w=Math.ceil(w);h=Math.ceil(h);if(ax+w+2>ATL*2){ax=2;ay+=ah+2;ah=0}if(ay+h>ATH){console.warn('atlas full');return[0,0,1,1]}const r=[ax,ay,w,h];ax+=w+2;ah=Math.max(ah,h);
+/* free places of the sheet: the best fitting one is cut in two when a picture takes its corner */
+const SHF=[[2,2,ATL*2-2,ATH-2]];let ay=0;const DEC=[],GLZ=[],REDRAW=[];let GZ=0;
+function pic(w,h,fn){w=Math.ceil(w);h=Math.ceil(h);const p=w+2,q=h+2;let b=-1,bs=1e9;for(let i=0;i<SHF.length;i++){const s=SHF[i],a=s[2]-p,e=s[3]-q;if(a<0||e<0)continue;const k=Math.min(a,e)*4+Math.max(a,e)*.02;if(k<bs){bs=k;b=i}}if(b<0){console.warn('atlas full '+w+'x'+h);return[0,0,1,1]}
+  const[X,Y0,Z,H]=SHF.splice(b,1)[0];ay+=p*q;if(Z-p>H-q){if(Z>p)SHF.push([X+p,Y0,Z-p,H]);if(H>q)SHF.push([X,Y0+q,p,H-q])}else{if(Z>p)SHF.push([X+p,Y0,Z-p,q]);if(H>q)SHF.push([X,Y0+q,Z,H-q])}const r=[X,Y0,w,h];
   const go=()=>{A.save();A.beginPath();A.rect(r[0],r[1],w,h);A.clip();A.clearRect(r[0],r[1],w,h);A.translate(r[0],r[1]);fn(A,w,h);A.restore()};go();REDRAW.push(go);return r}
-const dec=(o,U,V,r,em)=>DEC.push(ox+o[0],oy+o[1],o[2],em,...U,0,...V,0,...r);
+const dec=(o,U,V,r,em)=>(GZ?GLZ:DEC).push(ox+o[0],oy+o[1],o[2],em,...U,0,...V,0,...r);
 const onFloor=(x,y,w,d,r,em=0,z=.12)=>dec([x,y,z],[w,0,0],[0,d,0],r,em);
 const onBack=(x,z,w,h,r,em=0,y=3.15)=>dec([x,y,z+h],[w,0,0],[0,0,-h],r,em);      /* wall at the top right */
 const onSide=(y,z,w,h,r,em=0,x=3.15)=>dec([x,y,z+h],[0,-w,0],[0,0,-h],r,em);     /* wall at the top left; y = left edge */
 const F=(c,wt,sz)=>{c.font=`${wt} ${sz}px Tahoma,"Segoe UI",Arial,sans-serif`;c.textBaseline='middle';c.textAlign='center'};
 function horn(c,x,y,s,col){c.strokeStyle=col;c.lineWidth=Math.max(1,s*.2);c.lineCap='round';for(const m of[-1,1]){c.beginPath();c.moveTo(x,y+s);c.bezierCurveTo(x,y-s*.5,x+m*s*.35,y-s,x+m*s*.85,y-s*.75);c.bezierCurveTo(x+m*s*1.25,y-s*.4,x+m*s*.9,y+s*.15,x+m*s*.55,y-s*.12);c.stroke()}c.beginPath();c.moveTo(x-s*.6,y+s*.75);c.lineTo(x+s*.6,y+s*.75);c.stroke()}
 const rugs={};
-function rug(x,y,w,d,a='#8f1d21',b=GOLD,c2='#1f3f6b'){const k=[w,d,a,b,c2].join();const r=rugs[k]||(rugs[k]=pic(w*2,d*2,(c,W,H)=>{c.fillStyle=a;c.fillRect(0,0,W,H);c.fillStyle=c2;c.fillRect(5,5,W-10,H-10);c.fillStyle=a;c.fillRect(10,10,W-20,H-20);c.strokeStyle=b;c.lineWidth=1.5;c.strokeRect(5,5,W-10,H-10);c.strokeRect(10,10,W-20,H-20);
+function rug(x,y,w,d,a='#8f1d21',b=GOLD,c2='#1f3f6b'){const k=[w,d,a,b,c2].join();const r=rugs[k]||(rugs[k]=pic(w*4,d*4,(c,W,H)=>{c.scale(2,2);W/=2;H/=2;c.fillStyle=a;c.fillRect(0,0,W,H);c.fillStyle=c2;c.fillRect(5,5,W-10,H-10);c.fillStyle=a;c.fillRect(10,10,W-20,H-20);c.strokeStyle=b;c.lineWidth=1.5;c.strokeRect(5,5,W-10,H-10);c.strokeRect(10,10,W-20,H-20);
   const s=Math.min(W,H)*.17,n=Math.max(1,Math.round((W-26)/(s*3.1)));for(let i=0;i<n;i++){const X=W/2+(i-(n-1)/2)*s*3.1;c.save();c.translate(X,H/2);horn(c,0,-s*1.1,s,b);c.rotate(PI);horn(c,0,-s*1.1,s,b);c.restore()}
   c.fillStyle=b;for(let i=8;i<W-6;i+=8){c.fillRect(i,6.5,3,2);c.fillRect(i,H-8.5,3,2)}for(let i=8;i<H-6;i+=8){c.fillRect(6.5,i,2,3);c.fillRect(W-8.5,i,2,3)}}));onFloor(x,y,w,d,r,0,.14)}
 function neon(txt,col){A.save();F(A,800,34);const w=Math.ceil(A.measureText(txt).width)+36;A.restore();return pic(w,54,(c,W,H)=>{c.fillStyle='#fbf3e0';c.fillRect(0,0,W,H);c.fillStyle=shade(col,.82);c.fillRect(0,0,9,H);F(c,700,31);c.fillStyle='#4a2c1c';c.fillText(txt,W/2+4,H/2+2)})}
 /* railings are pieces of kerege, the crossed lattice of a yurt: along x and along y */
 let GT=null;const gt=()=>GT||(GT=pic(128,60,(c,W,H)=>{c.lineCap='butt';for(const[k,w,m]of[['#9a5a34',7,0],['#d08a56',4.6,0],['#9a5a34',7,1],['#e0a06c',4.6,1]]){c.strokeStyle=k;c.lineWidth=w;for(let i=-3;i<8;i++){c.beginPath();if(m){c.moveTo(i*25.6+H,0);c.lineTo(i*25.6,H)}else{c.moveTo(i*25.6,0);c.lineTo(i*25.6+H,H)}c.stroke()}}}));
-const WH='#fbfaf6',WD='#c98a54',GLS={};
+const WH='#f7f9fa',WD='#c98a54',GLS={};
 /* one pane: k picks the streaks, o the ornament etched into the glass */
-const pane=(w,h,k=0,o=0)=>{const n=[Math.round(w/4),Math.round(h/3),k%3,o].join();return GLS[n]||(GLS[n]=pic(Math.max(24,w*2.4),h*2.4,(c,W,H)=>{c.fillStyle='rgba(150,208,226,.30)';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.34)';const s=[.12,.45,.7][k%3]*W;for(const[a,b]of[[0,W*.10+4],[W*.10+9,3]]){c.beginPath();c.moveTo(s+a+H*.5,0);c.lineTo(s+a+b+H*.5,0);c.lineTo(s+a+b,H);c.lineTo(s+a,H);c.fill()}if(o){c.globalAlpha=.3;c.save();c.translate(W/2,H*.5);horn(c,0,-H*.10,H*.17,'#ffffff');c.rotate(PI);horn(c,0,-H*.10,H*.17,'#ffffff');c.restore();c.globalAlpha=1}c.fillStyle='rgba(255,255,255,.55)';c.fillRect(0,0,W,1.6)}))};
-const glassX=(x,y,z,w,h,o=0)=>{const n=Math.max(1,Math.round(w/26)),q=w/n;for(let i=0;i<n;i++)onBack(x+i*q,z,q,h,pane(q,h,i,o),0,y+.7);for(let i=0;i<=n;i++)box(x+i*q-.65,y,z,1.3,1.3,h,WH);box(x-.65,y-.15,z+h,w+1.3,1.6,1.3,WH)},
- glassY=(x,y,z,d,h,o=0)=>{const n=Math.max(1,Math.round(d/26)),q=d/n;for(let i=0;i<n;i++)onSide(y+(i+1)*q,z,q,h,pane(q,h,i+1,o),0,x+.7);for(let i=0;i<=n;i++)box(x,y+i*q-.65,z,1.3,1.3,h,WH);box(x-.15,y-.65,z+h,1.6,d+1.3,1.3,WH)},
+const pane=(w,h,k=0,o=0)=>{const n=[Math.round(w/4),Math.round(h/3),k%3,o].join();return GLS[n]||(GLS[n]=pic(Math.max(24,w*2.4),h*2.4,(c,W,H)=>{c.fillStyle='rgba(112,200,240,.27)';c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.36)';const s=[.12,.45,.7][k%3]*W;for(const[a,b]of[[0,W*.10+4],[W*.10+9,3]]){c.beginPath();c.moveTo(s+a+H*.5,0);c.lineTo(s+a+b+H*.5,0);c.lineTo(s+a+b,H);c.lineTo(s+a,H);c.fill()}if(o){c.globalAlpha=.3;c.save();c.translate(W/2,H*.5);horn(c,0,-H*.10,H*.17,'#ffffff');c.rotate(PI);horn(c,0,-H*.10,H*.17,'#ffffff');c.restore();c.globalAlpha=1}c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;c.strokeRect(1,1,W-2,H-2)}))};
+const glassX=(x,y,z,w,h,o=0)=>{const n=Math.max(1,Math.round(w/26)),q=w/n;GZ=1;for(let i=0;i<n;i++)onBack(x+i*q,z,q,h,pane(q,h,i,o),0,y+.7);GZ=0;for(let i=0;i<=n;i++)box(x+i*q-.8,y-.1,z,1.6,1.5,h,WH);box(x-.8,y-.25,z+h,w+1.6,1.9,1.1,WH);box(x,y,z,w,1.3,1.3,'#dfe6ea')},
+ glassY=(x,y,z,d,h,o=0)=>{const n=Math.max(1,Math.round(d/26)),q=d/n;GZ=1;for(let i=0;i<n;i++)onSide(y+(i+1)*q,z,q,h,pane(q,h,i+1,o),0,x+.7);GZ=0;for(let i=0;i<=n;i++)box(x-.1,y+i*q-.8,z,1.5,1.6,h,WH);box(x-.25,y-.8,z+h,1.9,d+1.6,1.1,WH);box(x,y,z,1.3,d,1.3,'#dfe6ea')},
  kerX=(x,y,z,w,h)=>{const n=Math.max(1,Math.round(w/30)),q=w/n;for(let i=0;i<n;i++)onBack(x+i*q,z,q,h,gt(),0,y+.5);for(let i=0;i<=n;i++)box(x+i*q-.6,y,z,1.2,1.2,h,WD);box(x-.5,y-.1,z+h,w+1,1.4,1.3,WD)};
 const frame=(x,z,w,h,fn,em=0,y=3.15)=>{box(x-1,y-.15,z-1,w+2,.9,h+2,'#6b4128',WOOD);onBack(x,z,w,h,pic(w*4,h*4,fn),em,y+.85)};
 const frameS=(y,z,w,h,fn,em=0)=>{box(3,y-w-1,z-1,.9,w+2,h+2,'#6b4128',WOOD);onSide(y,z,w,h,pic(w*4,h*4,fn),em,4)};
@@ -75,9 +77,10 @@ function shelf(x,y,w,h=28,rows=3){box(x,y,0,w,.8,h,'#3f2613',WOOD);for(const a o
   for(let r=0;r<rows;r++){let q=1.6;while(q<w-3.4){const bw=1.2+rnd()*1.2,bh=(h/rows-2.4)*(.65+rnd()*.35);if(rnd()<.9)box(x+q,y+1.4,r*(h-1.2)/rows+1.2,bw,3.8,bh,pick(books));q+=bw+.15}}}
 const plant=(x,y,s=1)=>{cyl(x,y,0,2.7*s,4.4*s,'#a8552f',0,0,.16);cyl(x,y,3.6*s,3*s,1*s,'#b9653b');for(let i=0;i<11;i++){const a=i*2.4,q=i%3,r=(.8+q*1.3)*s;smo(ox+x+cos(a)*r,oy+y+sin(a)*r,(8.4-q*1.1)*s,a-PI/2,1.9*s,.9*s,(8.4-q)*s,-.2-q*.34,['#2f7a3a','#3f9a4a','#256a34'][i%3],LEAF,0,2,2,-.2)}};
 /* snowy spruce: tapering tiers of branches with snow on top */
-const spruce=(x,y,s=1)=>{cyl(x,y,0,1.3*s,9*s,'#4a3626',WOOD);for(let i=0;i<5;i++){const r=(17-i*2.9)*s,z=(8+i*4.5)*s;for(let j=0;j<7;j++){const a=j*PI*2/7+i*.5;smo(ox+x+cos(a)*r*.27,oy+y+sin(a)*r*.27,z-.6*s,a,r*.52,r*.3,3.4*s,0,j%2?'#2b5a44':'#347050',LEAF);smo(ox+x+cos(a)*r*.27,oy+y+sin(a)*r*.27,z+.8*s,a,r*.44,r*.24,1.7*s,0,'#eef4fa',SNOW)}smo(ox+x,oy+y,z+.4*s,0,r*.62,r*.62,5.4*s,0,'#2f6248',LEAF,0,2,2,-.7)}smo(ox+x,oy+y,31.4*s,0,2.6*s,2.6*s,5*s,0,'#eef4fa',SNOW,0,2,2,-.8)};
-const tree=(x,y,s=1,fr)=>{cyl(x,y,0,1.3*s,11*s,'#6b4128',WOOD,0,-.2);for(let i=0;i<9;i++){const a=i*2.4,r=(i%3)*2.6*s;smo(ox+x+cos(a)*r,oy+y+sin(a)*r,(12+(i%4)*2.6)*s,a,8.4*s,8.4*s,7*s,0,['#2f7a3a','#3d8f45','#256a34'][i%3],LEAF)}if(fr)for(let i=0;i<8;i++){const a=i*2.1;ball(x+cos(a)*5.6*s,y+sin(a)*5.6*s,(11+(i*3.7%8))*s,1,fr)}};
-const bush=(x,y,c)=>{for(let i=0;i<4;i++)smo(ox+x+cos(i*2)*1.6,oy+y+sin(i*2)*1.6,2+i%2,i,4.6,4.6,4.4,0,'#3d8f45',LEAF);if(c)for(let i=0;i<6;i++)ball(x+cos(i*2.5)*2.6,y+sin(i*2.5)*2.6,3.4+i%3,.75,c)};
+/* trees are pictures too (things.js) */
+const spruce=(x,y,s=1)=>thing('firS',x,y,s*.98);
+const tree=(x,y,s=1,fr)=>thing(fr?(lin(fr)[1]>.4?'treeB':'treeR'):'treeG',x,y,s*.96);
+const bush=(x,y,c)=>thing(c?(lin(c)[2]>.25?'rose':'berry'):'bush',x,y,.95);
 const crate=(x,y,s=8,z=0,c='#a87a45')=>{box(x,y,z,s,s,s,c,WOOD);box(x-.2,y-.2,z+s*.42,s+.4,s+.4,s*.16,shade(c,.7))};
 const lampP=(x,y,h=22,c='#ffd08a',r=62,k=1)=>{box(x-2,y-2,0,4,4,1,'#2a2a30');box(x-.5,y-.5,0,1,1,h,'#4a4a52');cyl(x,y,h,3,3.6,c,0,.9);lite(x,y,r,c,k);halo(x,y,h+2,11,c,.45)};
 const pend=(x,y,c='#ffd08a',r=70,k=1)=>{lite(x,y,r,c,k)};

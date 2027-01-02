@@ -41,7 +41,7 @@ function render(now){
   /* like a drawn cartoon, the world moves twelve times a second; the camera stays smooth */
   simA+=dt;const st=GFX.sm?0:PXS<1.25?1/8:1/12;if(simA>=st){const d=st?floor(simA/st)*st:simA;simA-=d;tA+=d;for(const q of fx){q.l-=d;q.x+=q.vx*d;q.y+=q.vy*d;q.z+=q.vz*d;q.vz-=60*d}while(fx.length&&fx[0].l<=0)fx.shift();live(tA,d);fresh2=1;seenC=[cam.x,cam.y,cam.z]}else if(abs(cam.x-seenC[0])>30||abs(cam.y-seenC[1])>30||abs(Math.log(cam.z/seenC[2]))>.06){live(tA,0);fresh2=1;seenC=[cam.x,cam.y,cam.z]}
   if(GFX.map&&(thumb!==MODE||now-thumbT>30000)){thumb=MODE;thumbT=now;const z=Math.min(vw/W,vh/H),kv=VIEW,kp=PXS;VIEW=[-1e9,-1e9,1e9,1e9];PXS=z*cv.width/vw;live(tA,0);VIEW=kv;PXS=kp;GLR.frame({x:W/2,y:H/2,z},tA);const w=W*z/vw*cv.width,h=H*z/vh*cv.height;mt.drawImage(cv,(cv.width-w)/2,(cv.height-h)/2,w,h,0,0,432,316);live(tA,0)}
-  drawnPaint(now);GLR.frame(cam,tA,fresh2);fresh2=0;tuneQuality(dt);spotDraw(now);bubbles(now);miniDraw(now);requestAnimationFrame(render);
+  drawnPaint(now);SPR.paint(now);GLR.frame(cam,tA,fresh2);fresh2=0;tuneQuality(dt);spotDraw(now);bubbles(now);miniDraw(now);requestAnimationFrame(render);
 }
 
 /* ======================= minimap ======================= */
