@@ -33,3 +33,6 @@
 
 ## GitHub Pages
 Settings → Pages → Branch: `main` / root. Сайт мына мекенжайда ашылады: https://sultanbek707.github.io/KZ-FLOOR796/
+
+## Render
+[render.com/deploy](https://render.com/deploy?repo=https://github.com/Sultanbek707/KZ-FLOOR796) сілтемесін ашып, GitHub арқылы кіріп, **Apply** басыңыз. Баптауы `render.yaml` ішінде. `main` тармағына жүктелген әр өзгеріс сайтқа өзі шығады.

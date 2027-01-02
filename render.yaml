@@ -1,0 +1,13 @@
+# Render.com: static site, redeployed after every push to main
+services:
+  - type: web
+    name: shanyraq-796
+    runtime: static
+    branch: main
+    buildCommand: mkdir -p dist && cp index.html bloktar.html classic.html dist/
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
