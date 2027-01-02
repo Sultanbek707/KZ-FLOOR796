@@ -1,4 +1,4 @@
-if(!GLR){document.querySelector('#about').hidden=false;document.querySelector('#abtx').innerHTML='Бұл нұсқаға WebGL2 керек, ал сіздің браузеріңіз оны қолдамайды. <a href="classic.html" style="color:#fff">Қарапайым нұсқаны ашыңыз</a>.';break main}
+if(!GLR){LOADED();document.querySelector('#about').hidden=false;document.querySelector('#abtx').innerHTML='Бұл нұсқаға WebGL2 керек, ал сіздің браузеріңіз оны қолдамайды. <a href="classic.html" style="color:#fff">Қарапайым нұсқаны ашыңыз</a>.';break main}
 /* ======================= camera ======================= */
 const cv=document.getElementById('cv');
 let vw=0,vh=0,dpr=1;const cam={x:W/2,y:H/2,z:1};let fly=null,hover=null,t=0,last=performance.now(),vel={x:0,y:0};
@@ -29,7 +29,10 @@ let fresh2=0,thumb=-1,thumbT=0,simA=1,tA=0,seenC=[0,0,1],slowN=0,seenN=0,slowS=0
 /* automatic quality: step down when frames stay slow */
 let tqx=0,tqy=0;
 function tuneQuality(dt){const mv=cam.x!==tqx||cam.y!==tqy;tqx=cam.x;tqy=cam.y;if(!mv||!GFX.auto||document.hidden||dt>=.1)return;seenN++;if(seenN<60)return;slowS+=dt;slowN++;if(slowN>=90){const m=slowS/slowN;slowN=slowS=0;if(m>(GFX.q>1?.025:.030)&&GFX.q>0){GFX.q--;seenN=0;resize()}}}
+/* the opening screen stays until two whole pictures have been made */
+let UP=0;
 function render(now){
+  if(UP<3){if(!UP){if(!GLR.ready()){requestAnimationFrame(render);return}try{GLR.link()}catch(e){LOADED(e);return}last=now}if(++UP===3)opened()}
   if(GM&&!(GWAKE-->0)){GWAKE=0;last=now;requestAnimationFrame(render);return}
   const dt=Math.max(0,Math.min(.1,(now-last)/1000));last=now;t+=dt;T=t;
   if(fly){fly.k=Math.min(1,fly.k+dt/fly.d);const e=fly.d>2?fly.k*fly.k*fly.k*(fly.k*(6*fly.k-15)+10):1-(1-fly.k)**3;cam.x=fly.a.x+(fly.b.x-fly.a.x)*e;cam.y=fly.a.y+(fly.b.y-fly.a.y)*e;cam.z=fly.a.z+(fly.b.z-fly.a.z)*e;clamp();if(fly.k>=1)fly=null}

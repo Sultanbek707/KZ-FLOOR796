@@ -63,7 +63,7 @@ function gfxSync(){gfxP.querySelectorAll('[data-g]').forEach(i=>i.checked=!!GFX[
 const gfxSave=()=>{try{localStorage.setItem('sh796-gfx3',JSON.stringify(GFX))}catch(e){}};
 $('#gfxb').onclick=()=>{pop('gfxb');gfxSync()};$('#abt').onclick=()=>pop('abt');$('#gtour').onclick=()=>{ac();pop();trip('t')};document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>pop());
 gfxP.onchange=e=>{const k=e.target.dataset.g;if(k){GFX[k]=e.target.checked?1:0;gfxSave();gfxSync()}};
-gfxP.onclick=e=>{const q=e.target.closest('[data-st]');if(q){GFX.st=+q.dataset.st;thumb=-1;gfxSave();gfxSync();return}const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'){GFX.auto=1;GFX.q=2;seenN=slowN=slowS=0}else{GFX.auto=0;GFX.q=+b.dataset.q}resize();gfxSync();gfxSave()};
+gfxP.onclick=e=>{const q=e.target.closest('[data-st]');if(q){GFX.st=+q.dataset.st;thumb=-1;if(!GLR.has(GFX.st))toast('Бұл стиль дайындалып жатыр, бірнеше секунд күтіңіз');gfxSave();gfxSync();return}const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='a'){GFX.auto=1;GFX.q=2;seenN=slowN=slowS=0}else{GFX.auto=0;GFX.q=+b.dataset.q}resize();gfxSync();gfxSave()};
 /* sound panel */
 const sndP=$('#snd');
 function sndSync(){sndP.querySelectorAll('[data-s]').forEach(i=>i.value=SND[i.dataset.s]*100);$('#son').checked=!!SND.on;$('#mus').classList.toggle('off',!SND.on);nowPlaying()}

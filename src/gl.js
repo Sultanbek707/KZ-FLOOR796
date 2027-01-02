@@ -158,8 +158,23 @@ void main(){vec2 u=gl_FragCoord.xy/uR,t=1./uR;vec3 m=texture(uH,u).rgb;float M=d
 void main(){vec4 t=texture(uA,vt);if(t.a<.4)discard;vec3 a=t.rgb/t.a;a=mix(a/12.92,pow((a+.055)/1.055,vec3(2.4)),step(.04045,a));vec3 lm=texture(uLM,(vp.xy+20.)/vec2(${FX+44}.,${FY+64}.)).rgb;lm/=1.+dot(lm,vec3(.33))*.7;o=vec4(a*(uFl.x>0.?uFl+lm*uFk:uSun*.52+uAmb*.7+lm*uLK*.5),.992);}`];
  P.smo[1]=P.box[1];for(const k of['dn','up','cmp','fxa'])P[k][0]=P.bg[0];
  const G={};
- for(const k in P){const pr=gl.createProgram();for(const[i,ty]of[gl.VERTEX_SHADER,gl.FRAGMENT_SHADER].entries()){const s=gl.createShader(ty);gl.shaderSource(s,P[k][i]);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(k,i,gl.getShaderInfoLog(s));gl.attachShader(pr,s)}gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(k,gl.getProgramInfoLog(pr));
-  const U={},n=gl.getProgramParameter(pr,gl.ACTIVE_UNIFORMS);let tu=0;for(let i=0;i<n;i++){const a=gl.getActiveUniform(pr,i),nm=a.name.replace('[0]','');U[nm]={l:gl.getUniformLocation(pr,a.name),t:a.type,s:a.size,u:(a.type===gl.SAMPLER_2D||a.type===gl.SAMPLER_2D_SHADOW)?tu++:-1}}G[k]={pr,U}}
+ /* the big surface shader is made in two versions, one for each style; only the wanted one is translated,
+    because the translation is the longest part of the first visit */
+ {const S=P.box[1],V=(fn,st)=>{let q=fn(S);for(const[x,y]of[['bool F=uFl.x>0.;','const bool F='+(st?'false':'true')+';']]){if(!q.includes(x))console.error('style shader',x);q=q.replace(x,()=>y)}return q},line=(q,ok)=>q.split('\n').filter(l=>!/^ else if\(m==\d+(&&F)?\)/.test(l)||ok(+l.match(/m==(\d+)/)[1],l.includes('&&F)'))).join('\n');
+  const flat=V(q=>{const i=q.indexOf('vec3 lit('),j=q.indexOf('return c;}',i)+10;return line(q.slice(0,i)+'vec3 lit(vec3 a,vec3 n,vec3 p,float gl,float mt){return flt(a,n,p);}'+q.slice(j),(m,F)=>m===6?F:m===16||m>=20)},0),
+   rich=V(q=>{const i=q.indexOf(' if(F&&m!=6'),j=q.indexOf('\n else if(m==0)',i);return line(q.slice(0,i)+' if(m<0){}'+q.slice(j),(m,F)=>!F).replace('if(uFl.x>0.)return flt(a,n,p);','')},1);
+  P.boxR=[P.box[0],rich];P.smoR=[P.smo[0],rich];P.box=[P.box[0],flat];P.smo=[P.smo[0],flat]}
+ /* programs go to the driver together and are translated side by side; nobody waits for them here,
+    link() is called from the first picture, when ready() says that they are done */
+ const PSC=gl.getExtension('KHR_parallel_shader_compile'),PAIR=[['box','smo'],['boxR','smoR']];
+ const begin=k=>{if(G[k])return;const pr=gl.createProgram(),sh=[gl.VERTEX_SHADER,gl.FRAGMENT_SHADER].map((ty,i)=>{const s=gl.createShader(ty);gl.shaderSource(s,P[k][i]);gl.compileShader(s);gl.attachShader(pr,s);return s});gl.linkProgram(pr);G[k]={pr,sh}};
+ const done=k=>!!G[k]&&(!!G[k].U||!PSC||gl.getProgramParameter(G[k].pr,PSC.COMPLETION_STATUS_KHR));
+ function read(k){const{pr,sh,U:u}=G[k];if(u)return;if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){const m=k+' '+sh.map(s=>gl.getShaderInfoLog(s)||'').join(' ')+' '+gl.getProgramInfoLog(pr);console.error(m);throw new Error('shader '+m)}
+  const U={},n=gl.getProgramParameter(pr,gl.ACTIVE_UNIFORMS);let tu=0;for(let i=0;i<n;i++){const a=gl.getActiveUniform(pr,i),nm=a.name.replace('[0]','');U[nm]={l:gl.getUniformLocation(pr,a.name),t:a.type,s:a.size,u:(a.type===gl.SAMPLER_2D||a.type===gl.SAMPLER_2D_SHADOW)?tu++:-1}}G[k].U=U}
+ /* rs: the style on the screen; it follows the setting as soon as its programs are there */
+ let rs=GFX.st?1:0;PAIR[rs].forEach(begin);for(const k in P)if(!PAIR.flat().includes(k))begin(k);gl.flush();
+ const ready=()=>Object.keys(G).every(done),link=()=>Object.keys(G).forEach(read),has=st=>PAIR[st?1:0].every(k=>G[k]&&G[k].U);
+ function style(){const w=GFX.st?1:0;if(w===rs)return;PAIR[w].forEach(begin);if(!PAIR[w].every(done))return;PAIR[w].forEach(read);rs=w}
  let cur;function use(k,u){cur=G[k];gl.useProgram(cur.pr);set(u)}
  function set(u){for(const n in u){const a=cur.U[n],v=u[n];if(!a)continue;if(a.u>=0){gl.activeTexture(gl.TEXTURE0+a.u);gl.bindTexture(gl.TEXTURE_2D,v);gl.uniform1i(a.l,a.u)}else if(a.t===gl.FLOAT)gl.uniform1f(a.l,v);else if(a.t===gl.FLOAT_VEC2)gl.uniform2fv(a.l,v);else if(a.t===gl.FLOAT_VEC3)gl.uniform3fv(a.l,v);else gl.uniform4fv(a.l,v)}}
  function geo(n){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);for(let i=0;i<n;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,n*16,i*16);gl.vertexAttribDivisor(i,1)}return{vao,b,n:0,s:n*4}}
@@ -186,8 +201,8 @@ void main(){vec4 t=texture(uA,vt);if(t.a<.4)discard;vec3 a=t.rgb/t.a;a=mix(a/12.
  const s0=tgt(4096>gl.getParameter(gl.MAX_TEXTURE_SIZE)?2048:4096,4096>gl.getParameter(gl.MAX_TEXTURE_SIZE)?2048:4096,{noc:1,d:1}),s1=tgt(3072,3072,{noc:1,d:1}),LM=tgt((FX+44)>>1,(FY+64)>>1);
  let SMA,ln=-1,hdr,ms,rf,ld,bl=[],sw=0,sh=0,sq=-1,smode=-1,aT,fT;
  const to=r=>{gl.bindFramebuffer(gl.FRAMEBUFFER,r?r.f:null);gl.viewport(0,0,r?r.w:cvs.width,r?r.h:cvs.height)};
- function size(){const w=cvs.width,h=cvs.height;const qk=GFX.q*2+GFX.st;if(w===sw&&h===sh&&sq===qk)return;sw=w;sh=h;sq=qk;[hdr,ms,rf,ld,...bl].forEach(kill);hdr=tgt(w,h,{d:1});ld=tgt(w,h,{f:gl.RGBA8});rf=tgt(Math.max(1,w>>1),Math.max(1,h>>1),{d:1});ms=null;
-  if(GFX.q>0){const n=Math.min(GFX.q>1&&GFX.st?4:2,...[gl.getInternalformatParameter(gl.RENDERBUFFER,HF,gl.SAMPLES)[0]||0]);if(n>1){const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);const rb=[HF,D24].map((k,i)=>{const b=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,b);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,k,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,i?gl.DEPTH_ATTACHMENT:gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,b);return b});ms={f,w,h,rb};if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){kill(ms);ms=null}}}
+ function size(){const w=cvs.width,h=cvs.height;const qk=GFX.q*2+rs;if(w===sw&&h===sh&&sq===qk)return;sw=w;sh=h;sq=qk;[hdr,ms,rf,ld,...bl].forEach(kill);hdr=tgt(w,h,{d:1});ld=tgt(w,h,{f:gl.RGBA8});rf=tgt(Math.max(1,w>>1),Math.max(1,h>>1),{d:1});ms=null;
+  if(GFX.q>0){const n=Math.min(GFX.q>1&&rs?4:2,...[gl.getInternalformatParameter(gl.RENDERBUFFER,HF,gl.SAMPLES)[0]||0]);if(n>1){const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);const rb=[HF,D24].map((k,i)=>{const b=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,b);gl.renderbufferStorageMultisample(gl.RENDERBUFFER,n,k,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,i?gl.DEPTH_ATTACHMENT:gl.COLOR_ATTACHMENT0,gl.RENDERBUFFER,b);return b});ms={f,w,h,rb};if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE){kill(ms);ms=null}}}
   bl=[];let a=w,b=h;for(let i=0;i<5;i++){a=Math.max(1,a>>1);b=Math.max(1,b>>1);bl.push(tgt(a,b))}}
  function atlas(){aT=aT||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,aT);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,atl);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(AN)gl.texParameterf(gl.TEXTURE_2D,AN.TEXTURE_MAX_ANISOTROPY_EXT,4);was=''}
  function tiles(){if(fT&&DIRTY.length<24){gl.bindTexture(gl.TEXTURE_2D,fT);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);for(const i of DIRTY){const x=(i%TC)*80,y=floor(i/TC)*80;gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,FA.getImageData(x,y,80,80))}DIRTY.length=0;gl.generateMipmap(gl.TEXTURE_2D);return}DIRTY.length=0;fT=fT||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,fT);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.SRGB8_ALPHA8,gl.RGBA,gl.UNSIGNED_BYTE,FT);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LOD,3)}
@@ -200,19 +215,19 @@ void main(){vec4 t=texture(uA,vt);if(t.a<.4)discard;vec3 a=t.rgb/t.a;a=mix(a/12.
  function shadow(t,LP,L,g,gs,q){to(t);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,3);use('shd',{uP:LP,uV:L,uMir:1});inst(g,18);use('ssd',{uP:LP,uV:L,uMir:1});instS(gs,q);gl.disable(gl.POLYGON_OFFSET_FILL)}
  /* nothing new to show: the last picture stays on the screen */
  let was='',lms=-1,pend=0;
- function frame(c,t,hold){/* never put the same picture off twice, or a slow machine would not show it at all */hold=hold&&!pend;pend=hold;const key=[c.x,c.y,c.z,MODE,cvs.width,cvs.height,JSON.stringify(GFX),hold?ln:LN,DRN].join();if(key===was&&!DIRTY.length)return;was=key;size();const K=LOOK[MODE],L=nrm(K.L),LP=lightM(L),w=cvs.width,h=cvs.height;
+ function frame(c,t,hold){style();/* never put the same picture off twice, or a slow machine would not show it at all */hold=hold&&!pend;pend=hold;const key=[c.x,c.y,c.z,MODE,cvs.width,cvs.height,JSON.stringify(GFX),rs,hold?ln:LN,DRN].join();if(key===was&&!DIRTY.length)return;was=key;size();const K=LOOK[MODE],L=nrm(K.L),LP=lightM(L),w=cvs.width,h=cvs.height;
   gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(true);
   const px=c.z*w/vw,fresh=!hold&&ln!==LN;if(fresh)ln=LN;if(DIRTY.length)tiles();const seen=smode===MODE&&CB[0]>0&&abs(Math.log(px/CB[0]))<.16&&c.x>=CB[1]&&c.x<=CB[2]&&c.y>=CB[3]&&c.y<=CB[4];if(smode!==MODE)order(gSs,SMA,SMA.length/16,px);if(fresh){fill(gD,DA.subarray(0,dn*12),true);order(gSd,DM,dm,px,true);fill(gLd,pL(DLT),true);fill(gHd,pH(DHA),true)}
   if(smode!==MODE){smode=MODE;shadow(s0,LP,L,gS,gSs,1);shadow(s1,LP,L,gD,gSd,0)}else if(fresh)shadow(s1,LP,L,gD,gSd,0);if(!seen)cull(c,px);
   if(fresh||lms<0){lms=1;gl.disable(gl.DEPTH_TEST);to(LM);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);use('lm',{uT:t});inst(gLs,6);inst(gLd,6);gl.disable(gl.BLEND)}
-  const vp=view(c,vw,vh),FL=!GFX.st,refl=GFX.refl&&GFX.q>0&&!FL,fl=FL?K.fl:[0,0,0];
+  const vp=view(c,vw,vh),FL=!rs,refl=GFX.refl&&GFX.q>0&&!FL,fl=FL?K.fl:[0,0,0];
   const base={uP:vp,uS0:s0.d,uS1:s1.d,uLM:LM.t,uLP:LP,uL:L,uSun:K.sun,uAmb:K.amb,uVw:V,uT:t,uLK:K.lk,uFl:fl,uFk:K.fk,uCk:[YC[0]+sin(t/64)*120,YC[1]+cos(t/51)*140,172,K.ck],uA:aT,uF:fT};
   /* the sky is drawn last, only where nothing covers it */
   const sky=()=>{gl.bindVertexArray(e0);gl.depthMask(false);use('bg',{...base,uRes:[w,h],uCam:[c.x,c.y,c.z],uPx:1/px});gl.drawArrays(gl.TRIANGLES,0,3);gl.depthMask(true)};
   /* rooms drawn by hand: one picture on the walls and the floor */
   const drawnPass=()=>{for(const R of DRL){if(!R.t)continue;use('drw',{...base,uA:R.t});gl.bindVertexArray(R.vao);gl.drawArrays(gl.TRIANGLES,0,R.v.length/5)}};
   const scene=(r,mir)=>{const b={...base,uV:mir?Vm:V,uMir:mir?-1:1,uClip:mir?1:0,uRf:mir?LM.t:rf.t,uRes:[r.w,r.h],uPx:1/px*(mir?2:1),uOn:[GFX.pbr,refl&&!mir?1:0,0]};
-   gl.enable(gl.DEPTH_TEST);use('box',{...b,uStat:1});inst(gS,18);set({uStat:0});inst(gD,18);use('smo',{...b,uStat:1});instS(gSs,mir?1:3);set({uStat:0});instS(gSd,mir?0:3);if(!mir){drawnPass();sky()}
+   gl.enable(gl.DEPTH_TEST);use(rs?'boxR':'box',{...b,uStat:1});inst(gS,18);set({uStat:0});inst(gD,18);use(rs?'smoR':'smo',{...b,uStat:1});instS(gSs,mir?1:3);set({uStat:0});instS(gSd,mir?0:3);if(!mir){drawnPass();sky()}
    gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);use('dec',b);inst(gE,6);gl.disable(gl.BLEND);gl.depthMask(true)};
   if(refl){to(rf);gl.clearColor(...K.sky[0].map(x=>x*.4),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);scene(rf,true)}
   const M=ms||hdr;to(M);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -225,4 +240,4 @@ void main(){vec4 t=texture(uA,vt);if(t.a<.4)discard;vec3 a=t.rgb/t.a;a=mix(a/12.
   to(null);use('cmp',{uH:hdr.t,uB:bl[0].t,uD:hdr.d,uRes:[w,h],uEx:K.ex,uPxu:px,uT:t,uM:MODE,uOn:[GFX.bloom,0,GFX.grade,GFX.ink],uFl:fl});full()}
  function drawn(R,c){if(!R.vao){R.vao=gl.createVertexArray();const b=gl.createBuffer();gl.bindVertexArray(R.vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,R.v,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);gl.bindVertexArray(null);R.t=gl.createTexture()}
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,R.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);/* plain RGBA8: a canvas goes straight from one part of the card to the other, sRGB would take it through the processor (40 ms a pose) */if(R.tw===c.width)gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,gl.RGBA,gl.UNSIGNED_BYTE,c);else{R.tw=c.width;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,c)}gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);was=''}
- return{init,frame,atlas,tiles,drawn,gl}})();
+ return{init,frame,atlas,tiles,drawn,gl,ready,link,has}})();
